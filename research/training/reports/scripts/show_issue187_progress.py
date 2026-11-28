@@ -181,6 +181,23 @@ def display_text(value):
     return value
 
 
+def recent_event_text(state, lines):
+    updated = datetime.fromisoformat(state["updated_at"]).astimezone().strftime("%H:%M:%S")
+    live = (f"{updated} {display_text(state['phase'])}: {state['completed']:,}/"
+            f"{state['total']:,} ({state['state']})")
+    recent = []
+    for line in lines[-4:]:
+        timestamp, separator, message = line.partition(" ")
+        if separator:
+            try:
+                timestamp = datetime.fromisoformat(timestamp).astimezone().strftime("%H:%M:%S")
+                line = f"{timestamp} {message}"
+            except ValueError:
+                pass
+        recent.append(display_text(line))
+    return "\n".join((live, *recent))
+
+
 def training_status(report, active):
     if report is None:
         return None
@@ -507,7 +524,7 @@ def main(output):
                 with (output / "events.log").open("rb") as stream:
                     stream.seek(max(0, stream.seek(0, 2) - 8192))
                     tail = stream.read().decode("utf-8", errors="replace").splitlines()[-5:]
-                events.config(text="Recent events\n" + "\n".join(display_text(line) for line in tail))
+                events.config(text="Recent events\n" + recent_event_text(state, tail))
                 decisions_path = output / "decisions.json"
                 decisions = json.loads(decisions_path.read_text(encoding="utf-8")) if decisions_path.exists() else {}
                 refresh_tree(state, read_timeline(output, now), decisions, now)

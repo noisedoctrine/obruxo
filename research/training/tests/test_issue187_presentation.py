@@ -76,6 +76,16 @@ def test_monitor_hides_curve_points_above_the_current_update_budget(tmp_path):
     assert curves["validation"]["latent-residual_mlp"] == [(6000, 0.2)]
 
 
+def test_monitor_recent_events_include_live_status_and_localize_log_times():
+    state = {"updated_at": "2026-11-28T16:28:02+00:00", "phase": "Stage 2 · generator-residual_mlp updates",
+             "completed": 2_137, "total": 6_000, "state": "running"}
+    text = MONITOR.recent_event_text(
+        state, ["2026-11-28T16:24:49+00:00 Stage 2 · generator-residual_mlp updates: 2100/6000 (running)"])
+    assert "2,137/6,000 (running)" in text
+    assert "Residual MLP + Stable Audio 3 Medium" in text
+    assert "+00:00" not in text
+
+
 def test_formal_stage2_runs_to_its_update_budget_without_wall_clock_cutoff():
     tree = ast.parse(RUNNER.read_text(encoding="utf-8"))
     def names(target):
