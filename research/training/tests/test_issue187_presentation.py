@@ -1,6 +1,7 @@
 import ast
 from datetime import datetime, timezone
 import importlib.util
+import json
 from pathlib import Path
 
 
@@ -118,6 +119,64 @@ def test_small_monitor_uses_same_s_and_small_music_names(tmp_path):
     records, _, timings = MONITOR.read_timeline(tmp_path, datetime(2026, 11, 28, 9, 2, tzinfo=timezone.utc),
                                                 state, names)
     assert MONITOR.checkpoint_row(tmp_path, mode, 500, {}, state, records, timings, names) == ("Training", 120)
+
+
+def test_combined_tree_shows_training_while_small_cache_is_blocked(tmp_path):
+    medium, study, recovery = (tmp_path / x for x in ("medium", "study", "recovery"))
+    for path in (medium, study / "prepared", recovery):
+        path.mkdir(parents=True)
+    now = datetime(2026, 11, 29, 0, tzinfo=timezone.utc)
+
+    def write(path, value):
+        path.write_text(json.dumps(value), encoding="utf-8")
+
+    def status(path, phase, completed, total, state, message=None):
+        write(path / "status.json", {"phase": phase, "completed": completed, "total": total, "state": state,
+                                     "message": message, "stage_index": 2, "updated_at": now.isoformat()})
+
+    mode = "generator-residual_mlp"
+    status(medium, f"Stage 2 · {MONITOR.CONFIGURATION_NAMES[mode]} updates", 2912, 3000, "running")
+    write(medium / "decisions.json", {"stage2_round_target": 3000, "stage2": "running"})
+    status(study / "prepared", "Stage 2 · Cache decoder input latents", 1, 2174, "failed", "bad latent for basic-0001")
+    write(recovery / "recovery.json", {"planned": 3071, "recovered": 3071, "missing": []})
+    views = {"medium": MONITOR.read_run(medium, MONITOR.CONFIGURATION_NAMES),
+             "small": MONITOR.read_run(study / "formal", MONITOR.SMALL_CONFIGURATION_NAMES)}
+    setup = {("small", key): value for key, value in MONITOR.small_preparation(study, recovery, now).items()}
+    entries = list(MONITOR.walk_tree(MONITOR.combined_plan_tree(), "medium"))
+    rows = MONITOR.project_tree(entries, views, setup)
+    assert rows["stage2"].state == "In progress"
+    assert rows["stage2/medium/rounds/round-3000"].progress == "0 / 4 validated"
+    checkpoint = rows[f"stage2/medium/{mode}-arm/{mode}-checkpoint-3000"]
+    assert checkpoint.state == "Training" and checkpoint.progress == "2,912 / 3,000 updates"
+    assert rows["stage2/small/recovery"][:2] == ("Complete", "3,071 / 3,071 clips")
+    cache = rows["stage2/small/cpu-cache"]
+    assert (cache.state, cache.progress, cache.note) == ("Failed", "1 / 2,174 pairs", "bad latent for basic-0001")
+    assert rows["stage2/small/qualification"].state == "Blocked"
+    assert rows["stage2/small/rounds/round-1500"].state == "Blocked"
+
+
+def test_metric_selection_shows_all_eight_and_leaves_missing_values_empty(tmp_path):
+    views = {}
+    for family in MONITOR.FAMILY_NAMES:
+        output = tmp_path / family
+        output.mkdir()
+        for mode in MONITOR.ADAPTERS:
+            metrics = {"mel_log1p": 0.025, "spectral_loss": .63, "cir_cosine": None}
+            (output / f"validation-{mode}-500.json").write_text(json.dumps({"metrics": metrics}), encoding="utf-8")
+        views[family] = MONITOR.read_curve_data(output)
+    all_series = MONITOR.selected_series(views, "mel_log1p")
+    assert len(all_series) == 8
+    assert set(tuple(series) for series in all_series.values()) == {((500, .025),)}
+    assert not any(MONITOR.selected_series(views, "cir_cosine").values())
+    generators = MONITOR.selected_series(views, "spectral_loss", MONITOR.FAMILY_NAMES["small"], "Generator")
+    assert len(generators) == 2
+    assert all(key[0] == "small" and key[1].startswith("generator") for key in generators)
+
+    (tmp_path / "small" / "validation-latent-transformer-1000.json").write_text(
+        '{"metrics":{"spectral_loss":0.5}}', encoding="utf-8")
+    fresh = MONITOR.read_curve_data(tmp_path / "small")
+    assert fresh["mel_log1p"]["latent-transformer"] == [(500, .025)]
+    assert fresh["spectral_loss"]["latent-transformer"] == [(500, .63), (1000, .5)]
 
 
 def test_monitor_current_run_time_includes_inline_validation_without_pilot_time(tmp_path):
