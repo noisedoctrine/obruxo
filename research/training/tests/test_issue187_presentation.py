@@ -60,9 +60,27 @@ def test_monitor_keeps_elapsed_history_from_before_a_worker_restart(tmp_path):
         "2026-11-28T09:10:01+00:00 Stage 1 · Verify input receipts: 1/1 (running)\n",
         encoding="utf-8",
     )
-    records = MONITOR.read_timeline(output, datetime(2026, 11, 28, 9, 11, tzinfo=timezone.utc))
+    records, _ = MONITOR.read_timeline(output, datetime(2026, 11, 28, 9, 11, tzinfo=timezone.utc))
     assert records["Stage 2 · arm updates"]["seconds"] == 12
     assert records["Stage 1 · Verify input receipts"]["seconds"] == 1
+
+
+def test_monitor_current_run_time_includes_inline_validation_without_pilot_time(tmp_path):
+    (tmp_path / "events.log").write_text(
+        "2026-11-28T09:00:00+00:00 Stage 2 · arm updates: 0/500 (running)\n"
+        "2026-11-28T09:15:00+00:00 Stage 2 · arm updates: 500/500 (running)\n"
+        "2026-11-28T10:00:00+00:00 Stage 1 · Verify input receipts: 0/1 (running)\n"
+        "2026-11-28T10:00:30+00:00 Stage 1 · Verify input receipts: 1/1 (running)\n"
+        "2026-11-28T10:01:00+00:00 Stage 2 · arm updates: 0/6000 (running)\n"
+        "2026-11-28T11:23:00+00:00 Stage 2 · arm validation at 1,000: 0/256 (running)\n"
+        "2026-11-28T11:38:00+00:00 Stage 2 · arm validation at 1,000: 256/256 (running)\n"
+        "2026-11-28T11:38:00+00:00 Stage 2 · arm updates: 0/6000 (running)\n",
+        encoding="utf-8",
+    )
+    records, elapsed = MONITOR.read_timeline(tmp_path, datetime(2026, 11, 28, 11, 48, tzinfo=timezone.utc))
+    assert records["Stage 2 · arm updates"]["seconds"] == 107 * 60
+    assert "1h 48m 00s elapsed" in elapsed
+    assert "Optimizer updates 1h 32m 00s · Validation 15m 00s · Other 1m 00s" in elapsed
 
 
 def test_monitor_hides_curve_points_above_the_current_update_budget(tmp_path):

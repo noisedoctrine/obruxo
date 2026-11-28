@@ -1,6 +1,6 @@
 """Display the Issue 187 worker status without controlling the worker."""
 
-from datetime import datetime, timezone
+from datetime import datetime
 import json
 import math
 from pathlib import Path
@@ -21,9 +21,9 @@ def set_dpi_awareness():
             pass
 
 
-def read_timeline(output, now):
+def read_timeline(output, updated_at):
     pattern = re.compile(r"^(\S+) (.*?): (\d+)/(\d+) \(([^)]+)\)")
-    events = []
+    events, current_run = [], []
     paths = (output / "events.log", output.parent / "issue187-rescore" / "events.log")
     for path in paths:
         if not path.exists():
@@ -33,26 +33,31 @@ def read_timeline(output, now):
             match = pattern.match(line)
             if match:
                 timestamp, phase, done, total, state = match.groups()
-                phase = display_text(phase)
-                source_events.append((datetime.fromisoformat(timestamp), phase, int(done), int(total), state))
+                timestamp = datetime.fromisoformat(timestamp)
+                if timestamp <= updated_at:
+                    source_events.append((timestamp, display_text(phase), int(done), int(total), state))
         receipt_starts = [index for index, item in enumerate(source_events)
                           if item[1] == "Stage 1 · Verify input receipts" and item[2] == 0]
         latest_receipt = receipt_starts[-1] if receipt_starts else None
+        if path == paths[0]:
+            current_run = source_events[latest_receipt:] if latest_receipt is not None else source_events
         events.extend(item for index, item in enumerate(source_events)
                       if item[1] != "Stage 1 · Verify input receipts" or latest_receipt is None
                       or index >= latest_receipt)
-    if not events:
-        return {}
+    return summarize_phases(events, updated_at), describe_run_elapsed(current_run, updated_at)
+
+
+def summarize_phases(events, end):
     events.sort(key=lambda item: item[0])
     records, active = {}, None
 
-    def close(end, completed=False):
+    def close(timestamp, completed=False):
         nonlocal active
         if active is None:
             return
         record = records.setdefault(active["phase"], {"seconds": 0., "complete": False,
                                                         "started": active["start"], "segments": 0})
-        record["seconds"] += max(0., (end - active["start"]).total_seconds())
+        record["seconds"] += max(0., (timestamp - active["start"]).total_seconds())
         record["complete"] |= completed
         record["started"] = min(record["started"], active["start"])
         record["segments"] += 1
@@ -66,8 +71,27 @@ def read_timeline(output, now):
         if done >= total or state != "running":
             close(timestamp, completed=state == "complete" or (state == "running" and total > 0 and done >= total))
     if active:
-        close(now)
+        close(end)
     return records
+
+
+def describe_run_elapsed(events, updated_at):
+    if not events:
+        return ""
+    records = summarize_phases(events, updated_at)
+    started = events[0][0]
+    elapsed = (updated_at - started).total_seconds()
+    updates = sum(row["seconds"] for name, row in records.items()
+                  if name.startswith("Stage 2 ·") and name.endswith(" updates"))
+    validation = sum(row["seconds"] for name, row in records.items()
+                     if name.startswith("Stage 2 ·") and " validation at " in name)
+    clock = started.astimezone().strftime("%H:%M:%S")
+    wall = f"This run since {clock} · {format_elapsed(elapsed)} elapsed"
+    if not (updates or validation):
+        return wall
+    other = elapsed - updates - validation
+    return (f"{wall}\nOptimizer updates {format_elapsed(updates)} · Validation {format_elapsed(validation)}"
+            f" · Other {format_elapsed(other)}")
 
 
 def plan_tree():
@@ -279,7 +303,7 @@ def main(output):
                       font=tkfont.Font(root, family="Segoe UI", size=14, weight="bold"),
                       wraplength=int(dashboard_width * .88))
     phase.grid(row=0, column=0, sticky="w")
-    detail = ttk.Label(dashboard)
+    detail = ttk.Label(dashboard, justify="left", wraplength=int(dashboard_width * .88))
     detail.grid(row=1, column=0, sticky="w", pady=(6, 0))
     phase_bar = ttk.Progressbar(dashboard)
     phase_bar.grid(row=2, column=0, sticky="ew", pady=(10, 8))
@@ -393,10 +417,11 @@ def main(output):
             open_tree(node.get("children", []))
     open_tree(specs)
 
-    def refresh_tree(state, records, decisions, now):
+    def refresh_tree(state, records, decisions):
         current_stage = state.get("stage_index", 0)
+        active_phase = display_text(state["phase"]) if state["state"] == "running" else ""
         elapsed_values = {}
-        for iid, node in items.items():
+        for iid, node in reversed(items.items()):
             if node.get("stage"):
                 stage = node["stage"]
                 stage_events = [row for phase_name, row in records.items()
@@ -413,8 +438,6 @@ def main(output):
                     status = "Checkpoint" if stage_events else "Upcoming"
                 seconds = sum(row["seconds"] for row in stage_events)
                 stage_start = min((row["started"] for row in stage_events if row["started"]), default=None)
-                if status == "In progress" and stage_start:
-                    seconds = max(seconds, (now - stage_start).total_seconds())
                 if status == "Complete" and stage_start:
                     next_events = [row["started"] for name, row in records.items()
                                    if name.startswith(f"Stage {stage + 1} ·") and row["started"]]
@@ -468,24 +491,20 @@ def main(output):
                     elif decision:
                         status = "Complete"
             if matching:
-                record = max(matching, key=lambda pair: pair[1]["started"] or now)[1]
+                record = max(matching, key=lambda pair: pair[1]["started"])[1]
                 seconds = sum(item["seconds"] for _, item in matching)
                 if not artifact_complete:
                     status = "Complete" if record["complete"] else "Checkpoint"
-                if phase_match and phase_match in state.get("phase", ""):
-                    if not artifact_complete:
-                        status = "In progress"
-                        seconds = max(seconds, (now - (record["started"] or now)).total_seconds())
+                if any(name == active_phase for name, _ in matching):
+                    status = "In progress"
             if node.get("training_report"):
                 report_path = output / node["training_report"]
                 try:
                     report = json.loads(report_path.read_text(encoding="utf-8"))
                 except (OSError, ValueError):
                     report = None
-                active = (node.get("phase") in state.get("phase", "") and state.get("state") == "running")
+                active = active_phase == f"Stage 2 · {phase_match}"
                 status = training_status(report, active) or status
-                if report:
-                    seconds = max(seconds, float(report.get("elapsed_seconds", 0.) or 0.))
             if node["id"] == "stage2-gate":
                 stage2_state = decisions.get("stage2")
                 if stage2_state in ("analysis_required", "complete"):
@@ -511,13 +530,15 @@ def main(output):
         nonlocal learning_curves
         if not paused:
             try:
-                now = datetime.now(timezone.utc)
                 state = json.loads((output / "status.json").read_text(encoding="utf-8"))
                 done, total = state["completed"], max(1, state["total"])
                 stage, count = state["stage_index"], state["stage_count"]
-                updated = datetime.fromisoformat(state["updated_at"]).astimezone().strftime("%H:%M:%S")
+                updated_at = datetime.fromisoformat(state["updated_at"])
+                updated = updated_at.astimezone().strftime("%H:%M:%S")
+                records, run_elapsed = read_timeline(output, updated_at)
                 phase.config(text=f"{display_text(state['phase'])} · {state['state']}")
-                detail.config(text=f"{done:,} / {total:,} · {state['failures']:,} failures · updated {updated}")
+                progress = f"{done:,} / {total:,} · {state['failures']:,} failures · updated {updated}"
+                detail.config(text=f"{progress}\n{run_elapsed}" if run_elapsed else progress)
                 phase_bar.config(maximum=total, value=done)
                 overall.config(text=f"Stage {stage} of {count}")
                 stage_bar.config(maximum=count, value=(count if state["state"] == "complete" else stage - 1))
@@ -527,7 +548,7 @@ def main(output):
                 events.config(text="Recent events\n" + recent_event_text(state, tail))
                 decisions_path = output / "decisions.json"
                 decisions = json.loads(decisions_path.read_text(encoding="utf-8")) if decisions_path.exists() else {}
-                refresh_tree(state, read_timeline(output, now), decisions, now)
+                refresh_tree(state, records, decisions)
                 learning_curves = read_learning_curves(output)
                 redraw_curves()
             except (OSError, ValueError, KeyError, TypeError):
