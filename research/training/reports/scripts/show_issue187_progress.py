@@ -618,9 +618,9 @@ def family_activity(view, setup, family):
 
 
 def series_style(family, mode):
-    colors = {("medium", "latent"): "#15609a", ("medium", "generator"): "#7741a7",
-              ("small", "latent"): "#237763", ("small", "generator"): "#b2501d"}
-    return colors[(family, mode.split("-", 1)[0])], (7, 4) if mode.endswith("transformer") else ()
+    colors = {("medium", "latent"): "#004C99", ("medium", "generator"): "#A63A00",
+              ("small", "latent"): "#006B3C", ("small", "generator"): "#9B2168"}
+    return colors[(family, mode.split("-", 1)[0])], mode.endswith("transformer")
 
 
 def main(output, *, small=False, small_study=None, small_recovery=None):
@@ -643,6 +643,9 @@ def main(output, *, small=False, small_study=None, small_recovery=None):
     body = tkfont.Font(root, family="Segoe UI", size=10)
     heading = tkfont.Font(root, family="Segoe UI", size=10, weight="bold")
     legend_font = tkfont.Font(root, family="Segoe UI", size=9)
+    curve_width = max(3, round(body.metrics("linespace") / 8))
+    point_radius = curve_width + 2
+    dash_pattern = (3 * curve_width, 2 * curve_width)
     style = ttk.Style(root)
     style.configure("Treeview", font=body, rowheight=body.metrics("linespace") + 10)
     style.configure("Treeview.Heading", font=heading)
@@ -746,6 +749,13 @@ def main(output, *, small=False, small_study=None, small_recovery=None):
     curve_data = {family: {} for family in run_paths}
     compact_training = False
 
+    def draw_marker(surface, x, y, color, transformer, radius):
+        if transformer:
+            return surface.create_polygon(x, y - radius, x + radius, y, x, y + radius, x - radius, y,
+                                          fill=color, outline="white")
+        return surface.create_oval(x - radius, y - radius, x + radius, y + radius,
+                                   fill=color, outline="white")
+
     def draw_legend(series):
         legend.delete("all")
         width = max(160, legend.winfo_width())
@@ -757,7 +767,7 @@ def main(output, *, small=False, small_study=None, small_recovery=None):
         cols = 2 if width >= 650 else 1
         slot = width / cols
         line = legend_font.metrics("linespace")
-        key = legend.create_text(8, 2, text="Solid: Residual MLP  ·  Dashed: Transformer  ·  Gray: no data",
+        key = legend.create_text(8, 2, text="Circle / solid: Residual MLP  ·  Diamond / dashed: Transformer  ·  Gray: no data",
                                  anchor="nw", font=legend_font, width=width - 16, fill="#555555")
         y = legend.bbox(key)[3] + 3
         items = list(groups.items())
@@ -765,14 +775,19 @@ def main(output, *, small=False, small_study=None, small_recovery=None):
             bottom = y + line
             for index, (model, variants) in enumerate(items[start:start + cols]):
                 x = index * slot + 8
+                mark_y = y + line / 2
                 for j, (key, has_data) in enumerate(variants):
-                    color, dash = series_style(*key)
-                    mark = x + j * 30
-                    legend.create_line(mark, y + line / 2, mark + 24, y + line / 2,
-                                       fill=color if has_data else "#8b8b8b", width=2, dash=dash)
-                label = model + (" · no data" if not any(ok for _, ok in variants) else "")
-                item = legend.create_text(x + 62, y, text=label, anchor="nw", font=legend_font,
-                                          fill="#202020", width=int(slot - 74))
+                    color, transformer = series_style(*key)
+                    color = color if has_data else "#8b8b8b"
+                    mark = x + j * 43
+                    legend.create_line(mark, mark_y, mark + 35, mark_y, fill=color,
+                                       width=curve_width, dash=dash_pattern if transformer else ())
+                    draw_marker(legend, mark + 17.5, mark_y, color, transformer, point_radius - 1)
+                has_any_data = any(ok for _, ok in variants)
+                label = model if has_any_data else f"{model} · no data"
+                label_color = series_style(*variants[0][0])[0] if has_any_data else "#555555"
+                item = legend.create_text(x + 87, y, text=label, anchor="nw", font=legend_font,
+                                          fill=label_color, width=int(slot - 99))
                 bottom = max(bottom, legend.bbox(item)[3])
             y = bottom + 4
         height = max(20, y)
@@ -824,17 +839,20 @@ def main(output, *, small=False, small_study=None, small_recovery=None):
             canvas.create_line(x, bottom, x, bottom + 4, fill="#777777")
             canvas.create_text(x, bottom + 6, text=f"{fraction * x_max:,.0f}", anchor="n", font=body)
         canvas.create_text((left + right) / 2, bottom + line + 7, text="Updates", anchor="n", font=body)
+        markers = []
         for key, values in series.items():
-            color, dash = series_style(*key)
+            color, transformer = series_style(*key)
             dots = [(left + step / x_max * (right - left), bottom - (value - low) / (high - low) * (bottom - top))
                     for step, value in values]
             if len(dots) > 1:
-                canvas.create_line(*[coordinate for dot in dots for coordinate in dot], fill=color, width=2, dash=dash)
-            for (x, py), (step, value) in zip(dots, values, strict=True):
-                dot = canvas.create_oval(x - 4, py - 4, x + 4, py + 4, fill=color, outline=color)
-                label = f"{names[key[0]][key[1]]} · {step:,} updates · {value:.6g}"
-                canvas.tag_bind(dot, "<Enter>", lambda _e, info=label: hover.config(text=info))
-                canvas.tag_bind(dot, "<Leave>", lambda _e: hover.config(text="Hover for value"))
+                canvas.create_line(*[coordinate for dot in dots for coordinate in dot], fill=color,
+                                   width=curve_width, dash=dash_pattern if transformer else ())
+            markers.extend((key, point, value, color, transformer) for point, value in zip(dots, values, strict=True))
+        for (family, mode), (x, py), (step, value), color, transformer in markers:
+            dot = draw_marker(canvas, x, py, color, transformer, point_radius)
+            label = f"{names[family][mode]} · {step:,} updates · {value:.6g}"
+            canvas.tag_bind(dot, "<Enter>", lambda _e, info=label: hover.config(text=info))
+            canvas.tag_bind(dot, "<Leave>", lambda _e: hover.config(text="Hover for value"))
 
     def redraw_curves(_event=None):
         canvas.delete("all")
