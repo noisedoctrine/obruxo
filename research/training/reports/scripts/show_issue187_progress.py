@@ -365,8 +365,10 @@ def main(output):
     stage_bar.grid(row=4, column=0, sticky="ew", pady=(6, 18))
     events = ttk.Label(dashboard, justify="left", wraplength=int(dashboard_width * .88))
     events.grid(row=5, column=0, sticky="nw")
-    ttk.Label(dashboard, text="Training and validation curves", font=heading_font).grid(
-        row=6, column=0, sticky="w", pady=(10, 2))
+    curve_controls = ttk.Frame(dashboard)
+    curve_controls.grid(row=6, column=0, sticky="w", pady=(10, 2))
+    ttk.Label(curve_controls, text="Curve range", font=heading_font).pack(side="left", padx=(0, 8))
+    curve_range = tk.StringVar(root, value="full")
     curve_canvas = tk.Canvas(dashboard, height=430, background="white", highlightthickness=1,
                              highlightbackground="#b5b5b5")
     curve_canvas.grid(row=7, column=0, sticky="nsew")
@@ -384,16 +386,21 @@ def main(output):
                                      fill="#555555", font=body_font)
             return
         x_max = max(1, max(x for x, _ in points))
-        first_update = min(x for x, _ in points)
-        later = {mode: [(x, value) for x, value in values if x > first_update]
-                 for mode, values in series.items()}
-        detail_points = [(x, value) for values in later.values() for x, value in values]
+        if curve_range.get() == "detail":
+            first_update = min(x for x, _ in points)
+            series = {mode: [(x, value) for x, value in values if x > first_update]
+                      for mode, values in series.items()}
+            points = [(x, value) for values in series.values() for x, value in values]
+            if not points:
+                curve_canvas.create_text(10, y + height / 2, text="Waiting for later points", anchor="w",
+                                         fill="#555555", font=body_font)
+                return
         colors = ("#1464a5", "#7741a7", "#c45820", "#268062")
         names = CONFIGURATION_NAMES
         slot = (width - 20) / 2
         legend_width = max(90, int(slot - 30))
         wrapped = any(legend_font.measure(names.get(mode, mode)) > legend_width for mode in series)
-        legend_row_height = 32 if wrapped else 21
+        legend_row_height = legend_font.metrics("linespace") * (2 if wrapped else 1) + 6
         legend_y = y + 38
         for index, mode in enumerate(series):
             color = colors[index % len(colors)]
@@ -403,56 +410,48 @@ def main(output):
             curve_canvas.create_text(legend_x + 23, row_y, text=names.get(mode, mode), anchor="w",
                                      justify="left", width=legend_width, fill=color, font=legend_font)
 
-        def draw_panel(panel_x, panel_width, label, panel_series):
-            panel_points = [(x, value) for values in panel_series.values() for x, value in values]
-            if not panel_points:
-                curve_canvas.create_text(panel_x + 8, y + 68, text=f"{label}: no later points",
-                                         anchor="nw", fill="#555555", font=body_font)
-                return
-            y_min, y_max = min(value for _, value in panel_points), max(value for _, value in panel_points)
-            padding = max((y_max - y_min) * .12, abs(y_max) * .02, 1e-8)
-            y_min, y_max = y_min - padding, y_max + padding
-            y_ticks = [y_min + fraction * (y_max - y_min) for fraction in (0., .5, 1.)]
-            y_labels = [f"{value:.3g}" for value in y_ticks]
-            left = panel_x + max(48, max(body_font.measure(tick) for tick in y_labels) + 12)
-            heading_y = y + (82 if wrapped else 72)
-            right, top, bottom = panel_x + panel_width - 8, heading_y + 23, y + height - 32
-            curve_canvas.create_text(panel_x + 8, heading_y, text=label, anchor="nw", fill="#444444",
-                                     font=body_font)
-            for fraction, tick in zip((0., .5, 1.), y_labels, strict=True):
-                grid_y = bottom - fraction * (bottom - top)
-                curve_canvas.create_line(left, grid_y, right, grid_y, fill="#e1e1e1")
-                curve_canvas.create_text(left - 6, grid_y, text=tick, anchor="e", fill="#555555",
-                                         font=body_font)
-            curve_canvas.create_line(left, top, left, bottom, fill="#777777")
-            curve_canvas.create_line(left, bottom, right, bottom, fill="#777777")
-            for index, (mode, values) in enumerate(panel_series.items()):
-                coords = []
-                for step, value in values:
-                    px = left + step / x_max * (right - left)
-                    py = bottom - (value - y_min) / (y_max - y_min) * (bottom - top)
-                    coords.extend((px, py))
-                color = colors[index % len(colors)]
-                if len(coords) >= 4:
-                    curve_canvas.create_line(*coords, fill=color, width=2)
-                for px, py in zip(coords[::2], coords[1::2], strict=True):
-                    curve_canvas.create_oval(px - 3, py - 3, px + 3, py + 3, fill=color, outline=color)
-            for fraction in (0., .5, 1.):
-                tick_x = left + fraction * (right - left)
-                curve_canvas.create_line(tick_x, bottom, tick_x, bottom + 5, fill="#777777")
-                curve_canvas.create_text(tick_x, bottom + 7, text=f"{fraction * x_max:,.0f}", anchor="n",
-                                         fill="#555555", font=body_font)
-
-        gap = 12
-        panel_width = (width - 20 - gap) / 2
-        draw_panel(10, panel_width, "Full y range", series)
-        draw_panel(10 + panel_width + gap, panel_width, "Detail · after first update", later if detail_points else series)
+        y_min, y_max = min(value for _, value in points), max(value for _, value in points)
+        padding = max((y_max - y_min) * .12, abs(y_max) * .02, 1e-8)
+        y_min, y_max = y_min - padding, y_max + padding
+        fractions = (0., .5, 1.)
+        y_labels = [f"{y_min + fraction * (y_max - y_min):.3g}" for fraction in fractions]
+        left = max(48, max(body_font.measure(tick) for tick in y_labels) + 12)
+        right = width - body_font.measure(f"{x_max:,}") / 2 - 8
+        top = legend_y + ((len(series) - 1) // 2 + .5) * legend_row_height + 8
+        bottom = y + height - body_font.metrics("linespace") - 12
+        if bottom <= top:
+            return
+        for fraction, tick in zip(fractions, y_labels, strict=True):
+            grid_y = bottom - fraction * (bottom - top)
+            curve_canvas.create_line(left, grid_y, right, grid_y, fill="#e1e1e1")
+            curve_canvas.create_text(left - 6, grid_y, text=tick, anchor="e", fill="#555555", font=body_font)
+        curve_canvas.create_line(left, top, left, bottom, fill="#777777")
+        curve_canvas.create_line(left, bottom, right, bottom, fill="#777777")
+        for index, values in enumerate(series.values()):
+            coords = []
+            for step, value in values:
+                px = left + step / x_max * (right - left)
+                py = bottom - (value - y_min) / (y_max - y_min) * (bottom - top)
+                coords.extend((px, py))
+            color = colors[index % len(colors)]
+            if len(coords) >= 4:
+                curve_canvas.create_line(*coords, fill=color, width=2)
+            for px, py in zip(coords[::2], coords[1::2], strict=True):
+                curve_canvas.create_oval(px - 3, py - 3, px + 3, py + 3, fill=color, outline=color)
+        for fraction in fractions:
+            tick_x = left + fraction * (right - left)
+            curve_canvas.create_line(tick_x, bottom, tick_x, bottom + 5, fill="#777777")
+            curve_canvas.create_text(tick_x, bottom + 7, text=f"{fraction * x_max:,.0f}", anchor="n",
+                                     fill="#555555", font=body_font)
 
     def redraw_curves(_event=None):
         curve_canvas.delete("all")
         height = max(160, curve_canvas.winfo_height() // 2)
         draw_plot("Training objective", learning_curves["training"], 0, height)
         draw_plot("Validation MEL-log1p", learning_curves["validation"], height, height)
+    for label, value in (("Full range", "full"), ("After first update", "detail")):
+        ttk.Radiobutton(curve_controls, text=label, value=value, variable=curve_range,
+                        command=redraw_curves).pack(side="left", padx=(0, 8))
     curve_canvas.bind("<Configure>", redraw_curves)
     specs, items = plan_tree(), {}
 
