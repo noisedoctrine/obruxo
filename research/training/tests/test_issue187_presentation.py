@@ -240,6 +240,11 @@ def test_formal_stage2_runs_to_its_update_budget_without_wall_clock_cutoff():
                            and node.args[0].value == "--target-step")
     choices = next(keyword.value for keyword in target_argument.keywords if keyword.arg == "choices")
     assert tuple(value.value for value in choices.elts) == (500, 6000)
+    round_argument = next(node for node in ast.walk(cli) if isinstance(node, ast.Call)
+                          and isinstance(node.func, ast.Attribute) and node.func.attr == "add_argument"
+                          and node.args and getattr(node.args[0], "value", None) == "--round-only")
+    choices = next(keyword.value for keyword in round_argument.keywords if keyword.arg == "choices")
+    assert tuple(value.value for value in choices.elts) == (1500, 3000, 4500, 6000)
 
 
 def test_stage2_finishes_stable_audio_3_medium_arms_before_same_l():

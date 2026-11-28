@@ -449,8 +449,9 @@ def small_preparation(study, recovery, now):
     elif cache_row.state in ("Failed", "Blocked"):
         slot = TaskRow("Blocked", note="The CPU latent cache must pass before XPU qualification.")
     elif ready:
-        slot = (TaskRow("Blocked", note=reason) if reason else
-                TaskRow("Waiting", note="Small is queued behind the four Medium configurations."))
+        schedule = read_document(study / "schedule.json")
+        slot = (TaskRow("Blocked", note=schedule.get("message", reason)) if schedule.get("state") == "failed" or reason
+                else TaskRow("Waiting", note=schedule.get("message") or "Small is queued behind Medium."))
     else:
         slot = TaskRow()
     if qualification.state == "Upcoming" and slot.state == "Blocked":
@@ -599,9 +600,10 @@ def family_activity(view, setup, family):
         clock = datetime.fromisoformat(state["updated_at"]).astimezone().strftime("%H:%M:%S")
         phase = display_text(state["phase"], view.names).removeprefix(f"Stage {state['stage_index']} · ")
         progress = progress_text(state["completed"], state["total"])
-        details = f"{phase} · {progress} · {state['state']} · updated {clock}"
+        details = f"{phase} · {progress} · {state['state'].replace('_', ' ')} · updated {clock}"
         error = state["state"] in ("failed", "blocked", "incomplete")
-        note = state.get("message") if error else round_progress_text(view.output, view.decisions)
+        note = state.get("message") if error or state["state"] == "waiting" else round_progress_text(
+            view.output, view.decisions)
         return "\n".join(part for part in (details, note) if part), error
 
     phases = (("recovery", "Vital recovery"), ("cpu-cache", "SAME-S CPU cache"), ("xpu-slot", "XPU access"),
@@ -917,7 +919,15 @@ def main(output, *, small=False, small_study=None, small_recovery=None):
             try:
                 views = {family: read_run(path, names[family]) for family, path in run_paths.items()}
                 setup = {}
+                schedule = {}
                 if combined:
+                    schedule = read_document(small_study / "schedule.json")
+                    if schedule.get("medium_released"):
+                        for family, view in views.items():
+                            if (view.state["state"] == "running"
+                                and (schedule.get("family") != family or schedule.get("state") == "failed")):
+                                views[family] = view._replace(state={**view.state, "state": "waiting",
+                                                                    "message": schedule.get("message")})
                     medium_smoke = read_run(output.parent / "issue187-selected-smoke", names["medium"])
                     qualified = medium_smoke.decisions.get("qualified_configurations", [])
                     row = run_task(medium_smoke, "", completed=set(qualified) == set(ADAPTERS))
@@ -927,6 +937,11 @@ def main(output, *, small=False, small_study=None, small_recovery=None):
                                   small_preparation(small_study, small_recovery, datetime.now(timezone.utc)).items()})
                 first_refresh = not displayed_rows
                 displayed_rows = project_tree(entries, views, setup)
+                if schedule.get("message"):
+                    stage2 = displayed_rows["stage2"]
+                    displayed_rows["stage2"] = stage2._replace(
+                        state="Stopped" if schedule["state"] == "failed" else stage2.state,
+                        note=schedule["message"])
                 for iid, row in displayed_rows.items():
                     tree.item(iid, values=(row.state, row.progress, format_elapsed(row.seconds)),
                               tags=(tags.get(row.state, "upcoming"),))

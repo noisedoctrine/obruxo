@@ -712,7 +712,8 @@ def inverse_panel(output, adapter, controls, plan, progress):
 
 def run_later_stages(output, selection, plan, training, validation, controls, waves, progress, *,
                      recovered, prior_run=None, midi_checkpoint, smoke=False,
-                     qualification=None, target_step=500, inversion_decision=None, prepared_latents=None):
+                     qualification=None, target_step=500, inversion_decision=None, prepared_latents=None,
+                     single_round=False):
     path = output / "decisions.json"
     decision = experiment.read_json(path) if path.is_file() else {}
     winner = selection["codec"]
@@ -849,20 +850,20 @@ def run_later_stages(output, selection, plan, training, validation, controls, wa
         return "complete"
     reports_path = output / "stage2.json"
     reports = experiment.read_json(reports_path) if reports_path.is_file() else {}
-    if not smoke and target_step == MAX_UPDATES:
-        qualified &= {name for name, report in reports.items()
-                      if report["updates"] >= 500 and not report.get("stopped")}
-        if not qualified:
-            decision.update(stage2="incomplete", stage3="not_started", reason="no viable 500-update pilot")
-            BASE.write_json(path, decision)
-            return "incomplete"
-
     names = [f"{mode}-{backbone}" for mode in available for backbone in ("residual_mlp", "transformer")
              if smoke or f"{mode}-{backbone}" in qualified]
     for name in names:
         arm_path = output / f"arm-{name}.json"
         if arm_path.is_file():
             reports[name] = experiment.read_json(arm_path)
+    if not smoke and target_step > 500:
+        qualified &= {name for name, report in reports.items()
+                      if report["updates"] >= 500 and not report.get("stopped")}
+        if not qualified or (single_round and not set(names) <= qualified):
+            decision.update(stage2="incomplete", stage3="not_started", reason="missing a viable 500-update pilot")
+            BASE.write_json(path, decision)
+            return "incomplete"
+        names = [name for name in names if name in qualified]
 
     def train_round(target, skip_validated):
         for mode in available:
@@ -899,9 +900,9 @@ def run_later_stages(output, selection, plan, training, validation, controls, wa
                 del adapter, generator
                 torch.xpu.empty_cache()
 
-    if not smoke and target_step == MAX_UPDATES:
+    if not smoke and target_step > 500:
         decision.update(stage2_round_targets=list(ROUND_TARGETS), stage2_round_configurations=names)
-        for target in ROUND_TARGETS:
+        for target in (target_step,) if single_round else ROUND_TARGETS:
             decision["stage2_round_target"] = target
             BASE.write_json(path, decision)
             train_round(target, skip_validated=True)
@@ -912,7 +913,7 @@ def run_later_stages(output, selection, plan, training, validation, controls, wa
                 return "incomplete"
         decision.pop("stage2_round_target", None)
     else:
-        train_round(target_step, skip_validated=False)
+        train_round(target_step, skip_validated=not smoke)
     BASE.write_json(reports_path, reports)
     if smoke:
         qualified = [name for name, report in reports.items()
@@ -922,10 +923,12 @@ def run_later_stages(output, selection, plan, training, validation, controls, wa
         BASE.write_json(path, decision)
         return "qualified" if qualified else "blocked"
 
-    finished = {name: report["checkpoints"][str(MAX_UPDATES)] for name, report in reports.items()
-                if str(MAX_UPDATES) in report["checkpoints"]}
+    finished = {name for name, report in reports.items() if round_checkpoint(output, name, report, MAX_UPDATES)}
     pilot_ready = any(report["updates"] >= 500 and not report["stopped"] for report in reports.values())
-    state = "analysis_required" if finished else "pilot_complete" if pilot_ready else "incomplete"
+    if single_round and target_step < MAX_UPDATES:
+        state = "round_complete"
+    else:
+        state = "analysis_required" if finished else "pilot_complete" if pilot_ready else "incomplete"
     decision.update(stage2=state,
                     stage3="waiting_for_stage2_decision" if finished else "not_started",
                     completed_configurations=sorted(finished))

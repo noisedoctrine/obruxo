@@ -319,7 +319,8 @@ def retrieve(output, name, codec, progress):
 
 
 def run(output, *, selection=None, prior_run=None, recovered=None, midi_checkpoint=None, smoke=False,
-        qualification=None, target_step=500, inversion_decision=None, prepare_latents=False, prepared_latents=None):
+        qualification=None, target_step=500, inversion_decision=None, prepare_latents=False, prepared_latents=None,
+        single_round=False):
     torch.set_num_threads(4)
     output.mkdir(parents=True, exist_ok=True)
     progress = Progress(output)
@@ -353,7 +354,7 @@ def run(output, *, selection=None, prior_run=None, recovered=None, midi_checkpoi
                                      progress, recovered=recovered, prior_run=prior_run,
                                      midi_checkpoint=midi_checkpoint, smoke=smoke, qualification=qualification,
                                      target_step=target_step, inversion_decision=inversion_decision,
-                                     prepared_latents=prepared_latents)
+                                     prepared_latents=prepared_latents, single_round=single_round)
             if state != "blocked":
                 progress.update(progress.done, state=state)
             return
@@ -390,7 +391,10 @@ if __name__ == "__main__":
     parser.add_argument("--qualification", type=Path, help="passing selected-model qualification decisions")
     parser.add_argument("--prepare-latents", action="store_true", help="build a separate SAME-S cache entirely on CPU")
     parser.add_argument("--prepared-latents", type=Path, help="receipt-checked CPU SAME-S cache for XPU qualification or training")
-    parser.add_argument("--target-step", type=int, choices=(500, 6000), default=500)
+    targets = parser.add_mutually_exclusive_group()
+    targets.add_argument("--target-step", type=int, choices=(500, 6000), default=500)
+    targets.add_argument("--round-only", type=int, choices=(1500, 3000, 4500, 6000),
+                         help="complete exactly one matched round and exit")
     parser.add_argument("--inversion-decision", type=Path, help="reviewed Stage 2 selection to take to Stage 3")
     args = parser.parse_args()
     if args.selection and not all((args.prior_run, args.recovered)):
@@ -403,9 +407,11 @@ if __name__ == "__main__":
         parser.error("--prepare-latents requires a Small selection and runs by itself")
     if args.prepared_latents and (not args.selection or args.prepared_latents.resolve() == args.output.resolve()):
         parser.error("--prepared-latents must be separate from the run --output and requires --selection")
+    if args.round_only and (not args.selection or args.smoke or args.prepare_latents or args.inversion_decision):
+        parser.error("--round-only requires a formal Stage 2 selection")
     if args.selection and not args.smoke and not args.prepare_latents and args.qualification is None:
         parser.error("formal execution requires --qualification with the smoke decision record")
     run(args.output.resolve(), selection=args.selection, prior_run=args.prior_run, recovered=args.recovered,
         midi_checkpoint=args.midi_checkpoint, smoke=args.smoke, qualification=args.qualification,
-        target_step=args.target_step, inversion_decision=args.inversion_decision,
-        prepare_latents=args.prepare_latents, prepared_latents=args.prepared_latents)
+        target_step=args.round_only or args.target_step, inversion_decision=args.inversion_decision,
+        prepare_latents=args.prepare_latents, prepared_latents=args.prepared_latents, single_round=bool(args.round_only))
