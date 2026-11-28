@@ -20,6 +20,12 @@ The #173 run retains legacy per-case MR-STFT, but the listening WAVs are later, 
 
 The local handoff has separate logs in `tmp/issue187-rescore`, `tmp/issue187-selected-smoke` and `tmp/issue187-formal`. After the 500-update pilots, the runner takes all viable configurations through matched rounds at 1,500, 3,000, 4,500 and 6,000 updates. It validates every 500 updates and reuses exact milestone results from arms that have already advanced. Each round publishes a local `stage2-round-<updates>.md` table with MEL-log1p and the common #185 spectral loss before the next round begins. The locked CIR scorer follows validation manifests independently. The native inversion panel requires an explicit Stage 2 evidence-based decision.
 
+### Supplemental Small Music comparison
+
+The [recorded Small checkpoints](STAGE2_SMALL_SELECTION.json) mirror Medium with four configurations: Residual MLP and Transformer feeding either the SAME-S decoder or Stable Audio 3 Small Music. All 244 tensors in the generator's embedded codec match the standalone SAME-S checkpoint byte for byte. This comparison uses the published training and validation panel and a separate output directory.
+
+Replay only missing Vital source audio in parallel using the original worker prefixes, then run `run_issue187_surrogates.py --prepare-latents` on CPU to build the 2,174-pair SAME-S cache. The [Windows queue](../scripts/run_issue187_small.ps1) waits for that verified replay, builds the cache, then waits for all four Medium configurations to release XPU before qualifying Small. Qualification checks CPU versus XPU latents on 12 source clips (`rtol=1e-3`, `atol=5e-4`) and runs an optimizer update and acoustic validation for all four configurations. The queue requires qualification, then runs the same pilots and matched rounds. It writes the Small results under `formal` within the new output. To view that run, pass the `formal` directory and `--small` to [the monitor](../scripts/show_issue187_progress.py). Small XPU qualification and training are pending.
+
 **No Stage 2 model-quality result is claimed:** this change prepares the frozen MIDI path and the two adapter arms; it does not train them or select an audio trunk. CPU parity against the released SpanSynth-Edit implementation is exact. The XPU checks below distinguish the passing native flow-matching objective from the still-failing Transformer sampler backward.
 
 ## Implemented architecture

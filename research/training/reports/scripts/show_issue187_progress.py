@@ -1,5 +1,6 @@
 """Display the Issue 187 worker status without controlling the worker."""
 
+import argparse
 from datetime import datetime
 import json
 import math
@@ -9,6 +10,21 @@ import sys
 import tkinter as tk
 from tkinter import font as tkfont
 from tkinter import ttk
+
+
+ADAPTERS = tuple(f"{arm}-{backbone}" for arm in ("latent", "generator")
+                 for backbone in ("residual_mlp", "transformer"))
+CONFIGURATION_NAMES = {
+    "latent-residual_mlp": "Residual MLP + SAME-L",
+    "latent-transformer": "Transformer + SAME-L",
+    "generator-residual_mlp": "Residual MLP + Stable Audio 3 Medium",
+    "generator-transformer": "Transformer + Stable Audio 3 Medium",
+}
+SMALL_CONFIGURATION_NAMES = {mode: label.replace("Stable Audio 3 Medium", "Stable Audio 3 Small Music")
+                             .replace("SAME-L", "SAME-S") for mode, label in CONFIGURATION_NAMES.items()}
+MAX_UPDATES = 6_000
+CHECKPOINT_INTERVAL = 500
+MILESTONES = tuple(range(0, MAX_UPDATES + 1, CHECKPOINT_INTERVAL))
 
 
 def set_dpi_awareness():
@@ -21,7 +37,7 @@ def set_dpi_awareness():
             pass
 
 
-def read_timeline(output, updated_at, state=None):
+def read_timeline(output, updated_at, state=None, names=CONFIGURATION_NAMES):
     pattern = re.compile(r"^(\S+) (.*?): (\d+)/(\d+) \(([^)]+)\)")
     events, current_run = [], []
     paths = (output / "events.log", output.parent / "issue187-rescore" / "events.log")
@@ -47,7 +63,7 @@ def read_timeline(output, updated_at, state=None):
     records = summarize_phases(events, updated_at)
     if state:
         events.append((updated_at, display_text(state["phase"]), state["completed"], state["total"], state["state"]))
-    return records, describe_run_elapsed(current_run, updated_at), checkpoint_update_times(events)
+    return records, describe_run_elapsed(current_run, updated_at), checkpoint_update_times(events, names)
 
 
 def summarize_phases(events, end):
@@ -101,15 +117,15 @@ def checkpoint_target(update):
     return ((update + CHECKPOINT_INTERVAL - 1) // CHECKPOINT_INTERVAL) * CHECKPOINT_INTERVAL
 
 
-def checkpoint_update_times(events):
+def checkpoint_update_times(events, names=CONFIGURATION_NAMES):
     """Assign logged update intervals to their next validation milestone."""
-    names = {f"Stage 2 · {label} updates": mode for mode, label in CONFIGURATION_NAMES.items()}
+    modes = {f"Stage 2 · {label} updates": mode for mode, label in names.items()}
     elapsed = {}
     for before, after in zip(events, events[1:]):
-        mode = names.get(before[1])
+        mode = modes.get(before[1])
         if mode is None or before[4] != "running":
             continue
-        validation_prefix = f"Stage 2 · {CONFIGURATION_NAMES[mode]} validation at "
+        validation_prefix = f"Stage 2 · {names[mode]} validation at "
         if after[1] == before[1] and after[2] > 0:
             target = checkpoint_target(after[2])
         elif after[1].startswith(validation_prefix):
@@ -121,8 +137,8 @@ def checkpoint_update_times(events):
     return elapsed
 
 
-def checkpoint_row(output, mode, target, report, state, records, update_times):
-    label = CONFIGURATION_NAMES[mode]
+def checkpoint_row(output, mode, target, report, state, records, update_times, names=CONFIGURATION_NAMES):
+    label = names[mode]
     validation = f"Stage 2 · {label} validation at {target:,}"
     validation_seconds = records.get(validation, {}).get("seconds")
     training_seconds = update_times.get((mode, target))
@@ -149,7 +165,7 @@ def checkpoint_row(output, mode, target, report, state, records, update_times):
     return "Upcoming", seconds
 
 
-def plan_tree():
+def plan_tree(names=CONFIGURATION_NAMES):
     def leaf(key, title, phase=None, artifact=None, decision=None):
         return {"id": key, "title": title, "phase": phase, "artifact": artifact, "decision": decision}
 
@@ -170,7 +186,7 @@ def plan_tree():
                    phase="-embedded", decision="stage1_selected"),
               leaf("latent-cache", "Cache decoder latents", "Cache decoder input latents")]
     for mode in ADAPTERS:
-        name = CONFIGURATION_NAMES[mode]
+        name = names[mode]
         report = f"arm-{mode}.json"
         arm = [leaf(f"{mode}-load", "Initialize arm", f"Load {name} arm", artifact=report)]
         arm.extend({"id": f"{mode}-checkpoint-{step}", "checkpoint": (mode, step),
@@ -181,8 +197,8 @@ def plan_tree():
         leaf("stage2-gate", "Compare to direct baseline; apply Stage 2 gate", artifact="stage2.json",
              decision="stage2_selected"),
     )
-    stage3 = [leaf(f"stage3-{mode}", f"Optimize and render 192 cases · {CONFIGURATION_NAMES[mode]}",
-                   f"Native Vital inversion with {CONFIGURATION_NAMES[mode]}", artifact=f"stage3-{mode}.json")
+    stage3 = [leaf(f"stage3-{mode}", f"Optimize and render 192 cases · {names[mode]}",
+                   f"Native Vital inversion with {names[mode]}", artifact=f"stage3-{mode}.json")
               for mode in ADAPTERS]
     stage3.append(leaf("stage3-summary", "Summarize inversion and diagnostics", artifact="stage3.json",
                        decision="stage3"))
@@ -251,19 +267,6 @@ def read_learning_curves(output):
     return curves
 
 
-ADAPTERS = tuple(f"{arm}-{backbone}" for arm in ("latent", "generator")
-                 for backbone in ("residual_mlp", "transformer"))
-CONFIGURATION_NAMES = {
-    "latent-residual_mlp": "Residual MLP + SAME-L",
-    "latent-transformer": "Transformer + SAME-L",
-    "generator-residual_mlp": "Residual MLP + Stable Audio 3 Medium",
-    "generator-transformer": "Transformer + Stable Audio 3 Medium",
-}
-MAX_UPDATES = 6_000
-CHECKPOINT_INTERVAL = 500
-MILESTONES = tuple(range(0, MAX_UPDATES + 1, CHECKPOINT_INTERVAL))
-
-
 def display_text(value):
     for internal, display in CONFIGURATION_NAMES.items():
         value = value.replace(internal, display)
@@ -287,10 +290,11 @@ def recent_event_text(state, lines):
     return "\n".join((live, *recent))
 
 
-def main(output):
+def main(output, *, small=False):
     set_dpi_awareness()
     root = tk.Tk()
-    root.title("OBRUXO · Issue 187 Vital surrogates")
+    root.title("OBRUXO · Issue 187 Vital surrogates" + (" · Small Music" if small else ""))
+    names = SMALL_CONFIGURATION_NAMES if small else CONFIGURATION_NAMES
     screen_width, screen_height = root.winfo_screenwidth(), root.winfo_screenheight()
     window_width, window_height = int(screen_width * .94), int(screen_height * .86)
     panel_width = int(window_width * .52)
@@ -396,7 +400,6 @@ def main(output):
                                          fill="#555555", font=body_font)
                 return
         colors = ("#1464a5", "#7741a7", "#c45820", "#268062")
-        names = CONFIGURATION_NAMES
         slot = (width - 20) / 2
         legend_width = max(90, int(slot - 30))
         wrapped = any(legend_font.measure(names.get(mode, mode)) > legend_width for mode in series)
@@ -453,7 +456,7 @@ def main(output):
         ttk.Radiobutton(curve_controls, text=label, value=value, variable=curve_range,
                         command=redraw_curves).pack(side="left", padx=(0, 8))
     curve_canvas.bind("<Configure>", redraw_curves)
-    specs, items = plan_tree(), {}
+    specs, items = plan_tree(names), {}
 
     def insert(nodes, parent=""):
         for node in nodes:
@@ -532,7 +535,8 @@ def main(output):
                 continue
             if "checkpoint" in node:
                 mode, target = node["checkpoint"]
-                status, seconds = checkpoint_row(output, mode, target, arm_reports[mode], state, records, update_times)
+                status, seconds = checkpoint_row(output, mode, target, arm_reports[mode], state, records,
+                                                 update_times, names)
                 set_row_status(iid, status)
                 tree.set(iid, "elapsed", format_elapsed(seconds))
                 elapsed_values[iid] = seconds or 0.
@@ -591,7 +595,7 @@ def main(output):
                 stage, count = state["stage_index"], state["stage_count"]
                 updated_at = datetime.fromisoformat(state["updated_at"])
                 updated = updated_at.astimezone().strftime("%H:%M:%S")
-                records, run_elapsed, update_times = read_timeline(output, updated_at, state)
+                records, run_elapsed, update_times = read_timeline(output, updated_at, state, names)
                 decisions_path = output / "decisions.json"
                 decisions = json.loads(decisions_path.read_text(encoding="utf-8")) if decisions_path.exists() else {}
                 phase.config(text=f"{display_text(state['phase'])} · {state['state']}")
@@ -626,4 +630,8 @@ def main(output):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--small", action="store_true", help="display the separate SAME-S and Small Music run")
+    args = parser.parse_args()
+    main(args.output, small=args.small)

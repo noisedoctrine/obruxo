@@ -106,11 +106,12 @@ def pair_audio(rows, directory, render, ledger):
 
 
 class Codec:
-    def __init__(self, name, checkpoint=None):
+    def __init__(self, name, checkpoint=None, *, device=DEVICE):
         self.name = name
+        self.device = torch.device(device)
         self.checkpoint = CHECKPOINTS[name] if checkpoint is None else checkpoint
         self.model = load_codec("open-small-codec" if name == "open-small" else "same-codec",
-                                self.checkpoint, DEVICE)
+                                self.checkpoint, self.device)
         self.hop = self.model.downsampling_ratio
 
     def encode(self, audio, seed=SEED):
@@ -123,8 +124,8 @@ class Codec:
         return self.model.decode_audio(latent)
 
 
-def samples(wave):
-    return torch.as_tensor(wave.T.copy(), dtype=torch.float32, device=DEVICE)[None]
+def samples(wave, device=DEVICE):
+    return torch.as_tensor(wave.T.copy(), dtype=torch.float32, device=device)[None]
 
 
 def frame_spectra(audio, times, *, size=2048):
@@ -318,7 +319,7 @@ def retrieve(output, name, codec, progress):
 
 
 def run(output, *, selection=None, prior_run=None, recovered=None, midi_checkpoint=None, smoke=False,
-        qualification=None, target_step=500, inversion_decision=None):
+        qualification=None, target_step=500, inversion_decision=None, prepare_latents=False, prepared_latents=None):
     torch.set_num_threads(4)
     output.mkdir(parents=True, exist_ok=True)
     progress = Progress(output)
@@ -332,7 +333,17 @@ def run(output, *, selection=None, prior_run=None, recovered=None, midi_checkpoi
 
         source, plan, train_rows, rows, pair_receipts = baseline.load_sources(
             baseline.TRAINING_SOURCE, PROXY_SOURCE, output, SimpleNamespace(update=receipt_progress))
-        baseline.write_json(output / "input-receipts.json", pair_receipts)
+        receipt_path = output / "input-receipts.json"
+        if prepare_latents and receipt_path.is_file() and read_json(receipt_path) != pair_receipts:
+            raise ValueError("the existing CPU cache has different frozen input receipts")
+        baseline.write_json(receipt_path, pair_receipts)
+        if prepare_latents:
+            from issue187_surrogate_adapters import prepare_small_latents
+
+            prepare_small_latents(output, read_json(selection), train_rows, rows, prior_run / "validation-audio",
+                                  recovered, progress)
+            progress.update(progress.done, state="complete")
+            return
         controls = baseline.SurrogateCodec(baseline.PilotCodec(), expanded=True)
         if selection is not None:
             from issue187_surrogate_adapters import run_later_stages
@@ -341,7 +352,8 @@ def run(output, *, selection=None, prior_run=None, recovered=None, midi_checkpoi
             state = run_later_stages(output, read_json(selection), plan, train_rows, rows, controls, waves,
                                      progress, recovered=recovered, prior_run=prior_run,
                                      midi_checkpoint=midi_checkpoint, smoke=smoke, qualification=qualification,
-                                     target_step=target_step, inversion_decision=inversion_decision)
+                                     target_step=target_step, inversion_decision=inversion_decision,
+                                     prepared_latents=prepared_latents)
             if state != "blocked":
                 progress.update(progress.done, state=state)
             return
@@ -376,15 +388,24 @@ if __name__ == "__main__":
     parser.add_argument("--midi-checkpoint", type=Path, help="extracted frozen SpanSynth-Edit MIDI encoder")
     parser.add_argument("--smoke", action="store_true", help="one disposable optimizer update and full validation")
     parser.add_argument("--qualification", type=Path, help="passing selected-model qualification decisions")
+    parser.add_argument("--prepare-latents", action="store_true", help="build a separate SAME-S cache entirely on CPU")
+    parser.add_argument("--prepared-latents", type=Path, help="receipt-checked CPU SAME-S cache for XPU qualification or training")
     parser.add_argument("--target-step", type=int, choices=(500, 6000), default=500)
     parser.add_argument("--inversion-decision", type=Path, help="reviewed Stage 2 selection to take to Stage 3")
     args = parser.parse_args()
-    if args.selection and not all((args.prior_run, args.recovered, args.midi_checkpoint)):
-        parser.error("--selection requires --prior-run, --recovered, and --midi-checkpoint")
+    if args.selection and not all((args.prior_run, args.recovered)):
+        parser.error("--selection requires --prior-run and --recovered")
+    if args.selection and not args.prepare_latents and not args.midi_checkpoint:
+        parser.error("Stage 2 execution requires --midi-checkpoint")
     if args.smoke and args.selection is None:
         parser.error("--smoke requires a published --selection")
-    if args.selection and not args.smoke and args.qualification is None:
+    if args.prepare_latents and (not args.selection or args.smoke or args.prepared_latents or args.inversion_decision):
+        parser.error("--prepare-latents requires a Small selection and runs by itself")
+    if args.prepared_latents and (not args.selection or args.prepared_latents.resolve() == args.output.resolve()):
+        parser.error("--prepared-latents must be separate from the run --output and requires --selection")
+    if args.selection and not args.smoke and not args.prepare_latents and args.qualification is None:
         parser.error("formal execution requires --qualification with the smoke decision record")
     run(args.output.resolve(), selection=args.selection, prior_run=args.prior_run, recovered=args.recovered,
         midi_checkpoint=args.midi_checkpoint, smoke=args.smoke, qualification=args.qualification,
-        target_step=args.target_step, inversion_decision=args.inversion_decision)
+        target_step=args.target_step, inversion_decision=args.inversion_decision,
+        prepare_latents=args.prepare_latents, prepared_latents=args.prepared_latents)

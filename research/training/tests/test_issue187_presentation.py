@@ -103,6 +103,23 @@ def test_monitor_reports_matched_round_progress(tmp_path):
         "Round 1 of 4 · 1,500 updates · 2/4 configurations validated")
 
 
+def test_small_monitor_uses_same_s_and_small_music_names(tmp_path):
+    names = MONITOR.SMALL_CONFIGURATION_NAMES
+    stage2 = MONITOR.plan_tree(names)[1]["children"]
+    assert [node["title"] for node in stage2 if node["id"].endswith("-arm")] == [
+        "Residual MLP + SAME-S", "Transformer + SAME-S",
+        "Residual MLP + Stable Audio 3 Small Music", "Transformer + Stable Audio 3 Small Music",
+    ]
+    mode = "generator-transformer"
+    phase = f"Stage 2 · {names[mode]} updates"
+    (tmp_path / "events.log").write_text(f"2026-11-28T09:00:00+00:00 {phase}: 0/1500 (running)\n",
+                                        encoding="utf-8")
+    state = {"phase": phase, "completed": 92, "total": 1_500, "state": "running"}
+    records, _, timings = MONITOR.read_timeline(tmp_path, datetime(2026, 11, 28, 9, 2, tzinfo=timezone.utc),
+                                                state, names)
+    assert MONITOR.checkpoint_row(tmp_path, mode, 500, {}, state, records, timings, names) == ("Training", 120)
+
+
 def test_monitor_current_run_time_includes_inline_validation_without_pilot_time(tmp_path):
     (tmp_path / "events.log").write_text(
         "2026-11-28T09:00:00+00:00 Stage 2 · arm updates: 0/500 (running)\n"

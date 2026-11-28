@@ -42,8 +42,11 @@ CONFIGURATION_NAMES = {
 }
 
 
-def configuration_name(name):
-    return CONFIGURATION_NAMES.get(name, name)
+def configuration_name(name, codec="same-l-embedded"):
+    label = CONFIGURATION_NAMES.get(name, name)
+    if codec == "same-s":
+        return label.replace("Stable Audio 3 Medium", "Stable Audio 3 Small Music").replace("SAME-L", "SAME-S")
+    return label
 
 
 def round_checkpoint(output, name, report, step):
@@ -56,9 +59,9 @@ def round_checkpoint(output, name, report, step):
     return None
 
 
-def write_round_report(output, step, names, reports, baseline):
+def write_round_report(output, step, names, reports, baseline, codec="same-l-embedded"):
     checkpoints = {name: round_checkpoint(output, name, reports.get(name, {}), step) for name in names}
-    missing = [configuration_name(name) for name, metrics in checkpoints.items() if metrics is None]
+    missing = [configuration_name(name, codec) for name, metrics in checkpoints.items() if metrics is None]
     lines = [f"# Stage 2 at {step:,} updates", "",
              "Matched validation on 256 clips. Lower is better for both losses.", "",
              "| Configuration | MEL-log1p | #185 spectral loss |",
@@ -66,7 +69,7 @@ def write_round_report(output, step, names, reports, baseline):
     for name, metrics in checkpoints.items():
         values = [metrics.get(key) if metrics else None for key in ("mel_log1p", "spectral_loss")]
         cells = [f"{value:.6g}" if value is not None else "—" for value in values]
-        lines.append(f"| {configuration_name(name)} | {' | '.join(cells)} |")
+        lines.append(f"| {configuration_name(name, codec)} | {' | '.join(cells)} |")
     if baseline.get("spectral_loss") is not None:
         lines.extend(("", f"The #185 direct MLP spectral loss at this update count was "
                           f"{baseline['spectral_loss']:.6g}."))
@@ -76,7 +79,7 @@ def write_round_report(output, step, names, reports, baseline):
         lines.extend(("", "Awaiting matched validation for " + ", ".join(missing) + "."))
     elif all(metrics.get("mel_log1p") is not None for metrics in checkpoints.values()):
         best = min(checkpoints, key=lambda name: checkpoints[name]["mel_log1p"])
-        lines.extend(("", f"{configuration_name(best)} has the lowest mean MEL-log1p at this round."
+        lines.extend(("", f"{configuration_name(best, codec)} has the lowest mean MEL-log1p at this round."
                           " This is an interim comparison on the shared validation panel."))
     (output / f"stage2-round-{step}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     return not missing
@@ -84,6 +87,13 @@ def write_round_report(output, step, names, reports, baseline):
 
 class MissingTrainingAudio(RuntimeError):
     pass
+
+
+def encode_latent_pair(codec, row, wave_dir, receipts):
+    audio = experiment.pair_audio([row], wave_dir, None, receipts)
+    with torch.no_grad():
+        return [codec.encode(experiment.samples(wave, codec.device), int(row["midi_id"][:8], 16) + j)[0].cpu()
+                for j, wave in enumerate(audio)]
 
 
 def cache_latents(output, codec, training, validation, waves, progress, *, recovered, prior=()):
@@ -119,21 +129,18 @@ def cache_latents(output, codec, training, validation, waves, progress, *, recov
             existing = existing_latent(path.name)
             if existing is not None:
                 latents = torch.load(existing, map_location="cpu", weights_only=True)
-                for latent, (role, _) in zip(latents, experiment.ROLES, strict=True):
-                    frames = receipts[source][f"{pair}:{role}"]["qa"]["actual_frames"]
-                    if latent.shape != (codec.model.latent_dim, math.ceil(frames / codec.hop)):
-                        raise ValueError(f"{pair}:{role}: legacy cache shape differs from codec and render receipt")
-                    if latent.dtype != torch.float32 or not torch.isfinite(latent).all():
-                        raise ValueError(f"{pair}:{role}: invalid legacy cached latent")
                 reused += 1
             else:
-                audio = experiment.pair_audio([row], wave_dir, None, receipts[source])
-                with torch.no_grad():
-                    latents = [codec.encode(experiment.samples(wave), int(row["midi_id"][:8], 16) + j)[0].cpu()
-                               for j, wave in enumerate(audio)]
+                latents = encode_latent_pair(codec, row, wave_dir, receipts[source])
+            for latent, (role, _) in zip(latents, experiment.ROLES, strict=True):
+                frames = receipts[source][f"{pair}:{role}"]["qa"]["actual_frames"]
+                if (latent.shape != (codec.model.latent_dim, math.ceil(frames / codec.hop))
+                    or latent.dtype != torch.float32 or not torch.isfinite(latent).all()):
+                    raise ValueError(f"{pair}:{role}: latent shape, dtype or values differ from the codec contract")
             BASE.atomic_torch_save(path, latents)
         progress.update(count)
     BASE.write_json(output / "latent-cache.json", {"codec_revision": codec.checkpoint.name, "pairs": len(jobs),
+                                                  "encoder_device": codec.device.type,
                                                   "prior_pairs_reused_this_run": reused})
     return destination, perf_counter() - started
 
@@ -148,6 +155,48 @@ def generator_codec_matches(name):
         keys = set(left.keys())
         return (keys == {key.removeprefix(prefix) for key in right.keys() if key.startswith(prefix)}
                 and all(torch.equal(left.get_tensor(key), right.get_tensor(prefix + key)) for key in sorted(keys)))
+
+
+def prepare_small_latents(output, selection, training, validation, waves, recovered, progress):
+    if selection["codec"] != "same-s" or selection["codec_revision"] != experiment.CHECKPOINTS["same-s"].name:
+        raise ValueError("CPU preparation requires the pinned SAME-S checkpoint")
+    codec = experiment.Codec("same-s", device="cpu")
+    cache_latents(output, codec, training, validation, waves, progress, recovered=recovered)
+
+
+def check_prepared_cache(path, codec, input_receipts, training, validation):
+    manifest = experiment.read_json(path / "latent-cache.json")
+    expected = {"codec_revision": codec.checkpoint.name, "pairs": len(training) + len(validation),
+                "encoder_device": "cpu"}
+    if (codec.name != "same-s" or any(manifest.get(key) != value for key, value in expected.items())
+        or experiment.read_json(path / "input-receipts.json") != input_receipts):
+        raise ValueError("prepared SAME-S cache differs from the verified codec and input receipts")
+    latents = path / "latents-same-s"
+    filenames = [f"train-{row['source_stage']}-{row['pair_id']}.pt" for row in training]
+    filenames.extend(f"validation-{row['pair_id']}.pt" for row in validation)
+    if any(not (latents / filename).is_file() for filename in filenames):
+        raise ValueError("prepared SAME-S cache is incomplete")
+    return latents, expected
+
+
+def qualify_prepared_cache(latents, codec, training, validation, recovered, waves):
+    tolerances = {"rtol": 1e-3, "atol": 5e-4}
+    comparisons = {}
+    for source, rows, wave_dir in ((BASE.TRAINING_SOURCE, training, recovered),
+                                   (experiment.PROXY_SOURCE, validation, waves)):
+        receipts = experiment.receipts(source)
+        for index in (0, len(rows) // 2, len(rows) - 1):
+            row = rows[index]
+            pair = row["pair_id"]
+            stem = f"train-{row['source_stage']}" if source == BASE.TRAINING_SOURCE else "validation"
+            cached = torch.load(latents / f"{stem}-{pair}.pt", weights_only=True, map_location="cpu")
+            fresh = encode_latent_pair(codec, row, wave_dir, receipts)
+            for old, new, (role, _) in zip(cached, fresh, experiment.ROLES, strict=True):
+                label = f"{stem}-{pair}:{role}"
+                torch.testing.assert_close(old, new, msg=lambda detail: f"{label}: CPU/XPU SAME-S parity failed\n{detail}",
+                                           **tolerances)
+                comparisons[label] = float((old - new).abs().max())
+    return {**tolerances, "max_abs_error_by_clip": comparisons}
 
 
 def generator_model(name, codec):
@@ -195,6 +244,7 @@ class Adapter(nn.Module):
         super().__init__()
         self.mode, self.codec, self.generator = mode, codec, generator
         self.name = f"{mode}-{backbone}"
+        self.label = configuration_name(self.name, codec.name)
         self.latent_dim = latent_dim
         self.network = Issue187Adapter(backbone, control_width, latent_dim if generator is None else context_width,
                                        generator=generator is not None)
@@ -316,7 +366,7 @@ def validate(adapter, rows, controls, latents, waves, deadline, output, step, pr
     reconstructed = output / "validation-waveforms" / f"{adapter.name}-{step}"
     reconstructed.mkdir(parents=True, exist_ok=True)
     manifest = []
-    progress.set(f"Stage 2 · {configuration_name(adapter.name)} validation at {step:,}", 2 * len(rows), 2)
+    progress.set(f"Stage 2 · {adapter.label} validation at {step:,}", 2 * len(rows), 2)
 
     def score_and_save(record, original, wave, path):
         record.update(waveform_scores(original, wave), cir_cosine=None, visqol_audio=None)
@@ -455,7 +505,7 @@ def arm(output, adapter, training, validation, controls, latents, waves, direct,
     try:
         if first_update == 1 and not smoke:
             save(0)
-        progress.set(f"Stage 2 · {configuration_name(adapter.name)} updates", target_step, 2)
+        progress.set(f"Stage 2 · {adapter.label} updates", target_step, 2)
         tick = perf_counter()
         for step in range(first_update, target_step + 1):
             if perf_counter() >= deadline:
@@ -533,7 +583,7 @@ def arm(output, adapter, training, validation, controls, latents, waves, direct,
                     break
                 save(step)
                 if step in MILESTONES and step < target_step:
-                    progress.set(f"Stage 2 · {configuration_name(adapter.name)} updates", target_step, 2)
+                    progress.set(f"Stage 2 · {adapter.label} updates", target_step, 2)
                     progress.update(step)
                 tick = perf_counter()
     except (RuntimeError, TimeoutError, ValueError) as exc:
@@ -585,7 +635,7 @@ def inverse_panel(output, adapter, controls, plan, progress):
     cases = plan["evaluation"]["cases"]
     if len(cases) != 192:
         raise ValueError("Stage 3 requires exactly the 192 Issue 173 cases")
-    progress.set(f"Stage 3 · Native Vital inversion with {configuration_name(adapter.name)}", len(cases), 3)
+    progress.set(f"Stage 3 · Native Vital inversion with {adapter.label}", len(cases), 3)
     path = output / f"stage3-{adapter.name}-cases.jsonl"
     previous = {row["case_id"] for row in experiment.read_rows(path)} if path.exists() else set()
     original_receipts = experiment.receipts(experiment.PROXY_SOURCE)
@@ -654,7 +704,7 @@ def inverse_panel(output, adapter, controls, plan, progress):
 
 def run_later_stages(output, selection, plan, training, validation, controls, waves, progress, *,
                      recovered, prior_run=None, midi_checkpoint, smoke=False,
-                     qualification=None, target_step=500, inversion_decision=None):
+                     qualification=None, target_step=500, inversion_decision=None, prepared_latents=None):
     path = output / "decisions.json"
     decision = experiment.read_json(path) if path.is_file() else {}
     winner = selection["codec"]
@@ -671,23 +721,38 @@ def run_later_stages(output, selection, plan, training, validation, controls, wa
     expected_generator = {"same-l-embedded": "same-l", "open-small": "open-small", "same-s": "same-s"}.get(winner)
     if generator_name and generator_name != expected_generator:
         raise ValueError("the selected generator/codec pair does not share a latent space")
+    if selection.get("generator_revision") and (
+        not generator_name or experiment.GENERATORS[generator_name].name != selection["generator_revision"]
+    ):
+        raise ValueError("the generator revision differs from the selected checkpoint")
     if generator_name == "same-s" and not generator_codec_matches("same-s"):
         raise ValueError("the Small Music embedded codec differs from the rescored standalone codec")
     if not smoke:
         if not selection["stage1_complete"]:
             raise ValueError("formal training requires the published complete Stage 1 comparison")
         qualified = experiment.read_json(qualification)
-        checkpoint_fields = ("codec", "codec_revision", "generator")
+        checkpoint_fields = ("codec", "codec_revision", "generator", "generator_revision")
         if (qualified["stage2"] != "qualified" or any(
             qualified["stage1_rescore_selection"].get(key) != selection.get(key) for key in checkpoint_fields
         )):
             raise ValueError("qualification does not match the selected study")
-        qualified = set(qualified["qualified_configurations"])
+        qualification_record = qualified
+        qualified = set(qualification_record["qualified_configurations"])
     direct = experiment.read_json(DIRECT / "summary.json")["checkpoints"]["residual_mlp-direct"]
     direct = {step: row["metrics"] for step, row in direct.items()}
     codec = experiment.Codec(winner, checkpoint)
     prior = []
     expected = experiment.read_json(output / "input-receipts.json")
+    if prepared_latents is not None:
+        prepared, cache_metadata = check_prepared_cache(prepared_latents, codec, expected, training, validation)
+        if smoke:
+            decision["prepared_encoder_parity"] = qualify_prepared_cache(
+                prepared, codec, training, validation, recovered, waves)
+        elif (qualification_record.get("prepared_latent_cache") != cache_metadata
+              or not qualification_record.get("prepared_encoder_parity", {}).get("max_abs_error_by_clip")):
+            raise ValueError("the prepared SAME-S cache requires passing CPU/XPU encoder parity")
+        decision["prepared_latent_cache"] = cache_metadata
+        prior.append(prepared)
     if prior_run is not None:
         receipt = experiment.read_json(prior_run / "decisions.json")
         if receipt.get("stage2_codec_revision") == checkpoint.name:
@@ -810,13 +875,13 @@ def run_later_stages(output, selection, plan, training, validation, controls, wa
                         torch.manual_seed(SEED)
                         adapter = Adapter(mode, name.split("-", 1)[1], codec, width, codec.model.latent_dim,
                                           midi, midi_cache, generator, context_width, config).to(DEVICE)
-                        progress.set(f"Stage 2 · Load {configuration_name(name)} arm", 1, 2)
+                        progress.set(f"Stage 2 · Load {adapter.label} arm", 1, 2)
                         reports[name] = arm(output, adapter, training, validation, controls, latents, waves,
                                             direct, progress, started, smoke=smoke, target_step=target)
                         BASE.write_json(reports_path, reports)
                     except (RuntimeError, ValueError, OSError) as exc:
                         progress.failures += 1
-                        progress.update(progress.done, log=True, message=f"{configuration_name(name)}: {exc}")
+                        progress.update(progress.done, log=True, message=f"{configuration_name(name, winner)}: {exc}")
                     finally:
                         adapter = None
             except (RuntimeError, ValueError, OSError) as exc:
@@ -832,7 +897,7 @@ def run_later_stages(output, selection, plan, training, validation, controls, wa
             decision["stage2_round_target"] = target
             BASE.write_json(path, decision)
             train_round(target, skip_validated=True)
-            if not write_round_report(output, target, names, reports, direct.get(str(target), {})):
+            if not write_round_report(output, target, names, reports, direct.get(str(target), {}), winner):
                 decision.update(stage2="incomplete", stage3="not_started",
                                 reason=f"missing matched validation at {target:,} updates")
                 BASE.write_json(path, decision)
