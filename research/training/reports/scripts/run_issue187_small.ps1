@@ -47,9 +47,10 @@ if ([IO.Path]::GetFullPath($Output) -eq $mediumPath -or
 }
 $null = New-Item -Path $Output -ItemType Directory -Force
 $schedulePath = Join-Path $Output 'schedule.json'
+$mediumHandoff = 2500
 $script:mediumReleased = $false
 $script:activeFamily = 'medium'
-$script:activeTarget = 3000
+$script:activeTarget = $mediumHandoff
 
 function Set-Schedule([string]$State, [string]$Message) {
     Write-Output "$(Get-Date -Format o) $Message"
@@ -104,8 +105,10 @@ function Wait-MediumCheckpoint {
             $original.CommandLine -notlike "*$mediumPath*") { throw 'The supplied Medium PID is not the expected runner.' }
         $null = $process.Handle
     }
-    while (!(Test-Checkpoint $MediumRun 'generator-transformer' 3000)) {
-        if (!$process -or $process.HasExited) { throw 'Medium stopped before saving Transformer at 3,000 updates.' }
+    while (!(Test-Checkpoint $MediumRun 'generator-transformer' $mediumHandoff)) {
+        if (!$process -or $process.HasExited) {
+            throw "Medium stopped before saving Transformer at $mediumHandoff updates."
+        }
         Start-Sleep -Milliseconds 500
     }
     if ($process -and !$process.HasExited) {
@@ -127,7 +130,7 @@ function Invoke-Round([string]$Family, [string]$Run, [string[]]$Options, [int]$T
 }
 
 try {
-    Set-Schedule 'waiting' 'Waiting for verified Small CPU preparation and the Medium Transformer checkpoint at 3,000 updates.'
+    Set-Schedule 'waiting' "Waiting for verified Small CPU preparation and the Medium Transformer checkpoint at $('{0:N0}' -f $mediumHandoff) updates."
     Wait-ForProcess $RecoveryPid
     $recovery = Get-Content -LiteralPath (Join-Path $Recovered 'recovery.json') -Raw | ConvertFrom-Json
     if (@($recovery.missing).Count -ne 0 -or $recovery.planned -ne $recovery.recovered) {
@@ -142,7 +145,7 @@ try {
         throw 'The complete CPU cache was not recorded.'
     }
 
-    Set-Schedule 'waiting' 'Small CPU cache is ready. Waiting for Transformer + Stable Audio 3 Medium to validate at 3,000.'
+    Set-Schedule 'waiting' "Small CPU cache is ready. Waiting for Transformer + Stable Audio 3 Medium to validate at $('{0:N0}' -f $mediumHandoff)."
     Wait-MediumCheckpoint
     $script:activeFamily = 'small'
     $script:activeTarget = 500
