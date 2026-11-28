@@ -65,6 +65,17 @@ def test_monitor_keeps_elapsed_history_from_before_a_worker_restart(tmp_path):
     assert records["Stage 1 · Verify input receipts"]["seconds"] == 1
 
 
+def test_monitor_reports_matched_round_progress(tmp_path):
+    decisions = {"stage2_round_target": 1_500, "stage2_round_targets": [1_500, 3_000, 4_500, 6_000],
+                 "stage2_round_configurations": list(MONITOR.CONFIGURATION_NAMES)}
+    for name in ("generator-residual_mlp", "latent-residual_mlp"):
+        (tmp_path / f"adapter-{name}-1500.pt").touch()
+        (tmp_path / f"validation-{name}-1500.json").touch()
+    (tmp_path / "validation-generator-transformer-1500.json").touch()
+    assert MONITOR.round_progress_text(tmp_path, decisions) == (
+        "Round 1 of 4 · 1,500 updates · 2/4 configurations validated")
+
+
 def test_monitor_current_run_time_includes_inline_validation_without_pilot_time(tmp_path):
     (tmp_path / "events.log").write_text(
         "2026-11-28T09:00:00+00:00 Stage 2 · arm updates: 0/500 (running)\n"

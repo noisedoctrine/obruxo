@@ -32,6 +32,7 @@ DEVICE, SEED = experiment.DEVICE, experiment.SEED
 # Stage 2 now runs to its update budget; elapsed-time estimates remain diagnostic only.
 CAP_SECONDS, MAX_UPDATES, SAMPLER_STEPS = math.inf, 6_000, 8
 MILESTONES = tuple(range(0, MAX_UPDATES + 1, 500))
+ROUND_TARGETS = (1_500, 3_000, 4_500, MAX_UPDATES)
 DIRECT = BASE.MAIN_ROOT / "research/training/outputs/issue185-direct-flow-learning-curves-20261127"
 CONFIGURATION_NAMES = {
     "latent-residual_mlp": "Residual MLP + SAME-L",
@@ -43,6 +44,42 @@ CONFIGURATION_NAMES = {
 
 def configuration_name(name):
     return CONFIGURATION_NAMES.get(name, name)
+
+
+def round_checkpoint(output, name, report, step):
+    """Use the validation at the exact round target, even if this arm has advanced."""
+    checkpoint = report.get("checkpoints", {}).get(str(step))
+    if (checkpoint is not None and report.get("updates", 0) >= step
+        and (output / f"adapter-{name}-{step}.pt").is_file()
+        and (output / f"validation-{name}-{step}.json").is_file()):
+        return checkpoint
+    return None
+
+
+def write_round_report(output, step, names, reports, baseline):
+    checkpoints = {name: round_checkpoint(output, name, reports.get(name, {}), step) for name in names}
+    missing = [configuration_name(name) for name, metrics in checkpoints.items() if metrics is None]
+    lines = [f"# Stage 2 at {step:,} updates", "",
+             "Matched validation on 256 clips. Lower is better for both losses.", "",
+             "| Configuration | MEL-log1p | #185 spectral loss |",
+             "|---|---:|---:|"]
+    for name, metrics in checkpoints.items():
+        values = [metrics.get(key) if metrics else None for key in ("mel_log1p", "spectral_loss")]
+        cells = [f"{value:.6g}" if value is not None else "—" for value in values]
+        lines.append(f"| {configuration_name(name)} | {' | '.join(cells)} |")
+    if baseline.get("spectral_loss") is not None:
+        lines.extend(("", f"The #185 direct MLP spectral loss at this update count was "
+                          f"{baseline['spectral_loss']:.6g}."))
+    else:
+        lines.extend(("", "No #185 direct MLP result is available at this exact update count."))
+    if missing:
+        lines.extend(("", "Awaiting matched validation for " + ", ".join(missing) + "."))
+    elif all(metrics.get("mel_log1p") is not None for metrics in checkpoints.values()):
+        best = min(checkpoints, key=lambda name: checkpoints[name]["mel_log1p"])
+        lines.extend(("", f"{configuration_name(best)} has the lowest mean MEL-log1p at this round."
+                          " This is an interim comparison on the shared validation panel."))
+    (output / f"stage2-round-{step}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return not missing
 
 
 class MissingTrainingAudio(RuntimeError):
@@ -391,6 +428,9 @@ def arm(output, adapter, training, validation, controls, latents, waves, direct,
         if not is_resumable_stage2_stop(report.get("stopped")):
             return report
         report["stopped"] = None
+        if target_step < first_update:
+            # A lower round target must never overwrite a newer checkpoint.
+            return report
 
     def save(step):
         if step in milestones:
@@ -743,31 +783,63 @@ def run_later_stages(output, selection, plan, training, validation, controls, wa
             decision.update(stage2="incomplete", stage3="not_started", reason="no viable 500-update pilot")
             BASE.write_json(path, decision)
             return "incomplete"
-    for mode in available:
-        backbones = [b for b in ("residual_mlp", "transformer") if smoke or f"{mode}-{b}" in qualified]
-        if not backbones:
-            continue
-        try:
-            generator, context_width, config = generator_model(generator_name, codec) if mode == "generator" else (None,) * 3
-            if generator is not None and (generator.io_channels != codec.model.latent_dim
-                                           or generator.pretransform.downsampling_ratio != codec.hop):
-                raise ValueError("generator latent shape or time grid differs from the selected codec")
-            for backbone in backbones:
-                started = perf_counter()
-                torch.manual_seed(SEED)
-                adapter = Adapter(mode, backbone, codec, width, codec.model.latent_dim, midi, midi_cache,
-                                  generator, context_width, config).to(DEVICE)
-                progress.set(f"Stage 2 · Load {configuration_name(adapter.name)} arm", 1, 2)
-                reports[adapter.name] = arm(output, adapter, training, validation, controls, latents, waves,
-                                            direct, progress, started, smoke=smoke, target_step=target_step)
-                BASE.write_json(reports_path, reports)
-                del adapter
-            del generator
-        except (RuntimeError, ValueError, OSError) as exc:
-            reports[mode] = {"stopped": str(exc), "checkpoints": {}, "updates": 0}
-            progress.failures += 1
-            progress.update(progress.done, log=True, message=str(exc))
-        torch.xpu.empty_cache()
+
+    names = [f"{mode}-{backbone}" for mode in available for backbone in ("residual_mlp", "transformer")
+             if smoke or f"{mode}-{backbone}" in qualified]
+    for name in names:
+        arm_path = output / f"arm-{name}.json"
+        if arm_path.is_file():
+            reports[name] = experiment.read_json(arm_path)
+
+    def train_round(target, skip_validated):
+        for mode in available:
+            pending = [name for name in names if name.startswith(f"{mode}-")
+                       and not (skip_validated and round_checkpoint(output, name, reports.get(name, {}), target))]
+            if not pending:
+                continue
+            generator = adapter = None
+            try:
+                generator, context_width, config = (generator_model(generator_name, codec)
+                                                    if mode == "generator" else (None,) * 3)
+                if generator is not None and (generator.io_channels != codec.model.latent_dim
+                                               or generator.pretransform.downsampling_ratio != codec.hop):
+                    raise ValueError("generator latent shape or time grid differs from the selected codec")
+                for name in pending:
+                    try:
+                        started = perf_counter()
+                        torch.manual_seed(SEED)
+                        adapter = Adapter(mode, name.split("-", 1)[1], codec, width, codec.model.latent_dim,
+                                          midi, midi_cache, generator, context_width, config).to(DEVICE)
+                        progress.set(f"Stage 2 · Load {configuration_name(name)} arm", 1, 2)
+                        reports[name] = arm(output, adapter, training, validation, controls, latents, waves,
+                                            direct, progress, started, smoke=smoke, target_step=target)
+                        BASE.write_json(reports_path, reports)
+                    except (RuntimeError, ValueError, OSError) as exc:
+                        progress.failures += 1
+                        progress.update(progress.done, log=True, message=f"{configuration_name(name)}: {exc}")
+                    finally:
+                        adapter = None
+            except (RuntimeError, ValueError, OSError) as exc:
+                progress.failures += 1
+                progress.update(progress.done, log=True, message=str(exc))
+            finally:
+                del adapter, generator
+                torch.xpu.empty_cache()
+
+    if not smoke and target_step == MAX_UPDATES:
+        decision.update(stage2_round_targets=list(ROUND_TARGETS), stage2_round_configurations=names)
+        for target in ROUND_TARGETS:
+            decision["stage2_round_target"] = target
+            BASE.write_json(path, decision)
+            train_round(target, skip_validated=True)
+            if not write_round_report(output, target, names, reports, direct.get(str(target), {})):
+                decision.update(stage2="incomplete", stage3="not_started",
+                                reason=f"missing matched validation at {target:,} updates")
+                BASE.write_json(path, decision)
+                return "incomplete"
+        decision.pop("stage2_round_target", None)
+    else:
+        train_round(target_step, skip_validated=False)
     BASE.write_json(reports_path, reports)
     if smoke:
         qualified = [name for name, report in reports.items()
@@ -784,5 +856,7 @@ def run_later_stages(output, selection, plan, training, validation, controls, wa
     decision.update(stage2=state,
                     stage3="waiting_for_stage2_decision" if finished else "not_started",
                     completed_configurations=sorted(finished))
+    if state != "incomplete":
+        decision.pop("reason", None)
     BASE.write_json(path, decision)
     return state

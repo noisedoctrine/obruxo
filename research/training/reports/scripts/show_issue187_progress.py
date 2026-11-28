@@ -157,6 +157,18 @@ def format_elapsed(seconds):
     return f"{seconds}s"
 
 
+def round_progress_text(output, decisions):
+    target = decisions.get("stage2_round_target")
+    if not target:
+        return ""
+    targets = decisions["stage2_round_targets"]
+    names = decisions["stage2_round_configurations"]
+    ready = sum((output / f"adapter-{name}-{target}.pt").is_file()
+                and (output / f"validation-{name}-{target}.json").is_file() for name in names)
+    return (f"Round {targets.index(target) + 1} of {len(targets)} · {target:,} updates"
+            f" · {ready}/{len(names)} configurations validated")
+
+
 def read_learning_curves(output):
     curves = {"training": {}, "validation": {}}
     for mode in ADAPTERS:
@@ -536,9 +548,12 @@ def main(output):
                 updated_at = datetime.fromisoformat(state["updated_at"])
                 updated = updated_at.astimezone().strftime("%H:%M:%S")
                 records, run_elapsed = read_timeline(output, updated_at)
+                decisions_path = output / "decisions.json"
+                decisions = json.loads(decisions_path.read_text(encoding="utf-8")) if decisions_path.exists() else {}
                 phase.config(text=f"{display_text(state['phase'])} · {state['state']}")
                 progress = f"{done:,} / {total:,} · {state['failures']:,} failures · updated {updated}"
-                detail.config(text=f"{progress}\n{run_elapsed}" if run_elapsed else progress)
+                round_progress = round_progress_text(output, decisions)
+                detail.config(text="\n".join(filter(None, (progress, round_progress, run_elapsed))))
                 phase_bar.config(maximum=total, value=done)
                 overall.config(text=f"Stage {stage} of {count}")
                 stage_bar.config(maximum=count, value=(count if state["state"] == "complete" else stage - 1))
@@ -546,8 +561,6 @@ def main(output):
                     stream.seek(max(0, stream.seek(0, 2) - 8192))
                     tail = stream.read().decode("utf-8", errors="replace").splitlines()[-5:]
                 events.config(text="Recent events\n" + recent_event_text(state, tail))
-                decisions_path = output / "decisions.json"
-                decisions = json.loads(decisions_path.read_text(encoding="utf-8")) if decisions_path.exists() else {}
                 refresh_tree(state, records, decisions)
                 learning_curves = read_learning_curves(output)
                 redraw_curves()
