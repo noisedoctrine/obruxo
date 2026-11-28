@@ -21,7 +21,7 @@ def set_dpi_awareness():
             pass
 
 
-def read_timeline(output, updated_at):
+def read_timeline(output, updated_at, state=None):
     pattern = re.compile(r"^(\S+) (.*?): (\d+)/(\d+) \(([^)]+)\)")
     events, current_run = [], []
     paths = (output / "events.log", output.parent / "issue187-rescore" / "events.log")
@@ -32,10 +32,10 @@ def read_timeline(output, updated_at):
         for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
             match = pattern.match(line)
             if match:
-                timestamp, phase, done, total, state = match.groups()
+                timestamp, phase, done, total, event_state = match.groups()
                 timestamp = datetime.fromisoformat(timestamp)
                 if timestamp <= updated_at:
-                    source_events.append((timestamp, display_text(phase), int(done), int(total), state))
+                    source_events.append((timestamp, display_text(phase), int(done), int(total), event_state))
         receipt_starts = [index for index, item in enumerate(source_events)
                           if item[1] == "Stage 1 · Verify input receipts" and item[2] == 0]
         latest_receipt = receipt_starts[-1] if receipt_starts else None
@@ -44,7 +44,10 @@ def read_timeline(output, updated_at):
         events.extend(item for index, item in enumerate(source_events)
                       if item[1] != "Stage 1 · Verify input receipts" or latest_receipt is None
                       or index >= latest_receipt)
-    return summarize_phases(events, updated_at), describe_run_elapsed(current_run, updated_at)
+    records = summarize_phases(events, updated_at)
+    if state:
+        events.append((updated_at, display_text(state["phase"]), state["completed"], state["total"], state["state"]))
+    return records, describe_run_elapsed(current_run, updated_at), checkpoint_update_times(events)
 
 
 def summarize_phases(events, end):
@@ -94,10 +97,61 @@ def describe_run_elapsed(events, updated_at):
             f" · Other {format_elapsed(other)}")
 
 
+def checkpoint_target(update):
+    return ((update + CHECKPOINT_INTERVAL - 1) // CHECKPOINT_INTERVAL) * CHECKPOINT_INTERVAL
+
+
+def checkpoint_update_times(events):
+    """Assign logged update intervals to their next validation milestone."""
+    names = {f"Stage 2 · {label} updates": mode for mode, label in CONFIGURATION_NAMES.items()}
+    elapsed = {}
+    for before, after in zip(events, events[1:]):
+        mode = names.get(before[1])
+        if mode is None or before[4] != "running":
+            continue
+        validation_prefix = f"Stage 2 · {CONFIGURATION_NAMES[mode]} validation at "
+        if after[1] == before[1] and after[2] > 0:
+            target = checkpoint_target(after[2])
+        elif after[1].startswith(validation_prefix):
+            target = int(after[1].removeprefix(validation_prefix).replace(",", ""))
+        else:
+            continue
+        key = (mode, target)
+        elapsed[key] = elapsed.get(key, 0.) + (after[0] - before[0]).total_seconds()
+    return elapsed
+
+
+def checkpoint_row(output, mode, target, report, state, records, update_times):
+    label = CONFIGURATION_NAMES[mode]
+    validation = f"Stage 2 · {label} validation at {target:,}"
+    validation_seconds = records.get(validation, {}).get("seconds")
+    training_seconds = update_times.get((mode, target))
+    seconds = None
+    if training_seconds is not None or validation_seconds is not None:
+        seconds = (training_seconds or 0.) + (validation_seconds or 0.)
+    phase = display_text(state["phase"])
+    running = state["state"] == "running"
+    done = state["completed"]
+    saved = report.get("updates", 0)
+    if (output / f"adapter-{mode}-{target}.pt").is_file() and (
+        output / f"validation-{mode}-{target}.json").is_file():
+        return "Complete", seconds
+    if phase == validation and running:
+        return "Validating", seconds
+    if phase == f"Stage 2 · {label} updates" and running and target > 0:
+        active_target = checkpoint_target(done or saved + 1)
+        if active_target == target:
+            return "Training", seconds
+    if report.get("stopped") and target == checkpoint_target(max(1, saved)):
+        return "Stopped", seconds
+    if seconds is not None or target < saved:
+        return "Checkpoint", seconds
+    return "Upcoming", seconds
+
+
 def plan_tree():
-    def leaf(key, title, phase=None, artifact=None, decision=None, training_report=None):
-        return {"id": key, "title": title, "phase": phase, "artifact": artifact,
-                "decision": decision, "training_report": training_report}
+    def leaf(key, title, phase=None, artifact=None, decision=None):
+        return {"id": key, "title": title, "phase": phase, "artifact": artifact, "decision": decision}
 
     stage1 = [leaf("receipts", "Verify input receipts", "Verify input receipts"),
               leaf("waves", "Restore validation audio", artifact="validation-waveforms")]
@@ -118,12 +172,10 @@ def plan_tree():
     for mode in ADAPTERS:
         name = CONFIGURATION_NAMES[mode]
         report = f"arm-{mode}.json"
-        arm = [leaf(f"{mode}-load", "Initialize arm", f"Load {name} arm", artifact=report),
-               leaf(f"{mode}-updates", f"Train adapter (up to {MAX_UPDATES:,} updates)", f"{name} updates",
-                    training_report=report)]
-        arm.extend(leaf(f"{mode}-val-{step}", f"Validation checkpoint · {step:,} updates",
-                        f"{name} validation at {step:,}", artifact=f"validation-{mode}-{step}.json")
-                    for step in MILESTONES)
+        arm = [leaf(f"{mode}-load", "Initialize arm", f"Load {name} arm", artifact=report)]
+        arm.extend({"id": f"{mode}-checkpoint-{step}", "checkpoint": (mode, step),
+                    "title": f"Train to {step:,} updates and validate" if step else "Baseline validation · 0 updates"}
+                   for step in MILESTONES)
         stage2.append({"id": f"{mode}-arm", "title": name, "children": arm})
     stage2.append(
         leaf("stage2-gate", "Compare to direct baseline; apply Stage 2 gate", artifact="stage2.json",
@@ -208,7 +260,8 @@ CONFIGURATION_NAMES = {
     "generator-transformer": "Transformer + Stable Audio 3 Medium",
 }
 MAX_UPDATES = 6_000
-MILESTONES = tuple(range(0, MAX_UPDATES + 1, 500))
+CHECKPOINT_INTERVAL = 500
+MILESTONES = tuple(range(0, MAX_UPDATES + 1, CHECKPOINT_INTERVAL))
 
 
 def display_text(value):
@@ -232,20 +285,6 @@ def recent_event_text(state, lines):
                 pass
         recent.append(display_text(line))
     return "\n".join((live, *recent))
-
-
-def training_status(report, active):
-    if report is None:
-        return None
-    if active:
-        return "In progress"
-    if report.get("updates", 0) == MAX_UPDATES:
-        return "Complete"
-    if report.get("updates", 0) > MAX_UPDATES:
-        return "Checkpoint"
-    if report.get("stopped"):
-        return "Stopped"
-    return "Checkpoint"
 
 
 def main(output):
@@ -282,6 +321,7 @@ def main(output):
     tree.heading("state", text="State", anchor="w")
     tree.heading("elapsed", text="Elapsed", anchor="e")
     status_tags = {"Complete": "complete", "In progress": "in_progress", "Checkpoint": "checkpoint",
+                   "Training": "in_progress", "Validating": "in_progress",
                    "Stopped": "stopped", "Failed": "stopped", "Skipped": "muted", "Not run": "muted",
                    "Upcoming": "upcoming"}
     tree.tag_configure("complete", background="#E8F5E9", foreground="#1B5E20")
@@ -429,10 +469,16 @@ def main(output):
             open_tree(node.get("children", []))
     open_tree(specs)
 
-    def refresh_tree(state, records, decisions):
+    def refresh_tree(state, records, decisions, update_times):
         current_stage = state.get("stage_index", 0)
         active_phase = display_text(state["phase"]) if state["state"] == "running" else ""
         elapsed_values = {}
+        arm_reports = {}
+        for mode in ADAPTERS:
+            try:
+                arm_reports[mode] = json.loads((output / f"arm-{mode}.json").read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                arm_reports[mode] = {}
         for iid, node in reversed(items.items()):
             if node.get("stage"):
                 stage = node["stage"]
@@ -466,14 +512,14 @@ def main(output):
                     status = "Complete"
                 elif statuses and all(value in ("Skipped", "Not run") for value in statuses):
                     status = "Skipped"
-                elif "In progress" in statuses:
+                elif any(value in ("In progress", "Training", "Validating") for value in statuses):
                     status = "In progress"
                 elif "Stopped" in statuses:
                     status = "Stopped"
                 elif "Checkpoint" in statuses:
                     status = "Checkpoint"
                 elif any(value == "Complete" for value in statuses):
-                    status = "In progress"
+                    status = "Checkpoint" if iid.endswith("-arm") else "In progress"
                 elif node.get("id") == "generator-arm" and decisions.get("generator"):
                     status = "Not run"
                 elif any(value not in ("Upcoming", "Not run", "Skipped") for value in statuses):
@@ -484,6 +530,13 @@ def main(output):
                 set_row_status(iid, status)
                 tree.set(iid, "elapsed", format_elapsed(elapsed) if elapsed else "—")
                 elapsed_values[iid] = elapsed
+                continue
+            if "checkpoint" in node:
+                mode, target = node["checkpoint"]
+                status, seconds = checkpoint_row(output, mode, target, arm_reports[mode], state, records, update_times)
+                set_row_status(iid, status)
+                tree.set(iid, "elapsed", format_elapsed(seconds))
+                elapsed_values[iid] = seconds or 0.
                 continue
 
             status, seconds = "Upcoming", None
@@ -509,14 +562,6 @@ def main(output):
                     status = "Complete" if record["complete"] else "Checkpoint"
                 if any(name == active_phase for name, _ in matching):
                     status = "In progress"
-            if node.get("training_report"):
-                report_path = output / node["training_report"]
-                try:
-                    report = json.loads(report_path.read_text(encoding="utf-8"))
-                except (OSError, ValueError):
-                    report = None
-                active = active_phase == f"Stage 2 · {phase_match}"
-                status = training_status(report, active) or status
             if node["id"] == "stage2-gate":
                 stage2_state = decisions.get("stage2")
                 if stage2_state in ("analysis_required", "complete"):
@@ -547,7 +592,7 @@ def main(output):
                 stage, count = state["stage_index"], state["stage_count"]
                 updated_at = datetime.fromisoformat(state["updated_at"])
                 updated = updated_at.astimezone().strftime("%H:%M:%S")
-                records, run_elapsed = read_timeline(output, updated_at)
+                records, run_elapsed, update_times = read_timeline(output, updated_at, state)
                 decisions_path = output / "decisions.json"
                 decisions = json.loads(decisions_path.read_text(encoding="utf-8")) if decisions_path.exists() else {}
                 phase.config(text=f"{display_text(state['phase'])} · {state['state']}")
@@ -561,7 +606,7 @@ def main(output):
                     stream.seek(max(0, stream.seek(0, 2) - 8192))
                     tail = stream.read().decode("utf-8", errors="replace").splitlines()[-5:]
                 events.config(text="Recent events\n" + recent_event_text(state, tail))
-                refresh_tree(state, records, decisions)
+                refresh_tree(state, records, decisions, update_times)
                 learning_curves = read_learning_curves(output)
                 redraw_curves()
             except (OSError, ValueError, KeyError, TypeError):

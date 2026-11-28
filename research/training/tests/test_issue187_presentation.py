@@ -33,19 +33,46 @@ def test_stage2_configurations_use_adapter_then_frozen_model_names():
     mlp = next(node for node in tree if node["id"] == "latent-residual_mlp-arm")
     subtasks = {node["id"]: node for node in mlp["children"]}
     assert subtasks["latent-residual_mlp-load"]["artifact"] == "arm-latent-residual_mlp.json"
-    assert subtasks["latent-residual_mlp-val-0"]["artifact"] == "validation-latent-residual_mlp-0.json"
-    assert subtasks["latent-residual_mlp-val-500"]["artifact"] == "validation-latent-residual_mlp-500.json"
-    assert subtasks["latent-residual_mlp-updates"]["training_report"] == "arm-latent-residual_mlp.json"
+    assert subtasks["latent-residual_mlp-checkpoint-0"]["title"] == "Baseline validation · 0 updates"
+    checkpoints = [node["checkpoint"] for node in mlp["children"] if "checkpoint" in node]
+    assert checkpoints == [("latent-residual_mlp", step) for step in MONITOR.MILESTONES]
+    assert len(subtasks) == len(checkpoints) + 1
 
 
-def test_monitor_distinguishes_capped_training_from_an_active_arm():
-    capped = {"updates": 5_483, "stopped": "the arm reached its five-hour cap during an update"}
-    active = {"updates": 1_200, "stopped": None}
-    complete = {"updates": 6_000, "stopped": None}
-    assert MONITOR.training_status(capped, active=False) == "Stopped"
-    assert MONITOR.training_status(active, active=True) == "In progress"
-    assert MONITOR.training_status(complete, active=False) == "Complete"
-    assert MONITOR.training_status({"updates": 5_800, "stopped": None}, active=False) == "Checkpoint"
+def test_monitor_combines_resumed_training_and_validation_for_one_checkpoint(tmp_path):
+    mode = "generator-transformer"
+    phase = "Stage 2 · Transformer + Stable Audio 3 Medium"
+    (tmp_path / "events.log").write_text(
+        f"2026-11-28T09:00:00+00:00 {phase} updates: 0/6000 (running)\n"
+        f"2026-11-28T09:12:00+00:00 {phase} updates: 700/6000 (running)\n"
+        "2026-11-28T10:00:00+00:00 Stage 1 · Verify input receipts: 0/1 (running)\n"
+        f"2026-11-28T10:01:00+00:00 {phase} updates: 0/1500 (running)\n"
+        f"2026-11-28T10:22:00+00:00 {phase} updates: 1000/1500 (running)\n"
+        f"2026-11-28T10:22:00+00:00 {phase} validation at 1,000: 0/256 (running)\n"
+        f"2026-11-28T10:37:00+00:00 {phase} validation at 1,000: 256/256 (running)\n",
+        encoding="utf-8",
+    )
+
+    def row(clock, activity, completed, total):
+        timestamp = datetime.fromisoformat(f"2026-11-28T{clock}+00:00")
+        state = {"phase": f"{phase} {activity}", "completed": completed, "total": total, "state": "running"}
+        records, _, update_times = MONITOR.read_timeline(tmp_path, timestamp, state)
+        return MONITOR.checkpoint_row(tmp_path, mode, 1_000, {"updates": 700}, state, records, update_times)
+
+    assert row("10:11:00", "updates", 841, 1_500) == ("Training", 22 * 60)
+    assert row("10:27:00", "validation at 1,000", 90, 256) == ("Validating", 38 * 60)
+    (tmp_path / f"validation-{mode}-1000.json").touch()
+    assert row("10:37:00", "validation at 1,000", 256, 256) == ("Validating", 48 * 60)
+    (tmp_path / f"adapter-{mode}-1000.pt").touch()
+    assert row("10:37:00", "validation at 1,000", 256, 256) == ("Complete", 48 * 60)
+
+
+def test_monitor_flags_the_unfinished_checkpoint_of_a_stopped_arm(tmp_path):
+    report = {"updates": 5_483, "stopped": "the arm reached its five-hour cap during an update"}
+    state = {"phase": "Stage 2 · Transformer + Stable Audio 3 Medium updates", "state": "incomplete",
+             "completed": 5_483}
+    row = MONITOR.checkpoint_row(tmp_path, "generator-transformer", 5_500, report, state, {}, {})
+    assert row == ("Stopped", None)
 
 
 def test_monitor_keeps_elapsed_history_from_before_a_worker_restart(tmp_path):
@@ -60,7 +87,7 @@ def test_monitor_keeps_elapsed_history_from_before_a_worker_restart(tmp_path):
         "2026-11-28T09:10:01+00:00 Stage 1 · Verify input receipts: 1/1 (running)\n",
         encoding="utf-8",
     )
-    records, _ = MONITOR.read_timeline(output, datetime(2026, 11, 28, 9, 11, tzinfo=timezone.utc))
+    records, _, _ = MONITOR.read_timeline(output, datetime(2026, 11, 28, 9, 11, tzinfo=timezone.utc))
     assert records["Stage 2 · arm updates"]["seconds"] == 12
     assert records["Stage 1 · Verify input receipts"]["seconds"] == 1
 
@@ -88,7 +115,7 @@ def test_monitor_current_run_time_includes_inline_validation_without_pilot_time(
         "2026-11-28T11:38:00+00:00 Stage 2 · arm updates: 0/6000 (running)\n",
         encoding="utf-8",
     )
-    records, elapsed = MONITOR.read_timeline(tmp_path, datetime(2026, 11, 28, 11, 48, tzinfo=timezone.utc))
+    records, elapsed, _ = MONITOR.read_timeline(tmp_path, datetime(2026, 11, 28, 11, 48, tzinfo=timezone.utc))
     assert records["Stage 2 · arm updates"]["seconds"] == 107 * 60
     assert "1h 48m 00s elapsed" in elapsed
     assert "Optimizer updates 1h 32m 00s · Validation 15m 00s · Other 1m 00s" in elapsed
@@ -146,7 +173,7 @@ def test_stage2_finishes_stable_audio_3_medium_arms_before_same_l():
     assert isinstance(modes, ast.IfExp)
     assert tuple(element.value for element in modes.body.elts) == ("generator", "latent")
     assert MONITOR.MILESTONES[-1] == 6_000
-    assert MONITOR.plan_tree()[1]["children"][2]["children"][1]["title"] == "Train adapter (up to 6,000 updates)"
+    assert MONITOR.plan_tree()[1]["children"][2]["children"][-1]["title"] == "Train to 6,000 updates and validate"
 
 
 def test_report_defines_embedded_decoder_and_medium_trunk_once():
