@@ -26,6 +26,8 @@ The [recorded Small checkpoints](STAGE2_SMALL_SELECTION.json) mirror Medium with
 
 Replay only missing Vital source audio in parallel using the original worker prefixes, then run `run_issue187_surrogates.py --prepare-latents` on CPU to build the 2,174-pair SAME-S cache. The [Windows queue](../scripts/run_issue187_small.ps1) waits for that verified replay, builds the cache, then waits for all four Medium configurations to release XPU before qualifying Small. Qualification checks CPU versus XPU latents on 12 source clips (`rtol=1e-3`, `atol=5e-4`) and runs an optimizer update and acoustic validation for all four configurations. The queue requires qualification, then runs the same pilots and matched rounds. It writes the Small results under `formal` within the new output. To view that run, pass the `formal` directory and `--small` to [the monitor](../scripts/show_issue187_progress.py). Small XPU qualification and training are pending.
 
+The pinned SAME-S encoder pads odd latent lengths to an even chunk. For example, the receipt-verified `basic-0001:original` encodes to 40 frames, of which 39 cover source audio. Stage 2 removes only the extra chunk frame before storing or comparing latents. The existing waveform receipts, valid latent values and Stage 1 reconstruction path are preserved.
+
 **No Stage 2 model-quality result is claimed:** this change prepares the frozen MIDI path and the two adapter arms; it does not train them or select an audio trunk. CPU parity against the released SpanSynth-Edit implementation is exact. The XPU checks below distinguish the passing native flow-matching objective from the still-failing Transformer sampler backward.
 
 ## Implemented architecture

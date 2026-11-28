@@ -35,6 +35,13 @@ def is_resumable_stage2_stop(reason: str | None) -> bool:
             or reason.startswith("the arm reached its five-hour cap"))
 
 
+def trim_same_s_encoder_padding(latents: Tensor, valid_frames: int) -> Tensor:
+    """Keep the source grid when SAME-S pads an odd-length grid to a two-frame chunk."""
+    if valid_frames % 2 and latents.shape[-1] == valid_frames + 1:
+        return latents[..., :valid_frames].contiguous()
+    return latents
+
+
 # SpanSynth-Edit's Fine40 GM program vocabulary (Apache-2.0; see NOTICE).
 _PROGRAM_GROUPS = (
     (0, 1, 3, 6, 7), (2, 4, 5), tuple(range(8, 16)), tuple(range(16, 24)),

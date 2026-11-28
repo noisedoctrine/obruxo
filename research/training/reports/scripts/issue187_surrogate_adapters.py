@@ -20,7 +20,7 @@ import run_issue187_surrogates as experiment
 import run_surrogate_model_selection as inversion
 from obruxo_training.issue187_stage2 import (
     Issue187Adapter, MidiEmbeddingCache, is_resumable_stage2_stop, load_midi_encoder, performance_to_spans,
-    trainable_parameter_count,
+    trainable_parameter_count, trim_same_s_encoder_padding,
 )
 from obruxo_training.reconstruction_metrics import waveform_scores
 from obruxo_training.spectral import FFT_SIZES, ENVELOPE_HOP, ENVELOPE_WINDOW, SAMPLE_RATE
@@ -91,9 +91,15 @@ class MissingTrainingAudio(RuntimeError):
 
 def encode_latent_pair(codec, row, wave_dir, receipts):
     audio = experiment.pair_audio([row], wave_dir, None, receipts)
+    latents = []
+    seed = int(row["midi_id"][:8], 16)
     with torch.no_grad():
-        return [codec.encode(experiment.samples(wave, codec.device), int(row["midi_id"][:8], 16) + j)[0].cpu()
-                for j, wave in enumerate(audio)]
+        for j, wave in enumerate(audio):
+            latent = codec.encode(experiment.samples(wave, codec.device), seed + j)[0].cpu()
+            if codec.name == "same-s":
+                latent = trim_same_s_encoder_padding(latent, math.ceil(len(wave) / codec.hop))
+            latents.append(latent)
+    return latents
 
 
 def cache_latents(output, codec, training, validation, waves, progress, *, recovered, prior=()):
@@ -134,9 +140,11 @@ def cache_latents(output, codec, training, validation, waves, progress, *, recov
                 latents = encode_latent_pair(codec, row, wave_dir, receipts[source])
             for latent, (role, _) in zip(latents, experiment.ROLES, strict=True):
                 frames = receipts[source][f"{pair}:{role}"]["qa"]["actual_frames"]
-                if (latent.shape != (codec.model.latent_dim, math.ceil(frames / codec.hop))
-                    or latent.dtype != torch.float32 or not torch.isfinite(latent).all()):
-                    raise ValueError(f"{pair}:{role}: latent shape, dtype or values differ from the codec contract")
+                shape = (codec.model.latent_dim, math.ceil(frames / codec.hop))
+                finite = torch.isfinite(latent).all().item()
+                if latent.shape != shape or latent.dtype != torch.float32 or not finite:
+                    raise ValueError(f"{pair}:{role}: expected finite float32 latent {shape}, "
+                                     f"got {tuple(latent.shape)} {latent.dtype}, finite={finite}")
             BASE.atomic_torch_save(path, latents)
         progress.update(count)
     BASE.write_json(output / "latent-cache.json", {"codec_revision": codec.checkpoint.name, "pairs": len(jobs),

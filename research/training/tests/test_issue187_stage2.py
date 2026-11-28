@@ -5,9 +5,21 @@ from obruxo_training.codec import PilotCodec
 from obruxo_training.issue187_stage2 import (
     EventSetEncoder, Issue187Adapter, MidiEmbeddingCache, align_midi_tokens, encode_midi_spans,
     align_mask, is_resumable_stage2_stop, midi_cache_key, midi_history, performance_to_spans,
-    trainable_parameter_count,
+    trainable_parameter_count, trim_same_s_encoder_padding,
 )
 from obruxo_training.surrogate_codec import SurrogateCodec
+
+
+def test_same_s_cache_trims_only_the_known_odd_frame_padding():
+    encoded = torch.arange(2 * 40, dtype=torch.float32).reshape(2, 40)
+    trimmed = trim_same_s_encoder_padding(encoded, 39)
+    assert trimmed.shape == (2, 39)
+    assert torch.equal(trimmed, encoded[:, :39])
+    assert trimmed.is_contiguous()
+    assert trim_same_s_encoder_padding(encoded, 40) is encoded
+    assert trim_same_s_encoder_padding(encoded, 38) is encoded
+    assert trim_same_s_encoder_padding(encoded, 37) is encoded
+    assert trim_same_s_encoder_padding(trimmed, 39) is trimmed
 
 
 def score_notes():
