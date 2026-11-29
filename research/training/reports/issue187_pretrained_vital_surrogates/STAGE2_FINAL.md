@@ -40,6 +40,21 @@ At 1,500 updates, the Transformer reduced MEL-log1p relative to the MLP by 9.1% 
 
 At 3,000, the SAME-L MLP's MEL advantage over its Transformer is small and uncertain: MLP-minus-Transformer −0.000201 [−0.000521, +0.000056]. For Stable Audio 3 Medium, the Transformer improves MEL by 0.000985 [0.000556, 0.001468] and #185 spectral loss by 0.0828, while the MLP has higher CCPC. SAME-S MLP leads its Transformer on MEL by 0.000527 [−0.001323, +0.000113], with an interval that includes zero.
 
+### Targeted CIR/CLAP evaluation at 3,000 updates — blocked
+
+The requested CIR and CLAP comparison cannot be completed from the available artifacts: the four 3,000-update predicted waveform sets and the two Stage 1 true-latent reconstruction sets are not present in the checked experiment output directories. No CIR or CLAP inference was run, and no encoder rankings or agreement claim can be made for these conditions. The existing per-case Stage 2 records do contain MEL-log1p for all four requested 3,000-update arms, so the following is context only; lower MEL-log1p is better.
+
+| Configuration | MEL-log1p ↓ (valid / 256) |
+|---|---:|
+| Residual MLP + SAME-L | 0.009034 (256 / 256) |
+| Transformer + SAME-L | 0.009235 (256 / 256) |
+| Residual MLP + SAME-S | 0.009167 (256 / 256) |
+| Transformer + SAME-S | 0.009694 (256 / 256) |
+
+Paired patch-root bootstrap contrasts (64 roots, 5,000 resamples, seed 187) show lower MEL error for SAME-L than SAME-S with either backbone: Residual MLP, SAME-S minus SAME-L +0.000133 [95% CI +0.000001 to +0.000259]; Transformer, +0.000459 [+0.000059 to +0.000934]. The MLP point estimate is also lower than the Transformer for each codec, but both intervals include zero: SAME-L, MLP minus Transformer −0.000201 [−0.000521 to +0.000056]; SAME-S, −0.000527 [−0.001323 to +0.000113]. These existing MEL scores cannot establish whether CIR or CLAP agrees. Do not compare absolute cosine values across CIR and CLAP as if they shared a scale.
+
+The missing-artifact check covered the Stage 2 output directories in the original experiment and PR worktrees and the primary checkout's training output directory. The original experiment and PR worktree output folders contained only their `.gitignore`; the primary training output directory had no Issue 187 run directory. A machine-readable blocker and the available MEL contrasts are recorded in [the targeted evaluation status](STAGE2_CIR_CLAP_3000_STATUS.json). Resume the evaluation only when the saved predicted and Stage 1 reconstruction waveforms for the shared 256-clip panel are available.
+
 ### SAME-S at 6,000 updates
 
 | Configuration | MEL-log1p ↓ | #185 spectral loss ↓ | CCPC ↑ (%) | SI-SDR ↑ (dB) | Peak XPU memory (GiB) |
