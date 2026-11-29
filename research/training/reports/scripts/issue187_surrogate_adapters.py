@@ -346,16 +346,23 @@ class Adapter(nn.Module):
             latents = latents * self.generator.pretransform.scale
         return self.codec.decode(latents).float()[..., :int(lengths[0])]
 
-    def forward(self, controls, _played, times, lengths):
+    def forward(self, controls, _played, times, lengths, *, decoder_seed=None, midi_by_length=None):
         # Interface used by the Issue 173 category prefilter and projected Adam.
         waves = []
-        for i, length in enumerate(lengths.tolist()):
-            if length not in self.sizes:
-                with torch.no_grad():
+        midi_by_length = {} if midi_by_length is None else midi_by_length
+        device = controls.device
+        with torch.random.fork_rng(devices=[device.index], device_type=device.type, enabled=decoder_seed is not None):
+            for i, length in enumerate(lengths.tolist()):
+                if length not in self.sizes:
                     self.sizes[length] = math.ceil(length / self.codec.hop)
-            midi = self.midi(self.performance, length)
-            waves.append(self.waveform(controls[i:i + 1], midi, lengths[i:i + 1],
-                                       self.sizes[length], SEED))
+                if length not in midi_by_length:
+                    midi_by_length[length] = self.midi(self.performance, length)
+                if decoder_seed is not None:
+                    # Keep the stochastic decoder realization identical across categories and optimizer steps.
+                    torch.random.default_generator.manual_seed(decoder_seed)
+                    torch.xpu.manual_seed(decoder_seed)
+                waves.append(self.waveform(controls[i:i + 1], midi_by_length[length], lengths[i:i + 1],
+                                           self.sizes[length], SEED))
         audio = torch.cat(waves)
         magnitudes = tuple(experiment.frame_spectra(audio, time, size=size)
                            for time, size in zip(times[:3], FFT_SIZES, strict=True))

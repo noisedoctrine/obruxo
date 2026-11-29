@@ -1,0 +1,25 @@
+{
+  "accepted_receipts": {
+    "residual_mlp": 192,
+    "source": 192,
+    "start": 192
+  },
+  "comparable": false,
+  "files_scanned": {
+    ".npz": 30,
+    ".wav": 140
+  },
+  "legacy_mrstft_mean": 1.7080267971226324,
+  "legacy_mrstft_valid": 192,
+  "matched_cases": 0,
+  "matched_waveforms": {
+    "residual_mlp": 0,
+    "source": 0,
+    "start": 0
+  },
+  "planned_cases": 192,
+  "search_roots": [
+    "research/training/outputs/issue173-model-selection-active-20261126-v4",
+    "research/training/outputs/issue173-listening-test-20261127"
+  ]
+}

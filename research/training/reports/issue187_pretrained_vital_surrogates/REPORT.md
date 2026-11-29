@@ -10,13 +10,13 @@ Can we reuse pretrained audio models to model Vital's sound from patch controls 
 |---|---|---|
 | [1 — Frozen codec reconstruction](STAGE1_INTERIM.md) | Can pretrained codecs preserve Vital audio? | Open Small leads MEL and CIR; standalone SAME-L is tied on MEL and better on waveform fidelity. SAME-S is much faster. |
 | [2 — Forward surrogate prediction](STAGE2_FINAL.md) | Can a small adapter predict Vital audio better than the existing direct spectral MLP? | Not on the common spectral metric. Direct decoder paths outperform or match generator paths at lower cost. |
-| 3 — Inverse synthesis | Do surrogate gradients lead to better playable patches? | Not yet tested; no candidate has been approved. |
+| [3 — Inverse synthesis](STAGE3_ARCHITECTURE_64.md) | Which surrogate and objective recover better playable patches at the same search budget? | Across 64 cases, direct MLP had the lowest mean native losses. Transformer + SAME-S was the strongest pretrained candidate by mean accuracy. Residual MLP + SAME-S was fastest. |
 
 ## Principal findings
 
 **Codec reconstruction is not the same as surrogate prediction.** SAME-S has worse Stage 1 MEL than embedded SAME-L (0.003515 vs 0.002504) but matches it closely in late Stage 2 MLP predictions (0.009001 vs 0.009033 at 5,500). SAME-S uses 0.47 GiB peak XPU memory vs 3.36 GiB for SAME-L.
 
-**MLP + SAME-S is the more practical choice when wall time matters.** Transformer has lower MEL at 23 of 27 matched nonzero checkpoints, but the SAME-S MLP reaches effectively the same final MEL at 6,000 updates in 19m 17s rather than 33m 58s (43% less measured training time), with lower shared spectral loss. [The time-based comparison](STAGE2_FINAL.md#how-do-quality-and-training-time-compare) distinguishes efficiency per update from efficiency per minute. Checkpoints are correlated and neither result establishes useful patch gradients.
+**MLP + SAME-S trains faster than Transformer + SAME-S.** Transformer has lower MEL at 23 of 27 matched nonzero checkpoints. The SAME-S MLP reaches effectively the same final MEL at 6,000 updates in 19m 17s versus 33m 58s (43% less measured training time), with lower shared spectral loss. [Stage 2 training-time comparison](STAGE2_FINAL.md#how-do-quality-and-training-time-compare)
 
 **Learned acoustic metrics disagree on the codec.** At 3,000, CIR favors SAME-L, CLAP favors SAME-S, and both give higher point estimates to the Transformer. Stage 1 CIR and CLAP favor SAME-L. Neither encoder is a validated perceptual reconstruction metric; retrieval success is not proof of inverse-synthesis performance.
 
@@ -24,15 +24,21 @@ Can we reuse pretrained audio models to model Vital's sound from patch controls 
 
 ## Stage 3 decision
 
-Residual MLP + SAME-S is the provisional practical recommendation: competitive MEL and spectral accuracy, substantially shorter measured training time than Transformer + SAME-S at 6,000 updates, and lower measured forward latency. SAME-L's CIR advantage and the Transformer's per-update learning advantage remain relevant. This is not an approved selection or proof of better patch gradients. No further Stage 2 training is proposed.
+Issue #187 selected the 6,000-update Residual MLP + SAME-S checkpoint. It reached comparable validation MEL with shorter training time than Transformer + SAME-S. Stage 3 verified the chosen checkpoint and found weak agreement between its gradients and the direction of known Vital control changes. [Stage 3 qualification](STAGE3.md)
 
-Stage 3 uses target audio, known MIDI and an initial patch as inputs. All model weights remain frozen; only patch controls are optimized with the existing #173 spectral and envelope objective, using the same constraints, initialization and budget. First check whether predicted changes agree with actual Vital under controlled perturbations. Then compare optimized patches rendered by real Vital on the matched 192 cases against #173. Primary evaluation: native-render MEL-log1p, with the existing secondary metrics and listening examples. Receipt-compatible native baseline audio is required for the primary matched comparison; report a blocker before repeating baseline work.
+The fresh 16-case waveform-loss pilot gave mean native MEL-log1p of 0.01161 for the direct MLP and 0.02097 for SAME-S. A follow-up removed the decoder from optimization and used the adapter's training objective, latent MSE. On the same cases, SAME-S reached a native MEL of 0.01373 and a median 0.44 s for encoding and optimization combined. The evidence supports carrying forward the latent path and retaining the direct MLP as the comparison baseline. [Waveform-loss pilot](STAGE3_MATCHED_16.md) · [Latent-loss follow-up](STAGE3_LATENT_16.md)
+
+The five-way comparison retained those cases and added 48 held-out roots. The direct MLP scored 0.00831 mean native MEL. Transformer + SAME-S led the pretrained arms at 0.00921, with paired intervals spanning zero against direct on both quality metrics. Residual MLP + SAME-S had the shortest median search including target encoding at 0.232 s and higher mean MEL than the direct MLP. Advance Transformer + SAME-S as the pretrained accuracy candidate and retain residual SAME-S for latency-sensitive use. [64-case architecture comparison](STAGE3_ARCHITECTURE_64.md)
 
 ## Reports and evidence
 
 - [Stage 1 — frozen audio representations](STAGE1_INTERIM.md)
 - [Stage 2 — forward surrogates](STAGE2_FINAL.md)
 - [Stage 2 — technical methodology and reproducibility](STAGE2_PREPARATION.md)
+- [Stage 3 — gradient qualification and native audio audit](STAGE3.md)
+- [Stage 3 — fresh matched inversion pilot](STAGE3_MATCHED_16.md)
+- [Stage 3 — decoder-free SAME-S inversion](STAGE3_LATENT_16.md)
+- [Stage 3 — 64-case architecture comparison](STAGE3_ARCHITECTURE_64.md)
 - [XPU setup](XPU_SETUP.md)
 
-Each stage links to its machine-readable metrics, uncertainty and supporting artifacts. The results use the recorded validation panels and single-seed training runs; no Stage 3 or independent listening evaluation has been conducted.
+Each stage links to its machine-readable metrics, uncertainty and supporting artifacts. The results use recorded validation panels and single-seed checkpoints. Independent listening ratings are unavailable.
