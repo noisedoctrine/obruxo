@@ -26,6 +26,7 @@ SMALL_CONFIGURATION_NAMES = {mode: label.replace("Stable Audio 3 Medium", "Stabl
                              .replace("SAME-L", "SAME-S") for mode, label in CONFIGURATION_NAMES.items()}
 MAX_UPDATES = 6_000
 CHECKPOINT_INTERVAL = 500
+MAX_EVENT_GAP_SECONDS = 30 * 60
 MILESTONES = tuple(range(0, MAX_UPDATES + 1, CHECKPOINT_INTERVAL))
 ROUND_TARGETS = (1_500, 3_000, 4_500, MAX_UPDATES)
 FAMILY_NAMES = {"medium": "Medium + SAME-L", "small": "Small Music + SAME-S"}
@@ -110,19 +111,18 @@ def summarize_phases(events, end):
             return
         record = records.setdefault(active["phase"], {"seconds": 0., "complete": False,
                                                         "started": active["start"], "segments": 0})
-        record["seconds"] += max(0., (timestamp - active["start"]).total_seconds())
+        record["seconds"] += accounted_seconds(active["start"], timestamp)
         record["complete"] |= completed
         record["started"] = min(record["started"], active["start"])
         record["segments"] += 1
         active = None
 
     for timestamp, phase, done, total, state in events:
-        if active and active["phase"] != phase:
-            close(timestamp)
-        if active is None:
+        completed = state == "complete" or (state == "running" and total > 0 and done >= total)
+        if active:
+            close(timestamp, completed=completed and active["phase"] == phase)
+        if not completed and state == "running":
             active = {"phase": phase, "start": timestamp}
-        if done >= total or state != "running":
-            close(timestamp, completed=state == "complete" or (state == "running" and total > 0 and done >= total))
     if active:
         close(end)
     return records
@@ -133,13 +133,14 @@ def describe_run_elapsed(events, updated_at):
         return ""
     records = summarize_phases(events, updated_at)
     started = events[0][0]
-    elapsed = (updated_at - started).total_seconds()
+    elapsed = sum(accounted_seconds(before[0], after[0]) for before, after in zip(events, events[1:]))
+    elapsed += accounted_seconds(events[-1][0], updated_at)
     updates = sum(row["seconds"] for name, row in records.items()
                   if name.startswith("Stage 2 ·") and name.endswith(" updates"))
     validation = sum(row["seconds"] for name, row in records.items()
                      if name.startswith("Stage 2 ·") and " validation at " in name)
     clock = started.astimezone().strftime("%H:%M:%S")
-    wall = f"This run since {clock} · {format_elapsed(elapsed)} elapsed"
+    wall = f"Active time since {clock} · {format_elapsed(elapsed)}"
     if not (updates or validation):
         return wall
     other = elapsed - updates - validation
@@ -149,6 +150,12 @@ def describe_run_elapsed(events, updated_at):
 
 def checkpoint_target(update):
     return ((update + CHECKPOINT_INTERVAL - 1) // CHECKPOINT_INTERVAL) * CHECKPOINT_INTERVAL
+
+
+def accounted_seconds(start, end):
+    """Exclude long silent gaps, which can include machine shutdown time."""
+    seconds = max(0., (end - start).total_seconds())
+    return seconds if seconds <= MAX_EVENT_GAP_SECONDS else 0.
 
 
 def checkpoint_update_times(events, names=CONFIGURATION_NAMES):
@@ -167,7 +174,7 @@ def checkpoint_update_times(events, names=CONFIGURATION_NAMES):
         else:
             continue
         key = (mode, target)
-        elapsed[key] = elapsed.get(key, 0.) + (after[0] - before[0]).total_seconds()
+        elapsed[key] = elapsed.get(key, 0.) + accounted_seconds(before[0], after[0])
     return elapsed
 
 
