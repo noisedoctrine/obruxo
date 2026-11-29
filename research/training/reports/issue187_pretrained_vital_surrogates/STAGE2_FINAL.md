@@ -4,7 +4,7 @@
 
 ## Primary question: can pretrained audio models improve the Vital forward surrogate?
 
-Stage 2 trains small adapters to predict the sound of a known patch playing known MIDI. Direct decoder adapters achieve competitive MEL scores across SAME-L and SAME-S, but the existing magnitude-predicting MLP (#185) still has lower error on the common spectral metric. Adding a frozen diffusion generator has not improved accuracy enough to justify its cost. The Transformer learns more efficiently per update across the four tested model families; final decoder accuracy is less conclusive.
+Stage 2 trains small adapters to predict the sound of a known patch playing known MIDI. Direct decoder adapters achieve competitive MEL scores across SAME-L and SAME-S, but the existing magnitude-predicting MLP (#185) still has lower error on the common spectral metric. Adding a frozen diffusion generator has not improved accuracy enough to justify its cost. The Transformer learns more efficiently per update across the four tested model families, but SAME-S MLP reaches comparable final accuracy in 43% less measured training time.
 
 ### Experimental design
 
@@ -39,15 +39,17 @@ SAME-L means Medium's embedded decoder. Stable Audio 3 Medium includes its DiT a
 
 ## How do quality and training time compare?
 
-The checkpointed `train_seconds` counter sums measured 100-update training blocks. It excludes validation, initialization and checkpoint-save time; it is training-only wall time, not the worker's total elapsed time. The plots include all 69 available validated checkpoints from all eight arms. Log-scaled metric axes keep the much higher-error Small Music results visible without flattening the decoder-arm differences; SAME-S curves are emphasized.
+The checkpointed `train_seconds` counter sums measured 100-update training blocks. It excludes validation, initialization and checkpoint-save time; it is training-only wall time, not the worker's total elapsed time. The zoomed plots below show nonzero checkpoints of the six viable arms on a logarithmic time axis and linear error axes. Small Music and zero-update checkpoints are excluded only from these views because their much higher errors obscure the differences. The [full MEL plot](STAGE2_MEL_VS_TRAINING_TIME.svg) and [full spectral plot](STAGE2_SPECTRAL_VS_TRAINING_TIME.svg) retain all 69 checkpoints across eight arms.
 
-![MEL-log1p against cumulative training time](STAGE2_MEL_VS_TRAINING_TIME.svg)
+![MEL-log1p against cumulative training time](STAGE2_MEL_VS_TRAINING_TIME_ZOOM.svg)
 
-![#185 spectral loss against cumulative training time](STAGE2_SPECTRAL_VS_TRAINING_TIME.svg)
+![#185 spectral loss against cumulative training time](STAGE2_SPECTRAL_VS_TRAINING_TIME_ZOOM.svg)
 
-The scatter uses a common measured-time budget of **7 h 12 min 11 s**. This is the slowest first nonzero validation checkpoint across the eight arms (Transformer + Stable Audio 3 Small Music at 500 updates); each point is that arm's latest validated checkpoint at or below the budget. Some runs ended earlier, so their last measured checkpoint remains the point—no metrics are interpolated or extrapolated.
+![MEL and spectral loss at a 20-minute training budget](STAGE2_MEL_VS_SPECTRAL_20MIN.svg)
 
-![MEL-log1p and #185 spectral loss at the common time budget](STAGE2_MEL_VS_SPECTRAL_COMMON_TIME.svg)
+At 20 minutes, the MLP + SAME-S has reached 6,000 updates (MEL 0.008789; spectral loss 0.603514), compared with 3,500 updates for Transformer + SAME-S (0.009115; 0.605938). The MLP is numerically better on both metrics. MLP + SAME-L reaches 3,000 updates with the lowest spectral loss (0.592056), while Transformer + SAME-L ended at 3,000 updates (MEL 0.009235; spectral loss 0.611694). No generator arm has a nonzero validated checkpoint within 20 minutes. The budget is illustrative, not an independently established optimum; each point is the latest measured checkpoint within the budget, not a best-score selection or an interpolated score.
+
+For completeness, the original [all-eight-arm scatter](STAGE2_MEL_VS_SPECTRAL_COMMON_TIME.svg) uses a common measured-time budget of **7 h 12 min 11 s**. This is the slowest first nonzero validation checkpoint across the eight arms (Transformer + Stable Audio 3 Small Music at 500 updates); each point is that arm's latest validated checkpoint at or below the budget. Some runs ended earlier, so their last measured checkpoint remains the point—no metrics are interpolated or extrapolated.
 
 | Latest validated checkpoint within 7 h 12 min 11 s | Training time | Updates | MEL-log1p ↓ | #185 spectral loss ↓ |
 |---|---:|---:|---:|---:|
@@ -55,12 +57,12 @@ The scatter uses a common measured-time budget of **7 h 12 min 11 s**. This is t
 | Transformer + SAME-L | 10m 07s | 3,000 | 0.009235 | 0.611694 |
 | Residual MLP + Stable Audio 3 Medium | 6h 38m 05s | 3,000 | 0.010560 | 0.704397 |
 | Transformer + Stable Audio 3 Medium | 5h 08m 39s | 3,000 | 0.009575 | 0.621597 |
-| Residual MLP + SAME-S | 19m 17s | 6,000 | 0.008789 | **0.603514** |
+| Residual MLP + SAME-S | 19m 17s | 6,000 | 0.008789 | 0.603514 |
 | Transformer + SAME-S | 33m 58s | 6,000 | **0.008780** | 0.609930 |
 | Residual MLP + Stable Audio 3 Small Music | 2h 03m 50s | 2,500 | 0.595622 | 43.029761 |
 | Transformer + Stable Audio 3 Small Music | 7h 12m 11s | 500 | 0.588248 | 40.394450 |
 
-The two SAME-S arms reached 6,000 updates in 19m 17s (MLP) and 33m 58s (Transformer). Their MEL scores are effectively tied (Transformer lower by 0.0000095); the MLP's #185 loss is lower by 0.006416. On this run, the MLP reached a comparable final validation quality in about 14m 40s less training. This describes these single-seed runs and does not establish a general speed or quality advantage. The Medium generator arms required roughly five to seven hours for 3,000 updates, while direct decoder adapters required minutes for thousands of updates.
+The two SAME-S arms reached 6,000 updates in 19m 17s (MLP) and 33m 58s (Transformer). Their MEL scores are effectively tied (Transformer lower by 0.0000095); the MLP's #185 loss is lower by 0.006416. On this run, the MLP reached comparable final validation quality in 43% less training time (about 14m 40s less). This favors MLP + SAME-S when training wall time is the bottleneck, despite the Transformer learning faster per update. It describes these single-seed runs and does not establish a general speed or quality advantage. The Medium generator arms required roughly five to seven hours for 3,000 updates, while direct decoder adapters required minutes for thousands of updates.
 
 The source CSV records the exact checkpoint update, `train_seconds`, both metrics, valid clip count, and codec revision. The extraction validates each arm JSON metric against the saved checkpoint and matching validation file. The plots can be regenerated from the CSV with [the plotting script](../scripts/plot_issue187_stage2_training_time.py); the underlying time extraction is in [the checkpoint extraction script](../scripts/extract_issue187_stage2_training_time.py). [Download the checkpoint-level CSV](STAGE2_TRAINING_TIME.csv).
 
@@ -84,13 +86,13 @@ The two decoder families show the same early pattern: the Transformer wins all f
 
 By 6,000 the SAME-S MLP and Transformer are tied on MEL (0.008789 vs 0.008780; MLP-minus-Transformer +0.000009 [−0.000264, +0.000297]). At that point the MLP has slightly lower shared spectral loss (0.603514 vs 0.609930), STFT-log1p (0.006861 vs 0.007222), higher CCPC (64.33% vs 62.35%) and SI-SDR (−36.96 vs −37.55 dB).
 
-The broader evidence favors Transformer learning efficiency per update, not necessarily per second or at convergence. The checkpoints are correlated observations from single-seed runs, not independent replications. A provisional preference for Transformer is reasonable; the experiment does not establish better inverse-synthesis gradients. Both receive rich temporal input, and the MLP spends more of its equal parameter budget on feedforward transformations; these are plausible explanations for the narrowing gap, not tested causes.
+The broader evidence favors Transformer learning efficiency per update, not necessarily per second or at convergence. The checkpoints are correlated observations from single-seed runs, not independent replications. The measured time comparison instead favors the SAME-S MLP as a practical candidate; the experiment does not establish better inverse-synthesis gradients. Both receive rich temporal input, and the MLP spends more of its equal parameter budget on feedforward transformations; these are plausible explanations for the narrowing gap, not tested causes.
 
 [Full learning curves](STAGE2_MEL_CURVES.svg) · [Checkpoint data](STAGE2_CHECKPOINTS.csv)
 
 ## Which codec produces the better surrogate?
 
-SAME-S is substantially cheaper (0.47 GiB versus 3.36 GiB) and reaches nearly the same MEL error as SAME-L. At matched MLP checkpoints of 4,000, 5,000 and 5,500, SAME-S scores 0.009071, 0.008769 and 0.009001, against SAME-L's 0.009075, 0.009001 and 0.009033. The stronger true-latent reconstruction quality of SAME-L does not translate into a clear late-training MEL advantage.
+SAME-S reaches nearly the same MEL error as SAME-L and is substantially faster in measured forward passes: at 2,500 updates, latency is 68/83 ms per clip for SAME-S MLP/Transformer versus 1,241/966 ms for SAME-L. These are forward-only validation timings, not complete optimization times. Peak XPU memory is also lower (0.47 GiB versus 3.36 GiB). At matched MLP checkpoints of 4,000, 5,000 and 5,500, SAME-S scores 0.009071, 0.008769 and 0.009001, against SAME-L's 0.009075, 0.009001 and 0.009033. The stronger true-latent reconstruction quality of SAME-L does not translate into a clear late-training MEL advantage.
 
 | Codec | Stage 1 MEL (actual latents) | Stage 2 MEL (predicted latents, MLP at 5,500) |
 |---|---:|---:|
@@ -136,7 +138,7 @@ At 3,000 the direct SAME-L MLP beats both Medium generator arms in MEL; the gene
 
 ## Conclusion and limits
 
-Stage 2 is complete to the recorded budgets. The pretrained systems have not beaten the existing direct spectral MLP on its common metric. SAME-S offers the clearest computational advantage; SAME-L's CIR advantage conflicts with CLAP. Transformer is a reasonable provisional adapter preference because of its learning curves and embedding point estimates, rather than proven superior final performance. Transformer + SAME-S is a practical candidate for Stage 3, not an approved selection. No more Stage 2 training is proposed.
+Stage 2 is complete to the recorded budgets. The pretrained systems have not beaten the existing direct spectral MLP on its common metric. SAME-S offers the clearest forward-latency advantage; SAME-L's CIR advantage conflicts with CLAP. With wall time prioritized over update count, Residual MLP + SAME-S is the provisional practical candidate for Stage 3: essentially tied final MEL, lower shared spectral loss and 43% less measured training time than Transformer + SAME-S. The Transformer retains an advantage per update and in embedding point estimates. This is not an approved selection; full patch-optimization time and native reconstruction accuracy must be measured in Stage 3. No more Stage 2 training is proposed.
 
 Stage 3 must test whether gradients correspond to real changes in Vital audio and whether optimization produces better playable patches than #173. Forward scores alone cannot answer that question. Receipt-compatible baseline native audio remains a comparability blocker; no Stage 3 run or final selection has occurred.
 
