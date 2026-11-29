@@ -37,6 +37,33 @@ Training uses 2,046 pairs from 512 roots; validation uses the same 256 clips (64
 
 SAME-L means Medium's embedded decoder. Stable Audio 3 Medium includes its DiT and that same decoder; Small Music includes its DiT and SAME-S. Dashes denote unrun checkpoints, not failures or zero scores. The MLP + SAME-L also has an unvalidated 5,800-update checkpoint.
 
+## How do quality and training time compare?
+
+The checkpointed `train_seconds` counter sums measured 100-update training blocks. It excludes validation, initialization and checkpoint-save time; it is training-only wall time, not the worker's total elapsed time. The plots include all 69 available validated checkpoints from all eight arms. Log-scaled metric axes keep the much higher-error Small Music results visible without flattening the decoder-arm differences; SAME-S curves are emphasized.
+
+![MEL-log1p against cumulative training time](STAGE2_MEL_VS_TRAINING_TIME.svg)
+
+![#185 spectral loss against cumulative training time](STAGE2_SPECTRAL_VS_TRAINING_TIME.svg)
+
+The scatter uses a common measured-time budget of **7 h 12 min 11 s**. This is the slowest first nonzero validation checkpoint across the eight arms (Transformer + Stable Audio 3 Small Music at 500 updates); each point is that arm's latest validated checkpoint at or below the budget. Some runs ended earlier, so their last measured checkpoint remains the point—no metrics are interpolated or extrapolated.
+
+![MEL-log1p and #185 spectral loss at the common time budget](STAGE2_MEL_VS_SPECTRAL_COMMON_TIME.svg)
+
+| Latest validated checkpoint within 7 h 12 min 11 s | Training time | Updates | MEL-log1p ↓ | #185 spectral loss ↓ |
+|---|---:|---:|---:|---:|
+| Residual MLP + SAME-L | 36m 27s | 5,500 | 0.009033 | 0.591048 |
+| Transformer + SAME-L | 10m 07s | 3,000 | 0.009235 | 0.611694 |
+| Residual MLP + Stable Audio 3 Medium | 6h 38m 05s | 3,000 | 0.010560 | 0.704397 |
+| Transformer + Stable Audio 3 Medium | 5h 08m 39s | 3,000 | 0.009575 | 0.621597 |
+| Residual MLP + SAME-S | 19m 17s | 6,000 | 0.008789 | **0.603514** |
+| Transformer + SAME-S | 33m 58s | 6,000 | **0.008780** | 0.609930 |
+| Residual MLP + Stable Audio 3 Small Music | 2h 03m 50s | 2,500 | 0.595622 | 43.029761 |
+| Transformer + Stable Audio 3 Small Music | 7h 12m 11s | 500 | 0.588248 | 40.394450 |
+
+The two SAME-S arms reached 6,000 updates in 19m 17s (MLP) and 33m 58s (Transformer). Their MEL scores are effectively tied (Transformer lower by 0.0000095); the MLP's #185 loss is lower by 0.006416. On this run, the MLP reached a comparable final validation quality in about 14m 40s less training. This describes these single-seed runs and does not establish a general speed or quality advantage. The Medium generator arms required roughly five to seven hours for 3,000 updates, while direct decoder adapters required minutes for thousands of updates.
+
+The source CSV records the exact checkpoint update, `train_seconds`, both metrics, valid clip count, and codec revision. The extraction validates each arm JSON metric against the saved checkpoint and matching validation file. The plots can be regenerated from the CSV with [the plotting script](../scripts/plot_issue187_stage2_training_time.py); the underlying time extraction is in [the checkpoint extraction script](../scripts/extract_issue187_stage2_training_time.py). [Download the checkpoint-level CSV](STAGE2_TRAINING_TIME.csv).
+
 ## Does a pretrained surrogate beat the existing direct MLP?
 
 ![Shared spectral loss at matched updates](STAGE2_BASELINE_SPECTRAL.svg)
