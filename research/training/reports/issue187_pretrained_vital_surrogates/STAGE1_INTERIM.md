@@ -1,8 +1,20 @@
-# Issue 187 — Stage 1: pretrained audio representation quality
+# Issue #187 — Stage 1: frozen audio representation quality
 
-## Research question and findings
+[Research overview](REPORT.md) · [Stage 2: surrogate prediction](STAGE2_FINAL.md)
 
-Can a pretrained codec preserve the sound of a Vital patch well enough to build a differentiable surrogate? On the 256-clip panel, Open Small leads the primary log-mel reconstruction metric and CIR embedding similarity among the four Stable Audio codecs. Medium's embedded SAME-L leads stereo phase coherence and better preserves level and sample-by-sample waveform structure. The metrics support different choices depending on which errors matter.
+## Primary question: can a pretrained codec reconstruct Vital audio accurately?
+
+Open Small has the lowest measured MEL-log1p and the highest CIR similarity; standalone SAME-L is statistically tied on MEL and better preserves the waveform and amplitude envelope. SAME-S trades reconstruction quality for substantially lower decoding cost. The embedded SAME-L used in Stage 2 was selected for practical integration and cache reasons, not because it won the primary metric.
+
+| Experimental component | Definition |
+|---|---|
+| X and Y | The same native Vital stereo recording |
+| Architecture | Frozen codec encoder → audio latents → frozen codec decoder |
+| Training objective | None; no trainable parameters or predicted/edited Vital controls |
+| Primary evaluation | MEL-log1p: absolute log-compressed mel-energy error, lower is better |
+| Panel | 256 clips (128 original/perturbed pairs), 64 patch roots, 16 MIDI performances |
+
+The reconstruction test measures how much of the source recording survives encoding and decoding. It does not test whether patch controls can predict those latents. The separate retrieval test measures patch identity across MIDI performances.
 
 | Codec | MEL-log1p ↓ (95% CI) | STFT-log1p ↓ | CIR cosine ↑ | SI-SDR ↑ (dB) | CCPC ↑ (%) | Legacy MR-STFT ↓ |
 |---|---:|---:|---:|---:|---:|---:|
@@ -12,7 +24,7 @@ Can a pretrained codec preserve the sound of a Vital patch well enough to build 
 | Medium embedded SAME-L | 0.002504 [0.001816, 0.003311] | 0.003269 | 0.586 | 14.44 | **97.31** | 2.392 |
 | DAC (two independent mono channels) | 0.003593 [0.002550, 0.004785] | 0.004145 | 0.693 | 10.36 | 96.71 | 1.526 |
 
-Each reported metric covers 256 clips from 64 patch roots and 16 distinct MIDI performances. ViSQOL is unavailable on this host. The primary metric measures how closely the reconstructed sound follows the reference energy across mel frequency bands. CIR measures similarity in a frozen timbre representation. SI-SDR measures waveform fidelity after a fitted gain and CCPC compares stereo phase coherence. Retrieval remains a separate endpoint.
+Each reported metric covers 256 clips from 64 patch roots and 16 distinct MIDI performances. ViSQOL is unavailable on this host. The primary metric measures how closely the reconstructed sound follows the reference energy across mel frequency bands. CIR measures cosine similarity in a frozen instrument-identification embedding, not calibrated perceptual similarity. SI-SDR measures waveform fidelity after a fitted gain and CCPC compares stereo phase coherence. Retrieval remains a separate endpoint.
 
 | Paired difference, candidate minus Open Small | MEL-log1p ↓ | CIR cosine ↑ | SI-SDR ↑ (dB) | CCPC ↑ (pp) |
 |---|---:|---:|---:|---:|
@@ -25,17 +37,7 @@ MEL-log1p and legacy MR-STFT disagree about which of Open Small and standalone S
 
 Recomputing legacy MR-STFT on the exact waveforms used for MEL-log1p gives 133 disagreements out of 256 for Open Small versus standalone SAME-L. The archived and replayed MR-STFT values are retained separately in the CSV. Maximum absolute differences by codec are open-small 0.0008485, same-s 0.1145, same-l 0.4457, same-l-embedded 0.2246.
 
-The [per-clip results](STAGE1_RESCORE_CASES.csv) and [paired intervals](STAGE1_RESCORE.json) preserve the different rankings. The following examples use original playback levels and the same reference for every codec. They are for review and have no listener ratings.
-
-| Clip and what to compare | Native | Open Small | SAME-L | Medium embedded |
-|---|---|---|---|---|
-| 062-0 original. SAME-L has lower MEL error, while legacy MR-STFT prefers Open Small. Compare sustained tone and stereo image. | [Play](listening/mel_favors_same_l-reference.flac) | [Play](listening/mel_favors_same_l-open-small.flac) | [Play](listening/mel_favors_same_l-same-l.flac) | [Play](listening/mel_favors_same_l-same-l-embedded.flac) |
-| 061-1 perturbed. Open Small has lower MEL error and its RMS differs by 30.4% versus 1.8% for SAME-L. Compare timbre and overall level separately. | [Play](listening/mel_favors_open_small-reference.flac) | [Play](listening/mel_favors_open_small-open-small.flac) | [Play](listening/mel_favors_open_small-same-l.flac) | [Play](listening/mel_favors_open_small-same-l-embedded.flac) |
-| 058-1 perturbed. Typical example from the cases where both metrics disagree in the same direction. SAME-L leads MEL, Open Small leads legacy MR-STFT and CIR, and Medium is between them on MEL. | [Play](listening/mel_and_mrstft_disagree-reference.flac) | [Play](listening/mel_and_mrstft_disagree-open-small.flac) | [Play](listening/mel_and_mrstft_disagree-same-l.flac) | [Play](listening/mel_and_mrstft_disagree-same-l-embedded.flac) |
-
-**Trunk recommendation for this experiment:** qualify the Medium embedded codec for the matched decoder and generator arms. It has gains on waveform fidelity, stereo phase and level, a slightly faster measured decoder, and 1,536 existing exact-revision training latent pairs. Advancing Open Small would require recovering original audio for those 3,072 clips as well, leaving nearly the whole training corpus to replay. Open Small is the strongest measured choice on the primary reconstruction metric. The Medium choice reflects the study constraints and leaves Open Small's acoustic advantage visible.
-
-## 1. How accurately do the codecs reconstruct Vital audio?
+## Which acoustic characteristics do the codecs preserve?
 
 Each frozen audio encoder converts a native Vital recording into a sequence of latent vectors (a compressed representation of the sound). Its frozen decoder reconstructs a stereo waveform from those vectors. The reconstructed recording is compared with the original at its original level, with no adapter involved.
 
@@ -73,6 +75,10 @@ Relative RMS error measures the difference in overall signal level relative to t
 
 The legacy values here preserve the original aggregation. Confidence intervals in the rescore use paired patch-root resampling over the same clips. The original direct MLP predicts magnitudes from patch and MIDI and is a common spectral reference. It cannot be scored on native waveform metrics.
 
+### Learned acoustic similarity
+
+The later scoring-only CLAP follow-up on these same true-latent reconstructions also favors the embedded SAME-L over SAME-S: 0.7215 versus 0.6445 (256 valid clips each; paired SAME-L minus SAME-S +0.0771 [95% patch-root interval +0.0631, +0.0911]). CIR gives the same ordering. The encoders have different similarity scales and were not validated as perceptual reconstruction metrics. See [the matched Stage 1/2 comparison](STAGE2_CIR_CLAP_3000.json).
+
 ### Reconstruction cost and latent size
 
 | Metric | Open Small | SAME-S | SAME-L |
@@ -86,7 +92,17 @@ SAME-S decodes about eight times faster than Open Small on the measured XPU work
 
 All three decoders passed a gradient smoke check. This establishes that gradients can reach their input latents; it does not show that gradients through a trained adapter will lead to better real Vital patches.
 
-## 2. Can the latent representation identify the same patch across MIDI performances?
+### Listening examples
+
+The [per-clip results](STAGE1_RESCORE_CASES.csv) and [paired intervals](STAGE1_RESCORE.json) preserve the different rankings. The following examples use original playback levels and the same reference for every codec. They are for review and have no listener ratings.
+
+| Clip and what to compare | Native | Open Small | SAME-L | Medium embedded |
+|---|---|---|---|---|
+| 062-0 original. SAME-L has lower MEL error, while legacy MR-STFT prefers Open Small. Compare sustained tone and stereo image. | [Play](listening/mel_favors_same_l-reference.flac) | [Play](listening/mel_favors_same_l-open-small.flac) | [Play](listening/mel_favors_same_l-same-l.flac) | [Play](listening/mel_favors_same_l-same-l-embedded.flac) |
+| 061-1 perturbed. Open Small has lower MEL error and its RMS differs by 30.4% versus 1.8% for SAME-L. Compare timbre and overall level separately. | [Play](listening/mel_favors_open_small-reference.flac) | [Play](listening/mel_favors_open_small-open-small.flac) | [Play](listening/mel_favors_open_small-same-l.flac) | [Play](listening/mel_favors_open_small-same-l-embedded.flac) |
+| 058-1 perturbed. Typical example from the cases where both metrics disagree in the same direction. SAME-L leads MEL, Open Small leads legacy MR-STFT and CIR, and Medium is between them on MEL. | [Play](listening/mel_and_mrstft_disagree-reference.flac) | [Play](listening/mel_and_mrstft_disagree-open-small.flac) | [Play](listening/mel_and_mrstft_disagree-same-l.flac) | [Play](listening/mel_and_mrstft_disagree-same-l-embedded.flac) |
+
+## Auxiliary question: can the representation identify the same patch across MIDI performances?
 
 For example, if the query is a bass patch playing one melody, the test asks whether the representation ranks that same patch playing a different melody above 128 other patches.
 
@@ -115,7 +131,7 @@ SAME-L beats SAME-S in both conditions on this panel. Its advantage over Open Sm
 
 For these new representations, the runner concatenates the mean and standard deviation of each latent channel over time, normalizes the resulting vector and ranks candidates by cosine similarity. This is a simple fixed pooling test, not an exhaustive comparison of latent readouts. The audio codecs are intended to preserve the entire recording, including pitch, timing and performance. Low patch recall alone is therefore not grounds to reject a decoder for forward synthesis, and high recall does not establish that a representation can be predicted from controls.
 
-## 3. Which candidate should proceed to adapter training?
+## Which codec was selected for adapter training?
 
 | Candidate | Reason to consider it | Limitation |
 |---|---|---|
@@ -147,6 +163,6 @@ The pinned Open Small checkpoint contains both its 64-channel VAE and an RF deno
 
 [Machine-readable Stage 1 results and uncertainty](STAGE1_INTERIM.json) · [Issue 167 retrieval baseline](../../../modelling/frozen_encoder_retrieval/reports/issue167_v7_results.json) · [Issue 185 direct MLP baseline](../issue185_direct_flow_mlp/REPORT.md) · [Stage 2 preparation and outstanding integration](STAGE2_PREPARATION.md).
 
-## Decision and remaining questions
+## Conclusion
 
-Open Small best preserves the measured mel spectrum and CIR timbre embedding. Medium is the one trunk selected for the matched adapter experiment subject to XPU qualification because its exact generator and training cache fit the study constraints. This report has no independent confirmation panel or listening ratings. [Machine-readable selection](STAGE1_SELECTION.json)
+Open Small is the strongest measured choice on spectral and CIR reconstruction metrics. SAME-L is a practical alternative with stronger waveform/envelope fidelity; SAME-S is the fastest tested decoder. The Medium embedded SAME-L and supplemental SAME-S paths were taken into Stage 2. The reconstruction results do not establish which latent representation is easiest to predict or which decoder gives useful gradients for inverse synthesis. No independent confirmation panel or listening ratings were collected. [Machine-readable selection](STAGE1_SELECTION.json).

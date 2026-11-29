@@ -1,6 +1,8 @@
-# Issue 187 — Stage 2 preparation
+# Issue #187 — Stage 2 technical methodology and reproducibility
 
-The Medium integration run is now underway. The measurements below describe the earlier compatibility fixtures. The [Stage 1 rescore and decision](STAGE1_INTERIM.md) establish which checkpoint the actual runner qualifies.
+[Research overview](REPORT.md) · [Stage 2 results](STAGE2_FINAL.md) · [Stage 1 results](STAGE1_INTERIM.md)
+
+This appendix records the frozen input pipeline, adapter design, receipt recovery and qualification. The scientific findings and current execution status are in the Stage 2 report. The scheduling and smoke-test descriptions below refer to preparation-time checks, not additional experiments.
 
 ## Experiment runner and scheduling
 
@@ -14,11 +16,11 @@ The Medium integration run is now underway. The measurements below describe the 
 
 The original-worker replay recovered all 1,020 missing training clips exactly. The runner compares the frozen input receipt manifests before reusing legacy pairs, checks the selected codec revision, and verifies the shape, dtype and finiteness of each cached latent. Missing source audio returns a blocked status. [Receipt recovery evidence](STAGE2_AUDIO_RECOVERY_PROBE.json)
 
-The Medium path uses the generator's embedded 256-channel codec on the 4,096-sample grid, with 768D SpanSynth-derived conditioning tokens at 25 Hz. The frozen generator uses its shipped `rf_denoiser` velocity objective. Validation uses eight pingpong steps with the checkpoint's distribution shift and independently seeded initial and per-step noise keyed to each clip. Pretrained generator weights are FP16, codec weights and adapter parameters are FP32. The runner reuses the same frozen codec in both arms and qualifies both adapter variants at a disposable optimizer update before the scheduled training checkpoints.
+The qualified Medium path uses the generator's embedded 256-channel codec on the 4,096-sample grid, with 768D SpanSynth-derived conditioning tokens at 25 Hz. The frozen generator uses its shipped `rf_denoiser` velocity objective. Validation uses eight pingpong steps with the checkpoint's distribution shift and independently seeded initial and per-step noise keyed to each clip. Pretrained generator weights are FP16, codec weights and adapter parameters are FP32. The runner reuses the same frozen codec in both arms and qualifies both adapter variants at a disposable optimizer update before the scheduled training checkpoints.
 
 The #173 run retains legacy per-case MR-STFT, but the listening WAVs are later, gain-processed previews. None of the ten preview reference/baseline pairs match both original native waveform receipts. The full-panel primary MEL comparison would need receipt-compatible baseline audio if a Stage 2 survivor advances. No baseline was repeated to prepare this runner.
 
-The local handoff has separate logs in `tmp/issue187-rescore`, `tmp/issue187-selected-smoke` and `tmp/issue187-formal`. After the 500-update pilots, the runner takes all viable configurations through matched rounds at 1,500, 3,000, 4,500 and 6,000 updates. It validates every 500 updates and reuses exact milestone results from arms that have already advanced. Each round publishes a local `stage2-round-<updates>.md` table with MEL-log1p and the common #185 spectral loss before the next round begins. The locked CIR scorer follows validation manifests independently. The native inversion panel requires an explicit Stage 2 evidence-based decision.
+The original local handoff used separate logs in `tmp/issue187-rescore`, `tmp/issue187-selected-smoke` and `tmp/issue187-formal`. After the 500-update pilots, the runner was designed to take viable configurations through matched rounds at 1,500, 3,000, 4,500 and 6,000 updates. It validates every 500 updates and reuses exact milestone results from arms that have already advanced. Each round publishes a local `stage2-round-<updates>.md` table with MEL-log1p and the common #185 spectral loss before the next round begins. The locked CIR scorer follows validation manifests independently. Actual runs stopped at the budgets in the Stage 2 report; native inversion requires explicit candidate selection.
 
 ### Supplemental Small Music comparison
 
@@ -28,7 +30,7 @@ The CPU preparation finished the receipt-verified 2,174-pair SAME-S cache. The X
 
 The pinned SAME-S encoder pads odd latent lengths to an even chunk. For example, the receipt-verified `basic-0001:original` encodes to 40 frames, of which 39 cover source audio. Stage 2 removes only the extra chunk frame before storing or comparing latents. The existing waveform receipts, valid latent values and Stage 1 reconstruction path are preserved.
 
-**No Stage 2 model-quality result is claimed:** this change prepares the frozen MIDI path and the two adapter arms; it does not train them or select an audio trunk. CPU parity against the released SpanSynth-Edit implementation is exact. The XPU checks below distinguish the passing native flow-matching objective from the still-failing Transformer sampler backward.
+The preparation-time CPU parity against the released SpanSynth-Edit implementation is exact. The XPU checks below distinguish the passing native flow-matching objective from the failed sampler backward for both adapters. These are engineering checks, not model-quality results.
 
 ## Implemented architecture
 
@@ -45,7 +47,7 @@ Both trainable variants receive the same 33D expanded Issue 187 patch representa
 
 The direct connector's output width is set by the selected codec. The generator connector takes its width from the selected generator's conditioning config. The XPU smoke harness uses the already downloaded SAME-S/Stable Audio 3 Small Music pair (256 latent channels, 768 conditioning dimensions); this is a compatibility fixture, **not a Stage 1 selection**. It calls PR #188's existing Stable Audio velocity connector instead of copying that integration.
 
-### Stage 2 configuration names
+### Stage 2 configuration names (Medium family)
 
 SAME-L names the embedded autoencoder's decoder; Stable Audio 3 Medium names the frozen DiT together with that same decoder. Configuration names follow data flow from the trainable adapter to its frozen downstream model.
 
