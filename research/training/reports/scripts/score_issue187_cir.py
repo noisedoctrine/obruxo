@@ -1,7 +1,9 @@
 """Score original/reconstruction CIR cosine with the locked retrieval runtime."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 from pathlib import Path
 import sys
 import time
@@ -19,19 +21,30 @@ from frozen_retrieval.encoders import (load_adapter, load_checkpoint_lock, resol
 from obruxo_training.reconstruction_metrics import SAMPLE_RATE, cosine_similarity
 
 
-def score(adapter, manifest, output, references):
+def _extract_one(adapter, path):
+    return adapter.extract(Path(path))["official_clip"]
+
+
+def extract_many(adapter, paths, executor):
+    return list(executor.map(_extract_one, [adapter] * len(paths), paths))
+
+
+def score(adapter, manifest, output, references, executor):
     originals = output.parent / "cir-reference-wavs"
     originals.mkdir(exist_ok=True)
-    cases = {}
+    reference_paths, reference_cases = [], []
     for row in manifest:
         case = row["case"]
         if case not in references:
             path = originals / f"{case}.wav"
             wavfile.write(path, SAMPLE_RATE, np.load(row["original_path"], allow_pickle=False))
-            references[case] = adapter.extract(path)["official_clip"]
-        vector = adapter.extract(Path(row["wave_path"]))["official_clip"]
-        cases[case] = cosine_similarity(references[case], vector)
-    return cases
+            reference_paths.append(path)
+            reference_cases.append(case)
+    for case, vector in zip(reference_cases, extract_many(adapter, reference_paths, executor)):
+        references[case] = vector
+    estimates = extract_many(adapter, [Path(row["wave_path"]) for row in manifest], executor)
+    return {row["case"]: cosine_similarity(references[row["case"]], vector)
+            for row, vector in zip(manifest, estimates)}
 
 
 def write(path, record):
@@ -70,15 +83,24 @@ def follow(run):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--run", type=Path, required=True)
+    parser.add_argument("--run", type=Path, action="append", required=True,
+                        help="run directory; repeat to share reference embeddings across runs")
     parser.add_argument("--checkpoint-root", type=Path, required=True)
     parser.add_argument("--device", default="cpu")
+    parser.add_argument("--workers", type=int, default=min(8, os.cpu_count() or 1),
+                        help="concurrent independent audio extractions")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--models", nargs="+")
     mode.add_argument("--follow", action="store_true", help="score validation manifests as training produces them")
     parser.add_argument("--wait-seconds", type=int, default=0)
     args = parser.parse_args()
+    if args.follow and len(args.run) != 1:
+        parser.error("--follow accepts exactly one --run directory")
+    if args.workers < 1:
+        parser.error("--workers must be positive")
     torch.set_num_threads(3)
+    if args.device == "cpu" and args.workers > 1:
+        torch.set_num_threads(1)
     model = "cir_ast"
     root = args.checkpoint_root.resolve()
     lock = load_checkpoint_lock(root / "checkpoint-lock.json")
@@ -86,21 +108,23 @@ def main():
     adapter = load_adapter(model, checkpoint, entry, digest, checkpoint_root=root, device=args.device,
                            source_root=resolve_source_checkout(root, entry))
     references = {}
-    for name in follow(args.run) if args.follow else args.models:
-        output = args.run / f"cir-{name}.json"
-        if output.exists():
-            merge_validation(args.run / f"validation-{name}.json",
-                             json.loads(output.read_text(encoding="utf-8"))["cases"])
-            continue
-        manifest_path = args.run / f"waveforms-{name}.json"
-        deadline = time.monotonic() + args.wait_seconds
-        while not manifest_path.is_file() and time.monotonic() < deadline:
-            time.sleep(2)
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        cases = score(adapter, manifest, output, references)
-        write(output, {"checkpoint_sha256": digest, "cases": cases})
-        merge_validation(args.run / f"validation-{name}.json", cases)
-        print(f"{name}: {sum(value is not None for value in cases.values())}/{len(cases)} CIR scores", flush=True)
+    with ThreadPoolExecutor(max_workers=args.workers) as executor:
+        for run in args.run:
+            for name in follow(run) if args.follow else args.models:
+                output = run / f"cir-{name}.json"
+                if output.exists():
+                    merge_validation(run / f"validation-{name}.json",
+                                     json.loads(output.read_text(encoding="utf-8"))["cases"])
+                    continue
+                manifest_path = run / f"waveforms-{name}.json"
+                deadline = time.monotonic() + args.wait_seconds
+                while not manifest_path.is_file() and time.monotonic() < deadline:
+                    time.sleep(2)
+                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+                cases = score(adapter, manifest, output, references, executor)
+                write(output, {"checkpoint_sha256": digest, "cases": cases})
+                merge_validation(run / f"validation-{name}.json", cases)
+                print(f"{run.name}/{name}: {sum(value is not None for value in cases.values())}/{len(cases)} CIR scores", flush=True)
 
 
 if __name__ == "__main__":

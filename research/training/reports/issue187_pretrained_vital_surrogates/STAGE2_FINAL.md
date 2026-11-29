@@ -2,9 +2,9 @@
 
 ## Research question and findings
 
-Can a small adapter turn Vital patch controls and MIDI into audio that matches the actual Vital recording? On the shared 256-clip validation panel, both SAME-S arms completed 6,000 updates and achieved MEL-log1p 0.00879 (Residual MLP) and 0.00878 (Transformer). At matched checkpoints, the Transformer improved the SAME-L adapter at 1,500 updates, but the small difference reversed at 3,000. The Stable Audio 3 Medium generator Transformer was better than its MLP at 3,000 updates. Stable Audio 3 Small Music adapters had very high reconstruction error at 1,500 updates and were stopped at the requested partial budgets.
+Can a small adapter turn Vital patch controls and MIDI into audio that matches the actual Vital recording? On the shared 256-clip validation panel, both SAME-S arms completed 6,000 updates and achieved MEL-log1p 0.00879 (Residual MLP) and 0.00878 (Transformer). A targeted CIR check at 5,500 updates found that the Residual MLP + SAME-S had lower timbre similarity than Residual MLP + SAME-L by 0.0304 cosine [95% patch-root interval −0.0522, −0.0117], even though their MEL-log1p scores were nearly tied. This matches the Stage 1 ordering and suggests SAME-S's poorer CIR timbre preservation carries into adapter-predicted audio on this panel. At matched checkpoints, the Transformer improved the SAME-L adapter at 1,500 updates, but the small difference reversed at 3,000. The Stable Audio 3 Medium generator Transformer was better than its MLP at 3,000 updates. Stable Audio 3 Small Music adapters had very high reconstruction error at 1,500 updates and were stopped at the requested partial budgets.
 
-The evidence supports using **SAME-S as the strongest completed Stage 2 decoder path on this validation panel**, with the two backbones effectively tied at 6,000. It does not show that the Transformer consistently improves on the parameter-matched MLP. The Stable Audio 3 Medium generator Transformer is promising at 3,000, but its comparison is shorter and its stereo phase agreement is lower than the MLP's. No arm was evaluated through Stage 3 patch optimization, so a Stage 3 surrogate has not been selected.
+SAME-S has the lowest completed Stage 2 MEL-log1p and XPU memory, with its two backbones effectively tied at 6,000 updates. The targeted CIR comparison finds lower predicted-audio timbre similarity for SAME-S than SAME-L at 5,500 updates, so SAME-S is not the winner on every quality measure. The evidence does not show that the Transformer consistently improves on the parameter-matched MLP. The Stable Audio 3 Medium generator Transformer is promising at 3,000, but its comparison is shorter and its stereo phase agreement is lower than the MLP's. No arm was evaluated through Stage 3 patch optimization, so a Stage 3 surrogate has not been selected.
 
 The primary metric compares generated audio directly with the held-out Vital waveform for every arm. This common target makes cross-arm waveform scores comparable even though the arms use different pretrained models and native training objectives. Adapter training losses are model-specific and are not used to rank the arms.
 
@@ -49,6 +49,19 @@ At 3,000, the SAME-L MLP's MEL advantage over its Transformer is small and uncer
 
 The 6,000-update MEL difference is negligible: MLP-minus-Transformer +0.000009 [−0.000264, +0.000297]. The MLP has lower spectral error and higher CCPC and SI-SDR at this checkpoint. The bootstrap interval is over the 64 sampled patch roots, not training seeds or new presets and performances.
 
+### Targeted timbre comparison: CIR at 5,500 updates
+
+Does SAME-S's lower Stage 1 CIR score also appear when the Stage 2 adapters predict audio? Yes for these two Residual MLP arms on the same 256-clip panel. CIR cosine compares the official locked CIR AST clip embeddings of each prediction and its matched Vital reference; higher is more similar.
+
+| Configuration | Stage 1 true-latent reconstruction CIR ↑ | Stage 2 predicted-audio CIR ↑ (valid / 256) | Stage 2 MEL-log1p ↓ |
+|---|---:|---:|---:|
+| Residual MLP + SAME-L | 0.5863 [0.5567, 0.6191] | 0.1728 (256 / 256) | 0.009033 |
+| Residual MLP + SAME-S | 0.4464 [0.4153, 0.4811] | 0.1424 (256 / 256) | **0.009001** |
+
+The Stage 2 paired difference (SAME-S minus SAME-L) is **−0.0304** CIR cosine [95% patch-root bootstrap interval **−0.0522 to −0.0117**], over 64 matched Vital patch roots and 256 matched clips. Stage 1's SAME-L baseline is the selected embedded autoencoder decoder; both Stage 1 scores are existing true-latent reconstructions. The intervals shown there are also patch-root clustered. Stage 2 MEL differs by only −0.000032 for SAME-S, so MEL alone would not reveal this CIR timbre gap. Both Stage 2 CIR means are much lower than their Stage 1 codec-reconstruction scores: predicting decoder latents adds a substantial timbre mismatch for both arms. The between-arm difference supports persistence of SAME-S's Stage 1 CIR disadvantage, but is limited to one adapter architecture, one checkpoint, one validation panel and no training-seed replication.
+
+The locked CIR reference embeddings were reused across the two configurations. Scoring used the existing saved predicted waveforms and Stage 1 reference audio, the pinned CIR AST checkpoint, and its unchanged mono/resample/feature-extraction path. No training, Vital rendering or other metric rescoring was performed.
+
 ## What the comparison establishes
 
 - On this fixed panel, adapters can predict model-conditioned audio with lower MEL-log1p error than their untrained checkpoint. The SAME-S arms show this at 6,000 updates, and the generator arms show large reductions from their initial reconstructions.
@@ -76,11 +89,11 @@ The completed and deliberately stopped budgets are:
 
 Residual MLP + SAME-L has a training checkpoint at 5,800, but no validation was run there. Stable Audio 3 Small Music is deliberately partial and should not be ranked against the other configurations as a full-budget arm. The Small Music MLP stopped after its validated 2,500 checkpoint. Its Transformer remains at 1,500.
 
-ViSQOL and CIR are unavailable in these Stage 2 validation records. The existing direct #185 model predicts spectral magnitudes and cannot be compared on waveform MEL, SI-SDR, or CCPC. Its exact checkpoint comparison is available only at selected shared milestones, not at the 1,500, 3,000, or 6,000 tables above. No training-seed replication, fresh validation panel, perceptual listening study, or Stage 3 real-Vital patch optimization was run. The paired bootstrap describes variation over the observed patch roots only.
+The targeted CIR result covers only Residual MLP + SAME-L and Residual MLP + SAME-S at 5,500 updates; other Stage 2 arms and checkpoints remain unscored on CIR. ViSQOL is unavailable in these Stage 2 validation records. The existing direct #185 model predicts spectral magnitudes and cannot be compared on waveform MEL, SI-SDR, or CCPC. Its exact checkpoint comparison is available only at selected shared milestones, not at the 1,500, 3,000, or 6,000 tables above. No training-seed replication, fresh validation panel, perceptual listening study, or Stage 3 real-Vital patch optimization was run. The paired bootstrap describes variation over the observed patch roots only.
 
 ## Stage 2 disposition
 
-The saved evidence is sufficient to close Stage 2 as an evidence-limited comparison. SAME-S Residual MLP and Transformer are the only configurations completed to 6,000 updates and they are tied on primary MEL-log1p within the measured uncertainty. No Transformer advantage is established. Stable Audio 3 Medium's generator Transformer merits consideration only if its observed quality tradeoff and XPU cost justify a Stage 3 feasibility study. The partial Small Music generator results do not support advancing that arm. A Stage 3 candidate and decision must be selected explicitly before beginning patch optimization.
+The saved evidence is sufficient to close Stage 2 as an evidence-limited comparison. SAME-S Residual MLP and Transformer are the only configurations completed to 6,000 updates and they are tied on primary MEL-log1p within the measured uncertainty; at the targeted 5,500 checkpoint, SAME-S has slightly lower MEL but lower CIR than SAME-L (paired 95% patch-root interval excludes zero). This is a metric tradeoff rather than a general SAME-S win. No Transformer advantage is established. Stable Audio 3 Medium's generator Transformer merits consideration only if its observed quality tradeoff and XPU cost justify a Stage 3 feasibility study. The partial Small Music generator results do not support advancing that arm. A Stage 3 candidate and decision must be selected explicitly before beginning patch optimization.
 
 ## Reproducibility artifacts
 
@@ -88,8 +101,11 @@ The saved evidence is sufficient to close Stage 2 as an evidence-limited compari
 - [Paired patch-root bootstrap contrasts](STAGE2_PAIRED_INTERVALS.csv)
 - [Per-clip metrics for every saved checkpoint](STAGE2_CASE_METRICS.jsonl)
 - [Machine-readable combined summary](STAGE2_SUMMARY.json)
+- [Targeted CIR comparison with Stage 1 and MEL context](STAGE2_CIR_COMPARISON.json)
+- [Per-case CIR scores for both requested arms](STAGE2_CIR_CASE_METRICS.csv)
 - [MEL-log1p learning curves](STAGE2_MEL_CURVES.svg)
 - [Summary script](../scripts/summarize_issue187_stage2.py)
+- [Locked CIR scoring script](../scripts/score_issue187_cir.py) · [CIR comparison summarizer](../scripts/summarize_issue187_stage2_cir.py)
 
 The summary uses the saved validation JSON and arm reports in the experiment output directories. It performs no model inference or training. Bootstrap intervals use 5,000 paired resamples of the 64 patch roots with seed 187, retaining all four clip rows per sampled root. MIDI performances are not resampled, and uncertainty does not include training randomness.
 
