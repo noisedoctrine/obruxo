@@ -40,20 +40,31 @@ At 1,500 updates, the Transformer reduced MEL-log1p relative to the MLP by 9.1% 
 
 At 3,000, the SAME-L MLP's MEL advantage over its Transformer is small and uncertain: MLP-minus-Transformer −0.000201 [−0.000521, +0.000056]. For Stable Audio 3 Medium, the Transformer improves MEL by 0.000985 [0.000556, 0.001468] and #185 spectral loss by 0.0828, while the MLP has higher CCPC. SAME-S MLP leads its Transformer on MEL by 0.000527 [−0.001323, +0.000113], with an interval that includes zero.
 
-### Targeted CIR/CLAP evaluation at 3,000 updates — blocked
+### Targeted CIR/CLAP evaluation at 3,000 updates
 
-The requested CIR and CLAP comparison cannot be completed from the available artifacts: the four 3,000-update predicted waveform sets and the two Stage 1 true-latent reconstruction sets are not present in the checked experiment output directories. No CIR or CLAP inference was run, and no encoder rankings or agreement claim can be made for these conditions. The existing per-case Stage 2 records do contain MEL-log1p for all four requested 3,000-update arms, so the following is context only; lower MEL-log1p is better.
+CIR and CLAP disagree on codec ranking for the four matched Stage 2 arms. Against the same original Vital recordings, CIR and MEL-log1p favor SAME-L with both adapters, while CLAP favors SAME-S. Within each codec the Transformer has higher cosine point estimates, but uncertainty does not support a general backbone winner; only the SAME-L CLAP contrast excludes zero. Higher cosine means greater embedding similarity; lower MEL-log1p means lower waveform error. Absolute CIR and CLAP cosine values are on different encoder scales and must not be compared to each other.
 
-| Configuration | MEL-log1p ↓ (valid / 256) |
-|---|---:|
-| Residual MLP + SAME-L | 0.009034 (256 / 256) |
-| Transformer + SAME-L | 0.009235 (256 / 256) |
-| Residual MLP + SAME-S | 0.009167 (256 / 256) |
-| Transformer + SAME-S | 0.009694 (256 / 256) |
+| Configuration | MEL-log1p ↓ | CIR cosine ↑ (valid / 256) | CLAP cosine ↑ (valid / 256) |
+|---|---:|---:|---:|
+| Residual MLP + SAME-L | **0.009034** | 0.158518 (256 / 256) | 0.432065 (256 / 256) |
+| Transformer + SAME-L | 0.009235 | **0.163524** (256 / 256) | 0.452124 (256 / 256) |
+| Residual MLP + SAME-S | 0.009167 | 0.129442 (256 / 256) | 0.470642 (256 / 256) |
+| Transformer + SAME-S | 0.009694 | 0.141664 (256 / 256) | **0.476725** (256 / 256) |
 
-Paired patch-root bootstrap contrasts (64 roots, 5,000 resamples, seed 187) show lower MEL error for SAME-L than SAME-S with either backbone: Residual MLP, SAME-S minus SAME-L +0.000133 [95% CI +0.000001 to +0.000259]; Transformer, +0.000459 [+0.000059 to +0.000934]. The MLP point estimate is also lower than the Transformer for each codec, but both intervals include zero: SAME-L, MLP minus Transformer −0.000201 [−0.000521 to +0.000056]; SAME-S, −0.000527 [−0.001323 to +0.000113]. These existing MEL scores cannot establish whether CIR or CLAP agrees. Do not compare absolute cosine values across CIR and CLAP as if they shared a scale.
+The panel contains 256 matched clips from 64 patch roots and 16 MIDI performances. Intervals below resample the 64 patch roots, retaining their matched clips; they do not capture training-seed or new-panel uncertainty. Positive codec differences are SAME-S minus SAME-L. Positive adapter differences are Transformer minus Residual MLP. For MEL, positive means higher (worse) error; for CIR and CLAP, positive means higher cosine similarity.
 
-The missing-artifact check covered the Stage 2 output directories in the original experiment and PR worktrees and the primary checkout's training output directory. The original experiment and PR worktree output folders contained only their `.gitignore`; the primary training output directory had no Issue 187 run directory. A machine-readable blocker and the available MEL contrasts are recorded in [the targeted evaluation status](STAGE2_CIR_CLAP_3000_STATUS.json). Resume the evaluation only when the saved predicted and Stage 1 reconstruction waveforms for the shared 256-clip panel are available.
+| Comparison | MEL-log1p difference [95% CI] | CIR difference [95% CI] | CLAP difference [95% CI] |
+|---|---:|---:|---:|
+| Codec · Residual MLP | +0.000133 [+0.000001, +0.000259] | −0.029076 [−0.046876, −0.010986] | +0.038577 [+0.026515, +0.050797] |
+| Codec · Transformer | +0.000459 [+0.000059, +0.000934] | −0.021861 [−0.044385, −0.003124] | +0.024601 [+0.013042, +0.035867] |
+| Adapter · SAME-L | +0.000201 [−0.000056, +0.000521] | +0.005007 [−0.012591, +0.025913] | +0.020059 [+0.000217, +0.040375] |
+| Adapter · SAME-S | +0.000527 [−0.000113, +0.001323] | +0.012222 [−0.003748, +0.030787] | +0.006083 [−0.009088, +0.022389] |
+
+Thus CIR and CLAP disagree on both codec contrasts, and MEL agrees with CIR's SAME-L preference. For the adapter comparison, CLAP favors the Transformer for SAME-L with a paired interval above zero; the other CLAP, both CIR and both MEL architecture intervals include zero. The Transformer point estimate is not a consistent improvement across all arms and measures.
+
+On the Stage 1 true-latent reconstruction waveforms, CLAP is 0.721532 (256 / 256) for SAME-L and 0.644480 (256 / 256) for SAME-S. The paired SAME-L minus SAME-S difference is +0.077052 [95% patch-root CI +0.063128 to +0.091087]. This Stage 1 ordering favors SAME-L, unlike the Stage 2 CLAP codec comparisons. That reversal indicates the adapter-predicted audio changes the CLAP ranking; it does not establish perceptual superiority for either codec.
+
+All scoring reused the existing saved Stage 2 predictions, Stage 1 reconstructions and original clips. No training, Vital rendering, generator evaluation, or other metric computation was performed. Each encoder's locked reference embeddings were computed once and reused across the configurations. Runtime and preprocessing details, checkpoint hashes, and per-case scores are in [the machine-readable comparison](STAGE2_CIR_CLAP_3000.json) and [the 1,536-row per-case table](STAGE2_CIR_CLAP_3000_CASES.csv); aggregation is reproducible with [the summary script](../scripts/summarize_issue187_stage2_cir_clap.py).
 
 ### SAME-S at 6,000 updates
 

@@ -53,15 +53,15 @@ def write(path, record):
     temporary.replace(path)
 
 
-def merge_validation(path, cases):
+def merge_validation(path, cases, metric_key="cir_cosine"):
     if not path.is_file():
         return
     validation = json.loads(path.read_text(encoding="utf-8"))
     for row in validation["cases"]:
-        row["cir_cosine"] = cases[f"{row['pair_id']}-{row['clip_role']}"]
+        row[metric_key] = cases[f"{row['pair_id']}-{row['clip_role']}"]
     valid = [value for value in cases.values() if value is not None]
-    validation["metrics"].update(cir_cosine=float(np.mean(valid)) if valid else None,
-                                 cir_cosine_valid=len(valid))
+    validation["metrics"].update({metric_key: float(np.mean(valid)) if valid else None,
+                                   f"{metric_key}_valid": len(valid)})
     write(path, validation)
 
 
@@ -86,6 +86,7 @@ def main():
     parser.add_argument("--run", type=Path, action="append", required=True,
                         help="run directory; repeat to share reference embeddings across runs")
     parser.add_argument("--checkpoint-root", type=Path, required=True)
+    parser.add_argument("--encoder", choices=("cir_ast", "clap_music"), default="cir_ast")
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--workers", type=int, default=min(8, os.cpu_count() or 1),
                         help="concurrent independent audio extractions")
@@ -101,7 +102,9 @@ def main():
     torch.set_num_threads(3)
     if args.device == "cpu" and args.workers > 1:
         torch.set_num_threads(1)
-    model = "cir_ast"
+    model = args.encoder
+    metric_key = "cir_cosine" if model == "cir_ast" else "clap_cosine"
+    metric_label = "CIR" if model == "cir_ast" else "CLAP"
     root = args.checkpoint_root.resolve()
     lock = load_checkpoint_lock(root / "checkpoint-lock.json")
     checkpoint, entry, digest = resolve_checkpoint(model, root, lock)
@@ -111,10 +114,10 @@ def main():
     with ThreadPoolExecutor(max_workers=args.workers) as executor:
         for run in args.run:
             for name in follow(run) if args.follow else args.models:
-                output = run / f"cir-{name}.json"
+                output = run / f"{metric_label.lower()}-{name}.json"
                 if output.exists():
                     merge_validation(run / f"validation-{name}.json",
-                                     json.loads(output.read_text(encoding="utf-8"))["cases"])
+                                     json.loads(output.read_text(encoding="utf-8"))["cases"], metric_key)
                     continue
                 manifest_path = run / f"waveforms-{name}.json"
                 deadline = time.monotonic() + args.wait_seconds
@@ -123,8 +126,8 @@ def main():
                 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
                 cases = score(adapter, manifest, output, references, executor)
                 write(output, {"checkpoint_sha256": digest, "cases": cases})
-                merge_validation(run / f"validation-{name}.json", cases)
-                print(f"{run.name}/{name}: {sum(value is not None for value in cases.values())}/{len(cases)} CIR scores", flush=True)
+                merge_validation(run / f"validation-{name}.json", cases, metric_key)
+                print(f"{run.name}/{name}: {sum(value is not None for value in cases.values())}/{len(cases)} {metric_label} scores", flush=True)
 
 
 if __name__ == "__main__":
