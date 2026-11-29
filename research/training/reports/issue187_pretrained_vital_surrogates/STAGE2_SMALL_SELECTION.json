@@ -1,0 +1,8 @@
+{
+  "codec": "same-s",
+  "codec_revision": "63a63b7193ee9b6ee9836776c5f3c52a2f9600df",
+  "generator": "same-s",
+  "generator_revision": "8bdfb53c6b0fbc62113cd571fd37373efe15fa14",
+  "reason": "Supplemental matched size comparison against the published Stage 1 selection. Small Music embeds the exact standalone SAME-S tensors.",
+  "stage1_complete": true
+}

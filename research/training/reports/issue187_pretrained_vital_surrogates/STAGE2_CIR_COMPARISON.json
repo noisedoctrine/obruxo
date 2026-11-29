@@ -1,0 +1,103 @@
+{
+  "research_question": "Does SAME-S's poorer Stage 1 CIR timbre preservation translate into poorer Stage 2 timbre prediction?",
+  "panel": {
+    "clips_per_arm": 256,
+    "patch_roots": 64,
+    "midi_performances": 16
+  },
+  "evaluation": {
+    "metric": "CIR official_clip cosine similarity",
+    "direction": "higher is more similar",
+    "checkpoint": "cir_ast",
+    "checkpoint_sha256": "b08996e4c42511e69af7245695d735d85585a2c41e49ab1fdc67dc308c604bbb",
+    "reference_embeddings_reused_across_configurations": true,
+    "saved_predicted_waveforms_only": true,
+    "preprocessing": "Existing CIR adapter: mono mix, polyphase resample to 16 kHz, no gain normalization; locked AST feature extractor.",
+    "runtime": {
+      "python": "3.12.13",
+      "numpy": "1.26.4",
+      "scipy": "1.17.1",
+      "torch": "2.12.1+xpu",
+      "transformers": "4.50.0",
+      "librosa": "1.0.0",
+      "device": "cpu",
+      "workers": 8,
+      "torch_threads_per_worker": 1
+    }
+  },
+  "stage2": {
+    "updates": 5500,
+    "configurations": [
+      {
+        "configuration": "Residual MLP + SAME-L",
+        "updates": 5500,
+        "cir_cosine": {
+          "mean": 0.17280260561036048,
+          "valid_cases": 256,
+          "total_cases": 256,
+          "patch_roots": 64,
+          "midi_performances": 16
+        },
+        "stage2_mel_log1p": 0.009033141899674933,
+        "stage2_mel_valid_cases": 256,
+        "stage1_true_latent_reconstruction": {
+          "cir_cosine": {
+            "mean": 0.5863398691067532,
+            "valid": 256,
+            "roots": 64,
+            "lower_95": 0.5566632613850149,
+            "upper_95": 0.6191064843528582
+          },
+          "mel_log1p": {
+            "mean": 0.0025036983540819594,
+            "valid": 256,
+            "roots": 64,
+            "lower_95": 0.001816140135021012,
+            "upper_95": 0.0033106122149713594
+          }
+        }
+      },
+      {
+        "configuration": "Residual MLP + SAME-S",
+        "updates": 5500,
+        "cir_cosine": {
+          "mean": 0.14237360196100923,
+          "valid_cases": 256,
+          "total_cases": 256,
+          "patch_roots": 64,
+          "midi_performances": 16
+        },
+        "stage2_mel_log1p": 0.009000760547169114,
+        "stage2_mel_valid_cases": 256,
+        "stage1_true_latent_reconstruction": {
+          "cir_cosine": {
+            "mean": 0.44642500876811025,
+            "valid": 256,
+            "roots": 64,
+            "lower_95": 0.4153259757733354,
+            "upper_95": 0.4810996559325639
+          },
+          "mel_log1p": {
+            "mean": 0.0035147555467984065,
+            "valid": 256,
+            "roots": 64,
+            "lower_95": 0.0025435655575826548,
+            "upper_95": 0.004656745763793162
+          }
+        }
+      }
+    ],
+    "paired_difference": {
+      "direction": "Residual MLP + SAME-S minus Residual MLP + SAME-L",
+      "mean": -0.03042900364935122,
+      "ci95_low": -0.05222301876167603,
+      "ci95_high": -0.011694607149688205,
+      "patch_roots": 64,
+      "paired_cases": 256,
+      "bootstrap": "paired patch-root cluster",
+      "replicates": 5000,
+      "seed": 187
+    }
+  },
+  "interpretation": "SAME-S has lower Stage 2 CIR similarity; the paired root interval excludes zero, consistent with its Stage 1 reconstruction disadvantage. Stage 2 MEL-log1p is nearly tied and slightly lower for SAME-S."
+}
