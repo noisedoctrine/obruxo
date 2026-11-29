@@ -36,27 +36,19 @@ $obruxoNativeSite = Join-Path $obruxoConda 'obruxo-data-generation/Lib/site-pack
 
 # Research findings and experiment reporting
 
-Every empirical training, model-comparison or diagnostic report, and its PR summary, must answer: **what did we learn, how strong is the evidence, and what should we do next?** Write for a technically competent reader who understands the project but has not participated in the experiment.
+Follow the [Research Report Writing Guide](research/REPORT_WRITING_GUIDE.md) for every empirical training, model-comparison or diagnostic report and its PR summary. Answer what we learned, how strong the evidence is, and what we should do next.
 
 When a report exists, include a direct, clickable link to it near the top of the PR description. Link to the version on the PR's branch or commit, not a potentially outdated version on the default branch. If there are multiple reports, link each relevant report.
-
-1. **Explain the research question first.** State what we want to learn, why it matters, and how the experiment answers it. Present the main measured finding and its practical implication early; if no empirical result exists, say so.
-2. **Use plain, precise language.** Avoid unnecessary jargon, invented terminology, and overly clever phrasing. Define technical terms when first introduced. Explain what changes, what stays fixed, and what is measured, using a concrete example when it improves understanding.
-3. **Give results context.** Put a compact cross-arm results table near the top, with meaningful matched baselines, metric definitions, units and direction (higher/lower is better). Report sample sizes, denominators and independent input diversity: e.g., 1,548 queries from 129 presets × 12 distinct MIDI performances are not 1,548 independent performances.
-4. **Separate observations from conclusions.** Distinguish numerical advantages from statistically supported findings, exploratory comparisons from independent confirmation, and proxy metrics from actual downstream quality. Explain what the uncertainty covers and what the experiment does and does not establish.
-5. **Use tables and figures purposefully.** Avoid redundant per-arm tables, excessive precision, or visualizations that do not aid interpretation. Share tables when results or control scope can be compared directly. Keep the first screen scannable.
-6. **Keep technical details accessible but unobtrusive.** Explain the methodology needed to understand the findings in the main report. Move detailed statistical procedures, exhaustive inventories, render QA, cache reuse, installation, implementation details and provenance to an execution/reproducibility section or appendix. Link machine-readable evidence. Report engineering metrics prominently only when they are research decision criteria; engineering success is not evidence of model quality.
-7. **End with a clear, evidence-limited decision.** State missing conditions, limitations and untested capabilities. Do not equate the best tested model with the best possible model. Explain what the findings mean for the project and whether further experimentation is justified.
 
 ## Vital-control scope reporting
 
 Every training or model-comparison report must make the changeable Vital-control scope clear, but it must not displace the scientific results.
 
-- For experiments that train, predict or edit Vital controls, use one shared control-scope table when the compared versions have identical coverage. When coverage differs, show the differences in a compact comparison or separate tables if needed for clarity. Keep the primary research-results table separate and first.
+- For experiments that train, predict or edit Vital controls, use one shared control-scope table when the compared versions have identical coverage. When coverage differs, show the differences in a compact comparison or separate tables if needed for clarity. Keep the primary research results (chart or table) separate and first.
 - Group scope rows by meaningful control family or capability. Include fixed and disabled groups as named groups; do not hide them in a broad “other” row.
 - Put the ✅/❌ status immediately after the family name, followed by the enabled/total instance count. Use ✅ when at least one instance is changeable and ❌ when none are; the count shows partial coverage (for example, `1 / 3`).
 - Keep dense output counts separate from control counts. For example, one unison control represented by three category scores counts as one enabled control and three outputs.
 - Include output representation/size and the update method or training signal where they clarify what the model does.
 - Maintain a linked, machine-readable per-control inventory (CSV, JSONL, SQLite or equivalent) for actual control-changing/prediction experiments, one record per exact Vital field/instance including fixed and disabled controls. Record experiment/version, status, output count, update method, supervision/loss path, ranges/choices, fixed value/source, masks and relevant notes. Scope tables must reconcile with this inventory.
-- For frozen *representation-only* benchmarks with **no predicted or edited controls**, state that once, give a brief shared frozen-control summary, and link any applicable canonical inventory. Do not repeat the same zero-output, 979-control accounting inside every encoder's research-results table.
+- For frozen *representation-only* benchmarks with **no predicted or edited controls**, state that once, give a brief shared frozen-control summary, and link any applicable canonical inventory. Do not repeat the same zero-output, 979-control accounting inside every encoder's research results.
 - Distinguish shared-model training from direct patch optimization, source-label warm starts from audio-loss training, fixed template values from omitted fields, and trainable heads from frozen heads.
