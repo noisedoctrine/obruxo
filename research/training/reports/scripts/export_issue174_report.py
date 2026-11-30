@@ -216,6 +216,30 @@ def export(source, output):
     if not plot_transfer_comparison(output, {"transfer": metrics}, filename="test-mrstft-scatter-learned-models.png",
                                     labels=LABELS, colors=COLORS):
         raise ValueError("No learned model points are available for the scatterplot")
+    plot_transfer_comparison(output, {"transfer": metrics}, filename="test-mel-vs-mrstft.png", labels=LABELS, colors=COLORS,
+                             x_metric="mel_log1p", y_metric="mrstft")
+    rescore = root / "issue174-mel-rescore-20261201"
+    if read(rescore / "status.json")["state"] != "complete":
+        raise ValueError("The gain-matched MEL rescore has not completed")
+    rescored = [read(path) for path in sorted((rescore / "cases").glob("*.json"))]
+    original = {row["case"]: row for row in tests["wav"] if row["role"] == "transfer"}
+    if len(rescored) != 60 or {row["case"] for row in rescored} != original.keys():
+        raise ValueError("MEL rescore does not cover the matched test cases")
+    for row in rescored:
+        prior = original[row["case"]]
+        if row["root"] != prior["root"] or row["scores"].keys() != arms:
+            raise ValueError(f"MEL rescore case identity differs: {row['case']}")
+        for arm, score in row["scores"].items():
+            if not is_same(score["original_mel_log1p"], prior["scores"][arm]["mel_log1p"]):
+                raise ValueError(f"MEL rescore references the wrong original score: {row['case']} {arm}")
+    mel = {metric: {arm: mean(row["scores"][arm][metric] for row in rescored) for arm in arms}
+           for metric in ("mel_log1p", "gain_matched_mel_log1p")}
+    saved = read(rescore / "summary.json")
+    if any(not is_same(value, saved["arms"][arm][metric]) for metric, values in mel.items() for arm, value in values.items()):
+        raise ValueError("MEL rescore means differ from per-case scores")
+    write_gzip(output / "mel-rescore.json.gz", compact({"summary": saved, "cases": rescored}) + "\n")
+    plot_transfer_comparison(output, {"transfer": mel}, filename="test-mel-original-vs-gain-matched.png",
+                             labels=LABELS, colors=COLORS, x_metric="mel_log1p", y_metric="gain_matched_mel_log1p")
     print(f"Verified 120 native development checkpoint scores and 24 held-out arms in {output}")
 
 

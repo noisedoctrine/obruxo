@@ -30,7 +30,15 @@ Points show mean paired differences from CLAP + MLP. Bars show 95% patch-root in
 
 ![Original-level and gain-matched MR-STFT on changed MIDI for the 24 learned models](test-mrstft-scatter-learned-models.png)
 
-The scatter uses the same 60 held-out roots for all three metrics. Marker area encodes mean MEL-log1p, with smaller markers indicating lower error. Color identifies the encoder and shape identifies the head. Both axes and marker area favor lower values.
+Each point shows the mean across the same 60 held-out roots. Color identifies the encoder and shape identifies the head. Lower values are better on both axes.
+
+![Original-level MEL-log1p versus original-level MR-STFT on changed MIDI](test-mel-vs-mrstft.png)
+
+This comparison puts the two original-level metrics on the same cases and selected checkpoints. It shows which arms score well under both spectral measures.
+
+![Original-level versus gain-matched MEL-log1p on changed MIDI](test-mel-original-vs-gain-matched.png)
+
+The MEL gain-matched comparison uses fresh native renders of the saved test patches and the same whole-clip RMS gain adjustment as the MR-STFT comparison. Across 1,440 renders, the largest absolute original-level MEL difference from the first render was 8.9 × 10⁻¹¹. CLAP + MLP had the lowest mean on both MEL axes, at 0.00591 original-level and 0.00507 gain-matched. The [rescore data](mel-rescore.json.gz) retains each original score and the repeated-render result.
 
 ### How did MP3 input change the results?
 
@@ -86,4 +94,4 @@ All compared heads predict the same **11 controls with 14 outputs**. The stereo 
 
 Use the pinned Windows runtimes from [AGENTS.md](../../../../AGENTS.md#windows-startup). The [pilot runner](../scripts/run_issue174_inverse.py) uses the prior #172 cohort. The [offline dataset builder](../scripts/build_issue174_dataset.py) accepts the pilot output and pinned LAME executable. The [scaled run](../scripts/run_issue174_scaled.py) consumes that dataset. The [SAME](../scripts/run_issue174_same.py) and [BEATs, MuQ and EnCodec](../scripts/run_issue174_retrieval_extension.py) extensions train on the same manifest and reuse earlier case scores. Each script’s `--help` lists its local artifact arguments. SAME uses the [Issue 187 source checkout and patches](../issue187_pretrained_vital_surrogates/XPU_SETUP.md).
 
-The [report exporter](../scripts/export_issue174_report.py) takes `--source` for the primary checkout with completed outputs and `--output` for this report directory. It verifies all 120 development checkpoint means and all 24 learned arms against native case records, exports the compact evidence, and regenerates the MEL comparison and scatterplot. The validation panel comes from the completed matched runner. Run it with the pinned `bench-env` Python.
+The [report exporter](../scripts/export_issue174_report.py) takes `--source` for the primary checkout with completed outputs and `--output` for this report directory. It verifies all 120 development checkpoint means and all 24 learned arms against native case records, exports the compact evidence, and regenerates the scatterplots. The [MEL rescore runner](../scripts/rescore_issue174_mel.py) uses the saved patches and held-out MIDI to reproduce the gain-matched comparison. The validation panel comes from the completed matched runner. Run these with the pinned `bench-env` Python.

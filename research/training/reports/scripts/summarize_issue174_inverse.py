@@ -24,35 +24,28 @@ def arm_label(arm, labels=None):
     return f"{(labels or ENCODER_LABELS)[encoder]} + {head}"
 
 
-def plot_transfer_comparison(out, summaries, *, filename="changed-midi-comparison.png", labels=None, colors=None):
+def plot_transfer_comparison(out, summaries, *, filename="changed-midi-comparison.png", labels=None, colors=None,
+                             x_metric="mrstft", y_metric="gain_matched_mrstft"):
     labels = labels or ENCODER_LABELS
     colors = colors or ENCODER_COLORS
-    original, matched = (summaries["transfer"][metric] for metric in METRICS)
+    original, matched = (summaries["transfer"][metric] for metric in (x_metric, y_metric))
     points = {arm: (value, matched[arm]) for arm, value in original.items()
               if arm != "template" and value is not None and matched[arm] is not None}
     if not points:
         return False
-    mel = summaries["transfer"].get("mel_log1p")
-    if mel is not None and any(mel.get(arm) is None for arm in points):
-        raise ValueError("MEL-log1p is missing for a plotted arm")
-    if mel is not None:
-        lo, hi = min(mel[arm] for arm in points), max(mel[arm] for arm in points)
-
-    def marker_area(value):
-        return 70 + 250 * (value - lo) / (hi - lo) if hi > lo else 180
-
     fig, (ax, legend_ax) = plt.subplots(1, 2, figsize=(10.2, 5.8), gridspec_kw={"width_ratios": [4.5, 1.5]},
                                         layout="constrained")
     legend_ax.set_axis_off()
     ax.set_title("Reconstruction on changed MIDI", loc="left", fontweight="bold", pad=12)
-    ax.set_xlabel("Original-level MR-STFT ↓")
-    ax.set_ylabel("Gain-matched MR-STFT ↓")
+    axis_labels = {"mrstft": "Original-level MR-STFT ↓", "gain_matched_mrstft": "Gain-matched MR-STFT ↓",
+                   "mel_log1p": "Original-level MEL-log1p ↓", "gain_matched_mel_log1p": "Gain-matched MEL-log1p ↓"}
+    ax.set_xlabel(axis_labels[x_metric])
+    ax.set_ylabel(axis_labels[y_metric])
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(color="#e3eaee", linewidth=.8)
     for arm, xy in points.items():
         encoder, head = arm.split("-")
-        size = marker_area(mel[arm]) if mel is not None else 86
-        ax.scatter(*xy, color=colors[encoder], marker=HEAD_MARKERS[head], s=size,
+        ax.scatter(*xy, color=colors[encoder], marker=HEAD_MARKERS[head], s=86,
                    edgecolors="white", linewidth=.8, alpha=.9, zorder=3)
     encoder_key = [Line2D([], [], linestyle="none", marker="o", markersize=7, color=colors[encoder], label=label)
                    for encoder, label in labels.items()]
@@ -62,14 +55,7 @@ def plot_transfer_comparison(out, summaries, *, filename="changed-midi-compariso
                                       frameon=False)
     legend_ax.add_artist(encoder_legend)
     head_legend_y = .60 if len(labels) <= 5 else .45
-    head_legend = legend_ax.legend(handles=head_key, title="Head", loc="upper left", bbox_to_anchor=(0, head_legend_y), frameon=False)
-    if mel is not None:
-        legend_ax.add_artist(head_legend)
-        keys = [ax.scatter([], [], s=marker_area(value), facecolor="#8999a3", edgecolor="white", alpha=.9)
-                for value in (lo, (lo + hi) / 2, hi)]
-        legend_ax.legend(keys, [f"{value:.4f}" for value in (lo, (lo + hi) / 2, hi)], title="MEL-log1p ↓",
-                         loc="upper left", bbox_to_anchor=(0, .22 if len(labels) > 5 else .37), frameon=False,
-                         scatterpoints=1, labelspacing=1.2)
+    legend_ax.legend(handles=head_key, title="Head", loc="upper left", bbox_to_anchor=(0, head_legend_y), frameon=False)
     ax.margins(x=.075, y=.10)
     fig.savefig(out / filename, dpi=180, bbox_inches="tight")
     plt.close(fig)
