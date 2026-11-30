@@ -1,0 +1,13 @@
+{
+  "adapter_sha256": "c0599c1ea321d13618c7a1eea6a190538d27ae959879aed9f183ac8abcda5622",
+  "arm": "Residual MLP + SAME-S",
+  "codec_config_sha256": "c329dd0a6f61d0b3ea4f23930059a6c00437005692fed4310924eb286253303a",
+  "codec_revision": "63a63b7193ee9b6ee9836776c5f3c52a2f9600df",
+  "codec_weights_sha256": "c19698ce3a0b462acb967ee495e9eb7945221f236968c50206cce8cf22b3d305",
+  "device": "Intel(R) Arc(TM) 140T GPU (16GB)",
+  "midi_revision": "9a3eff857e821c91f21a05bda8048b7541f4d9e4",
+  "midi_sha256": "52cc59780c5c325c0ec21fb2f6f44599e39d12ca05777ce1027f3c4169333046",
+  "torch_version": "2.12.1+xpu",
+  "update": 6000,
+  "validation_clips": 256
+}

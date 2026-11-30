@@ -346,16 +346,23 @@ class Adapter(nn.Module):
             latents = latents * self.generator.pretransform.scale
         return self.codec.decode(latents).float()[..., :int(lengths[0])]
 
-    def forward(self, controls, _played, times, lengths):
+    def forward(self, controls, _played, times, lengths, *, decoder_seed=None, midi_by_length=None):
         # Interface used by the Issue 173 category prefilter and projected Adam.
         waves = []
-        for i, length in enumerate(lengths.tolist()):
-            if length not in self.sizes:
-                with torch.no_grad():
+        midi_by_length = {} if midi_by_length is None else midi_by_length
+        device = controls.device
+        with torch.random.fork_rng(devices=[device.index], device_type=device.type, enabled=decoder_seed is not None):
+            for i, length in enumerate(lengths.tolist()):
+                if length not in self.sizes:
                     self.sizes[length] = math.ceil(length / self.codec.hop)
-            midi = self.midi(self.performance, length)
-            waves.append(self.waveform(controls[i:i + 1], midi, lengths[i:i + 1],
-                                       self.sizes[length], SEED))
+                if length not in midi_by_length:
+                    midi_by_length[length] = self.midi(self.performance, length)
+                if decoder_seed is not None:
+                    # Keep the stochastic decoder realization identical across categories and optimizer steps.
+                    torch.random.default_generator.manual_seed(decoder_seed)
+                    torch.xpu.manual_seed(decoder_seed)
+                waves.append(self.waveform(controls[i:i + 1], midi_by_length[length], lengths[i:i + 1],
+                                           self.sizes[length], SEED))
         audio = torch.cat(waves)
         magnitudes = tuple(experiment.frame_spectra(audio, time, size=size)
                            for time, size in zip(times[:3], FFT_SIZES, strict=True))
@@ -436,7 +443,7 @@ def validate(adapter, rows, controls, latents, waves, deadline, output, step, pr
 
 
 def arm(output, adapter, training, validation, controls, latents, waves, direct, progress, started, *,
-        smoke=False, target_step=500):
+        smoke=False, target_step=500, update_cap=MAX_UPDATES):
     deadline = started + CAP_SECONDS
     rng = BASE.cpu_generator(SEED)
     shuffle = random.Random(SEED)
@@ -452,9 +459,11 @@ def arm(output, adapter, training, validation, controls, latents, waves, direct,
               "checkpoints": {}, "stopped": None, "logs": []}
     arm_path = output / f"arm-{adapter.name}.json"
     resume_path = output / f"adapter-{adapter.name}-latest.pt"
-    cap = 1 if smoke else MAX_UPDATES
+    cap = 1 if smoke else update_cap
     target_step = 1 if smoke else target_step
-    milestones = (1,) if smoke else MILESTONES
+    if not 1 <= target_step <= cap:
+        raise ValueError(f"Target {target_step:,} exceeds the run cap of {cap:,} updates")
+    milestones = (1,) if smoke else tuple(range(0, cap + 1, 500))
     durations, block_loss = [], []
     cursor, order = 0, []
     torch.xpu.reset_peak_memory_stats()
@@ -466,12 +475,13 @@ def arm(output, adapter, training, validation, controls, latents, waves, direct,
     frozen_versions = [p._version for p in frozen_parameters]
     if resume_path.is_file():
         saved = torch.load(resume_path, map_location="cpu", weights_only=True)
-        if saved["cap"] not in (cap, 8_000) or saved["codec_revision"] != adapter.codec.checkpoint.name:
+        extending_stage2 = cap > MAX_UPDATES and saved["cap"] == saved["update"] == MAX_UPDATES
+        if (saved["cap"] not in (cap, 8_000) and not extending_stage2) or saved["codec_revision"] != adapter.codec.checkpoint.name:
             raise ValueError("adapter checkpoint differs from this experiment configuration")
-        if saved["update"] > MAX_UPDATES:
-            bounded_path = output / f"adapter-{adapter.name}-{MAX_UPDATES}.pt"
+        if saved["update"] > cap:
+            bounded_path = output / f"adapter-{adapter.name}-{cap}.pt"
             if not bounded_path.is_file():
-                raise ValueError(f"cannot resume {adapter.name} within the 6,000-update budget")
+                raise ValueError(f"cannot resume {adapter.name} within the {cap:,}-update budget")
             saved = torch.load(bounded_path, map_location="cpu", weights_only=True)
             saved["cap"] = cap
             BASE.atomic_torch_save(resume_path, saved)
@@ -575,7 +585,7 @@ def arm(output, adapter, training, validation, controls, latents, waves, direct,
             if step % 100 == 0:
                 block_seconds = perf_counter() - tick
                 train_seconds += block_seconds
-                remaining_checks = sum(m > step for m in MILESTONES)
+                remaining_checks = sum(m > step for m in milestones)
                 projected = prior_seconds + perf_counter() - started + train_seconds / step * (cap - step)
                 projected += np.mean(durations) * remaining_checks
                 entry = {"update": step, "loss": float(np.mean(block_loss)),

@@ -258,16 +258,18 @@ def _expand_batch(value, size):
 
 
 def _choose_patch(model, codec, target, times, played, *, steps):
-    device = played.device
-    categories = candidate_categories(codec)
-    starts = [codec.canonical(PilotTarget(codec.defaults, choices)) for choices in categories]
-    encoded = control_tensor(codec, starts, device)
-
     def scores(controls):
         measured = _expand_batch(target, len(controls))
         return spectral_loss(model(controls, played.expand(len(controls), -1), _expand_batch(times, len(controls)),
                                    measured["lengths"]), measured)["loss"]
 
+    return _search_patch(scores, codec, played.device, steps=steps)
+
+
+def _search_patch(scores, codec, device, *, steps):
+    categories = candidate_categories(codec)
+    starts = [codec.canonical(PilotTarget(codec.defaults, choices)) for choices in categories]
+    encoded = control_tensor(codec, starts, device)
     with torch.no_grad():
         prefilter_start = perf_counter()
         baseline = torch.cat([scores(group) for group in encoded.split(6)])
@@ -321,6 +323,15 @@ def _choose_patch(model, codec, target, times, played, *, steps):
                    "backward_seconds": backward_seconds, "update_seconds": update_seconds}
 
 
+def _inversion_inputs(case_id, source, performance, device):
+    device_target = _target_on_device(_measure(source), device)
+    seed = int(canonical_sha256(case_id)[:12], 16)
+    # Sample exact target frames using the same CPU generator on every device.
+    sampled, times = sample_frames(device_target, torch.Generator(device="cpu").manual_seed(seed))
+    sampled = prepare_spectral_target(_target_on_device(sampled, device))
+    return sampled, times, performance_inputs(performance).to(device)[None]
+
+
 def _evaluate_case(case, models, codec, render, *, device, steps):
     target = PilotTarget.from_dict(case["target"])
     performance = Performance.from_dict(case["performance"])
@@ -336,14 +347,7 @@ def _evaluate_case(case, models, codec, render, *, device, steps):
     source, repeat, initial_audio = [audio for audio, _ in first]
     noise = audio_distances(np.stack([source]), np.stack([repeat]))[0]["mrstft"]
     start_error = audio_distances(np.stack([source]), np.stack([initial_audio]))[0]["mrstft"]
-    device_target = _target_on_device(_measure(source), device)
-    seed = int(canonical_sha256(case_id)[:12], 16)
-    # Frame masks are kept on CPU by SpectralTargets; sample their indices with a
-    # CPU generator even when the measured spectra and model live on the XPU.
-    sampled, times = sample_frames(device_target, torch.Generator(device="cpu").manual_seed(seed))
-    sampled = _target_on_device(sampled, device)
-    sampled = prepare_spectral_target(sampled)
-    played = performance_inputs(performance).to(device)[None]
+    sampled, times, played = _inversion_inputs(case_id, source, performance, device)
     optimized, jobs, costs = {}, [], {}
     for backbone, model in models.items():
         patch, cost = _choose_patch(model, codec, sampled, times, played, steps=steps)

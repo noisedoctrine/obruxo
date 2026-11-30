@@ -41,6 +41,19 @@ SAME-L means Medium's embedded decoder. Stable Audio 3 Medium includes its DiT a
 
 The checkpointed `train_seconds` counter sums measured 100-update training blocks. It excludes validation, initialization and checkpoint-save time; it is training-only wall time, not the worker's total elapsed time. The zoomed plots below show nonzero checkpoints of the six viable arms on a logarithmic time axis and linear error axes. Small Music and zero-update checkpoints are excluded only from these views because their much higher errors obscure the differences. The [full MEL plot](STAGE2_MEL_VS_TRAINING_TIME.svg) and [full spectral plot](STAGE2_SPECTRAL_VS_TRAINING_TIME.svg) retain all 69 checkpoints across eight arms.
 
+### SAME-S continuation to 12,000 updates
+
+Both SAME-S adapters were resumed from their existing 6,000-update checkpoints and continued for 6,000 updates in matched 500-update rounds. Validation reused the same 256 native clips (64 patch roots × 16 MIDI performances). MEL and shared #185 spectral loss changed only slightly: Residual MLP improved by 0.000068 MEL and 0.00956 spectral loss; Transformer improved by 0.000102 MEL and 0.01125 spectral loss. At 12,000, Transformer had the lower MEL (0.008678), while Residual MLP retained the lower shared spectral loss (0.593959). This is forward-validation evidence only; the 12,000-update checkpoints were not tested in patch inversion, so it does not establish improved Vital patch recovery.
+
+| SAME-S adapter | 6,000 MEL | 12,000 MEL | 6,000 #185 loss | 12,000 #185 loss | Additional elapsed time |
+|---|---:|---:|---:|---:|---:|
+| Residual MLP | 0.008789 | 0.008721 | 0.603514 | **0.593959** | 30m 22s |
+| Transformer | 0.008780 | **0.008678** | 0.609930 | 0.598675 | 40m 42s |
+
+![Training and validation curves through 12,000 updates](STAGE2_CONTINUATION_12000_CURVES.png)
+
+Training values are 100-update block means; validation is every 500 updates on the same clips. The vertical line marks the original 6,000-update checkpoints. [Curve data](STAGE2_CONTINUATION_12000_CURVES.csv) · [Continuation runner](../scripts/continue_issue187_same_s.py)
+
 ![MEL-log1p against cumulative training time](STAGE2_MEL_VS_TRAINING_TIME_ZOOM.svg)
 
 ![#185 spectral loss against cumulative training time](STAGE2_SPECTRAL_VS_TRAINING_TIME_ZOOM.svg)
