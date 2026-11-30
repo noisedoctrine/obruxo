@@ -46,9 +46,10 @@ def select_cases(held_out, pilots):
     raise ValueError("Expected 48 additional distinct held-out patch roots")
 
 
-def load_adapters(args, codec, pilot):
+def load_adapters(args, codec, pilot, *, specs=SPECS, midi_source=None):
     snapshots = {"same-s": EX.CHECKPOINTS["same-s"], "same-l-embedded": EX.GENERATORS["same-l"]}
-    formal = {"same-s": args.same_s_formal, "same-l-embedded": args.same_l_formal}
+    formal = {name: getattr(args, field) for name, field in (("same-s", "same_s_formal"), ("same-l-embedded", "same_l_formal"))
+              if any(family == name for family, _, _ in specs.values())}
     decisions = {name: EX.read_json(path / "decisions.json") for name, path in formal.items()}
     midi_digest = BASE.sha256_file(args.midi_checkpoint)
     if midi_digest != pilot["mlp_same_s"]["midi_sha256"]:
@@ -59,13 +60,13 @@ def load_adapters(args, codec, pilot):
     midi = load_midi_encoder(args.midi_checkpoint, device=DEVICE).eval().requires_grad_(False)
     cache = MidiEmbeddingCache(args.output / "midi-embeddings")
     cache.directory.mkdir(exist_ok=True)
-    for path in (args.pilot / "midi-embeddings").glob("*.pt"):
+    for path in ((midi_source or args.pilot) / "midi-embeddings").glob("*.pt"):
         if not (cache.directory / path.name).exists():
             shutil.copyfile(path, cache.directory / path.name)
     with (stage3.REPORT / "STAGE2_TRAINING_TIME.csv").open(encoding="utf-8", newline="") as stream:
         published = {(row["arm"], int(row["updates"])): row for row in csv.DictReader(stream)}
     encoders, loaded, provenance = {}, {}, {}
-    for arm, (family, backbone, update) in SPECS.items():
+    for arm, (family, backbone, update) in specs.items():
         snapshot = snapshots[family]
         name = f"latent-{backbone}"
         run = formal[family]
@@ -105,7 +106,7 @@ def cache_wave(path, receipt, label):
     return wave
 
 
-def run_case(case, index, saved_pilot, args, renderer, run_ledger, provenance, direct, loaded, codec, policy):
+def run_case(case, index, saved_pilot, args, renderer, run_ledger, provenance, direct, loaded, codec, policy, *, arms=ARMS):
     case_id = case["case_id"]
     case_hash = BASE.canonical_sha256(case)
     performance = inversion.Performance.from_dict(case["performance"])
@@ -116,7 +117,7 @@ def run_case(case, index, saved_pilot, args, renderer, run_ledger, provenance, d
             "arms": {name: saved_pilot["arms"][name] for name in (DIRECT, latent.ARM)} if saved_pilot else {}})
     if row["case_sha256"] != case_hash or (saved_pilot and saved_pilot["case_sha256"] != case_hash):
         raise ValueError(f"Case recipe changed: {case_id}")
-    if "initial" in row and all("native" in row["arms"].get(name, {}) for name in ARMS):
+    if "initial" in row and all("native" in row["arms"].get(name, {}) for name in arms):
         return row
 
     def render_audio(items):
@@ -158,10 +159,11 @@ def run_case(case, index, saved_pilot, args, renderer, run_ledger, provenance, d
         row["initial"] = matched.native_scores(source, waves["initial"], case_id, sampled_source)
         BASE.write_json(result_path, row)
 
-    order = ARMS[index % len(ARMS):] + ARMS[:index % len(ARMS)]
+    offset = index % len(arms)
+    order = arms[offset:] + arms[:offset]
     encodings = {}
     steps = policy["steps"]
-    if any(name in loaded and name not in row["arms"] for name in ARMS):
+    if any(name in loaded and name not in row["arms"] for name in arms):
         # Both families use the same frozen MIDI encoder, with warm disk embeddings as in the latent pilot.
         next(iter(loaded.values())).midi(performance, len(source))
     for name in order:
