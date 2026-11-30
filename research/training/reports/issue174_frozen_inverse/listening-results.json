@@ -1,0 +1,3172 @@
+{
+  "packet_id": "issue174-listening-40-corpus-5s-shared-gain-v9",
+  "listener_count": 1,
+  "ranking": [
+    {
+      "arm": "clap_music-MLP",
+      "mel_log1p": 0.005913810815485717,
+      "rank": 1,
+      "weight": 1.0
+    },
+    {
+      "arm": "clap_music-Conformer",
+      "mel_log1p": 0.00599082216710805,
+      "rank": 2,
+      "weight": 0.5
+    },
+    {
+      "arm": "same_l-Conformer",
+      "mel_log1p": 0.00676331137630934,
+      "rank": 3,
+      "weight": 0.3333333333333333
+    },
+    {
+      "arm": "same_l-Transformer",
+      "mel_log1p": 0.006797847341911568,
+      "rank": 4,
+      "weight": 0.25
+    },
+    {
+      "arm": "clap_music-Transformer",
+      "mel_log1p": 0.00690976851902675,
+      "rank": 5,
+      "weight": 0.2
+    },
+    {
+      "arm": "same_s-Conformer",
+      "mel_log1p": 0.007082792608787495,
+      "rank": 6,
+      "weight": 0.16666666666666666
+    },
+    {
+      "arm": "cir_ast-Conformer",
+      "mel_log1p": 0.007099163836492717,
+      "rank": 7,
+      "weight": 0.14285714285714285
+    },
+    {
+      "arm": "same_s-Transformer",
+      "mel_log1p": 0.007120954152774186,
+      "rank": 8,
+      "weight": 0.125
+    },
+    {
+      "arm": "vital_jepa_v7-Conformer",
+      "mel_log1p": 0.007286332342367,
+      "rank": 9,
+      "weight": 0.1111111111111111
+    },
+    {
+      "arm": "vital_jepa_v7-MLP",
+      "mel_log1p": 0.007293028712503261,
+      "rank": 10,
+      "weight": 0.1
+    },
+    {
+      "arm": "cir_ast-Transformer",
+      "mel_log1p": 0.007351964289438559,
+      "rank": 11,
+      "weight": 0.09090909090909091
+    },
+    {
+      "arm": "cir_ast-MLP",
+      "mel_log1p": 0.007365877311668471,
+      "rank": 12,
+      "weight": 0.08333333333333333
+    },
+    {
+      "arm": "same_s-MLP",
+      "mel_log1p": 0.0073659076155977565,
+      "rank": 13,
+      "weight": 0.07692307692307693
+    },
+    {
+      "arm": "vital_jepa_v7-Transformer",
+      "mel_log1p": 0.007550128377549719,
+      "rank": 14,
+      "weight": 0.07142857142857142
+    },
+    {
+      "arm": "same_l-MLP",
+      "mel_log1p": 0.007745353609474589,
+      "rank": 15,
+      "weight": 0.06666666666666667
+    },
+    {
+      "arm": "beats_iter3_plus-MLP",
+      "mel_log1p": 0.008034355847945231,
+      "rank": 16,
+      "weight": 0.0625
+    },
+    {
+      "arm": "muq_audio-Conformer",
+      "mel_log1p": 0.008213480176241702,
+      "rank": 17,
+      "weight": 0.058823529411764705
+    },
+    {
+      "arm": "muq_audio-MLP",
+      "mel_log1p": 0.008241000675166161,
+      "rank": 18,
+      "weight": 0.05555555555555555
+    },
+    {
+      "arm": "beats_iter3_plus-Transformer",
+      "mel_log1p": 0.008454262720113098,
+      "rank": 19,
+      "weight": 0.05263157894736842
+    },
+    {
+      "arm": "encodec_24khz-MLP",
+      "mel_log1p": 0.008490732527331898,
+      "rank": 20,
+      "weight": 0.05
+    },
+    {
+      "arm": "muq_audio-Transformer",
+      "mel_log1p": 0.008731529956574391,
+      "rank": 21,
+      "weight": 0.047619047619047616
+    },
+    {
+      "arm": "encodec_24khz-Conformer",
+      "mel_log1p": 0.008783557895824854,
+      "rank": 22,
+      "weight": 0.045454545454545456
+    },
+    {
+      "arm": "encodec_24khz-Transformer",
+      "mel_log1p": 0.00889145789144198,
+      "rank": 23,
+      "weight": 0.043478260869565216
+    },
+    {
+      "arm": "beats_iter3_plus-Conformer",
+      "mel_log1p": 0.009286851038339065,
+      "rank": 24,
+      "weight": 0.041666666666666664
+    }
+  ],
+  "cases": [
+    {
+      "trial": 1,
+      "target_filter_on": 1,
+      "usable_slots": [
+        "c"
+      ],
+      "closest": "c",
+      "condition": "original"
+    },
+    {
+      "trial": 2,
+      "target_filter_on": 1,
+      "usable_slots": [
+        "b",
+        "c"
+      ],
+      "closest": "c",
+      "condition": "original"
+    },
+    {
+      "trial": 3,
+      "target_filter_on": 0,
+      "usable_slots": [
+        "a",
+        "b",
+        "c"
+      ],
+      "closest": "b",
+      "condition": "original"
+    },
+    {
+      "trial": 4,
+      "target_filter_on": 0,
+      "usable_slots": [
+        "a",
+        "b",
+        "c"
+      ],
+      "closest": "tie",
+      "condition": "original"
+    },
+    {
+      "trial": 5,
+      "target_filter_on": 1,
+      "usable_slots": [],
+      "closest": "none",
+      "condition": "original"
+    },
+    {
+      "trial": 6,
+      "target_filter_on": 0,
+      "usable_slots": [
+        "b",
+        "c"
+      ],
+      "closest": "b",
+      "condition": "original"
+    },
+    {
+      "trial": 7,
+      "target_filter_on": 0,
+      "usable_slots": [
+        "b",
+        "c"
+      ],
+      "closest": "c",
+      "condition": "original"
+    },
+    {
+      "trial": 8,
+      "target_filter_on": 1,
+      "usable_slots": [
+        "c"
+      ],
+      "closest": "c",
+      "condition": "original"
+    },
+    {
+      "trial": 9,
+      "target_filter_on": 1,
+      "usable_slots": [
+        "c"
+      ],
+      "closest": "c",
+      "condition": "original"
+    },
+    {
+      "trial": 10,
+      "target_filter_on": 1,
+      "usable_slots": [],
+      "closest": "none",
+      "condition": "original"
+    },
+    {
+      "trial": 11,
+      "target_filter_on": 0,
+      "usable_slots": [
+        "a",
+        "b",
+        "c"
+      ],
+      "closest": "none",
+      "condition": "original"
+    },
+    {
+      "trial": 12,
+      "target_filter_on": 1,
+      "usable_slots": [
+        "b",
+        "c"
+      ],
+      "closest": "tie",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 13,
+      "target_filter_on": 0,
+      "usable_slots": [
+        "c"
+      ],
+      "closest": "c",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 14,
+      "target_filter_on": 1,
+      "usable_slots": [
+        "b",
+        "c"
+      ],
+      "closest": "b",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 15,
+      "target_filter_on": 1,
+      "usable_slots": [
+        "c"
+      ],
+      "closest": "c",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 16,
+      "target_filter_on": 0,
+      "usable_slots": [
+        "a",
+        "b"
+      ],
+      "closest": "tie",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 17,
+      "target_filter_on": 1,
+      "usable_slots": [
+        "a",
+        "b",
+        "c"
+      ],
+      "closest": "tie",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 18,
+      "target_filter_on": 1,
+      "usable_slots": [
+        "a",
+        "b"
+      ],
+      "closest": "tie",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 19,
+      "target_filter_on": 1,
+      "usable_slots": [
+        "a"
+      ],
+      "closest": "a",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 20,
+      "target_filter_on": 1,
+      "usable_slots": [
+        "b",
+        "c"
+      ],
+      "closest": "tie",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 21,
+      "target_filter_on": 1,
+      "usable_slots": [],
+      "closest": "a",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 22,
+      "target_filter_on": 1,
+      "usable_slots": [
+        "a",
+        "c"
+      ],
+      "closest": "tie",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 23,
+      "target_filter_on": 1,
+      "usable_slots": [],
+      "closest": "none",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 24,
+      "target_filter_on": 0,
+      "usable_slots": [
+        "b"
+      ],
+      "closest": "b",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 25,
+      "target_filter_on": 1,
+      "usable_slots": [
+        "a",
+        "c"
+      ],
+      "closest": "a",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 26,
+      "target_filter_on": 1,
+      "usable_slots": [
+        "c"
+      ],
+      "closest": "c",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 27,
+      "target_filter_on": 0,
+      "usable_slots": [
+        "a",
+        "b"
+      ],
+      "closest": "tie",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 28,
+      "target_filter_on": 0,
+      "usable_slots": [
+        "a",
+        "b",
+        "c"
+      ],
+      "closest": "b",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 29,
+      "target_filter_on": 1,
+      "usable_slots": [
+        "b",
+        "c"
+      ],
+      "closest": "b",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 30,
+      "target_filter_on": 0,
+      "usable_slots": [
+        "a",
+        "b",
+        "c"
+      ],
+      "closest": "tie",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 31,
+      "target_filter_on": 1,
+      "usable_slots": [],
+      "closest": "none",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 32,
+      "target_filter_on": 0,
+      "usable_slots": [],
+      "closest": "none",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 33,
+      "target_filter_on": 0,
+      "usable_slots": [
+        "b",
+        "c"
+      ],
+      "closest": "b",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 34,
+      "target_filter_on": 0,
+      "usable_slots": [],
+      "closest": "none",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 35,
+      "target_filter_on": 1,
+      "usable_slots": [
+        "a",
+        "b"
+      ],
+      "closest": "none",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 36,
+      "target_filter_on": 1,
+      "usable_slots": [
+        "a",
+        "b",
+        "c"
+      ],
+      "closest": "tie",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 37,
+      "target_filter_on": 1,
+      "usable_slots": [
+        "a"
+      ],
+      "closest": "a",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 38,
+      "target_filter_on": 1,
+      "usable_slots": [
+        "a",
+        "c"
+      ],
+      "closest": "tie",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 39,
+      "target_filter_on": 1,
+      "usable_slots": [
+        "a",
+        "b",
+        "c"
+      ],
+      "closest": "a",
+      "condition": "corpus_midi"
+    },
+    {
+      "trial": 40,
+      "target_filter_on": 0,
+      "usable_slots": [
+        "a",
+        "c"
+      ],
+      "closest": "tie",
+      "condition": "corpus_midi"
+    }
+  ],
+  "candidates": [
+    {
+      "trial": 1,
+      "slot": "a",
+      "arm": "clap_music-Conformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.17684757142828123,
+        "Pan": 0.41874540893240286,
+        "Unison detune": 0.0972913387245562,
+        "Filter cutoff": 0.17163783422112022,
+        "Filter resonance": 0.24494674437085384,
+        "Attack": 0.07368816308023418,
+        "Decay": 0.087939548714835,
+        "Sustain": 0.21175558639132608,
+        "Release": 0.25361872060968915
+      }
+    },
+    {
+      "trial": 1,
+      "slot": "b",
+      "arm": "same_s-MLP",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.1519769969539465,
+        "Pan": 0.3072578415076287,
+        "Unison detune": 0.1850896957344439,
+        "Filter cutoff": 0.1508668076097921,
+        "Filter resonance": 0.17371028296986812,
+        "Attack": 0.10943879314420735,
+        "Decay": 0.14801592804602925,
+        "Sustain": 0.5694069988783561,
+        "Release": 0.303387883741403
+      }
+    },
+    {
+      "trial": 1,
+      "slot": "c",
+      "arm": "clap_music-MLP",
+      "usable": true,
+      "closest": true,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.3240767958717169,
+        "Pan": 0.4804935559432061,
+        "Unison detune": 0.1990458848900225,
+        "Filter cutoff": 0.023609398692850725,
+        "Filter resonance": 0.20349150531331295,
+        "Attack": 0.09983272977827107,
+        "Decay": 0.0890139820415562,
+        "Sustain": 0.23391523731314767,
+        "Release": 0.10604036195948163
+      }
+    },
+    {
+      "trial": 2,
+      "slot": "a",
+      "arm": "beats_iter3_plus-Transformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.38981086055841374,
+        "Pan": 0.3775626172828065,
+        "Unison detune": null,
+        "Filter cutoff": 0.008040564314916843,
+        "Filter resonance": 0.42818458660470826,
+        "Attack": 0.5565724524397229,
+        "Decay": 0.4323155924551917,
+        "Sustain": 0.3880561675432054,
+        "Release": 0.1407823876600861
+      }
+    },
+    {
+      "trial": 2,
+      "slot": "b",
+      "arm": "clap_music-MLP",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.505919814511203,
+        "Pan": 0.4154470612811433,
+        "Unison detune": null,
+        "Filter cutoff": 0.003693225042417758,
+        "Filter resonance": 0.42916919573175294,
+        "Attack": 0.3030267509359692,
+        "Decay": 0.48245364873342045,
+        "Sustain": 0.21324790376451885,
+        "Release": 0.004716610803067733
+      }
+    },
+    {
+      "trial": 2,
+      "slot": "c",
+      "arm": "clap_music-Transformer",
+      "usable": true,
+      "closest": true,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.5367896560868256,
+        "Pan": 0.4205267479228364,
+        "Unison detune": null,
+        "Filter cutoff": 0.03013716433803726,
+        "Filter resonance": 0.34484552129136903,
+        "Attack": 0.3787698897260998,
+        "Decay": 0.4602512463801337,
+        "Sustain": 0.014484158575263861,
+        "Release": 0.046045983477294494
+      }
+    },
+    {
+      "trial": 3,
+      "slot": "a",
+      "arm": "muq_audio-Conformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.2153782217664879,
+        "Pan": 0.22827806139754103,
+        "Unison detune": null,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.20373006107541047,
+        "Decay": 0.27337066365059426,
+        "Sustain": 0.35823513604451307,
+        "Release": 0.4020468056574694
+      }
+    },
+    {
+      "trial": 3,
+      "slot": "b",
+      "arm": "clap_music-Transformer",
+      "usable": true,
+      "closest": true,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.09600794007016833,
+        "Pan": 0.2239565160350685,
+        "Unison detune": null,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.19627021195622407,
+        "Decay": 0.008750061519704366,
+        "Sustain": 0.052528188002597176,
+        "Release": 0.05474435310808501
+      }
+    },
+    {
+      "trial": 3,
+      "slot": "c",
+      "arm": "clap_music-Conformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.18004214455320056,
+        "Pan": 0.1607604529933815,
+        "Unison detune": null,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.15293715836735688,
+        "Decay": 0.05728809071358254,
+        "Sustain": 0.10707725621510633,
+        "Release": 0.01407606009396234
+      }
+    },
+    {
+      "trial": 4,
+      "slot": "a",
+      "arm": "same_l-Conformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.012514248077487355,
+        "Pan": 0.06411088529188569,
+        "Unison detune": 0.38603900407517955,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.03136813350496814,
+        "Decay": 0.21176002802879013,
+        "Sustain": 0.06745500525617876,
+        "Release": 0.47104465816856667
+      }
+    },
+    {
+      "trial": 4,
+      "slot": "b",
+      "arm": "same_l-Transformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.019766434614276296,
+        "Pan": 0.2883884412344211,
+        "Unison detune": 0.3473590168830256,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.027457478563208126,
+        "Decay": 0.2582291800025145,
+        "Sustain": 0.08864622971201219,
+        "Release": 0.4493077978932981
+      }
+    },
+    {
+      "trial": 4,
+      "slot": "c",
+      "arm": "clap_music-MLP",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.050660058443164235,
+        "Pan": 0.0014409917299038622,
+        "Unison detune": 0.0966089520331721,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.11831608704747631,
+        "Decay": 0.2922799426558653,
+        "Sustain": 0.020679992047789475,
+        "Release": 0.2621051952684049
+      }
+    },
+    {
+      "trial": 5,
+      "slot": "a",
+      "arm": "beats_iter3_plus-Transformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.13210558621539015,
+        "Pan": 0.03633392790476575,
+        "Unison detune": 0.28883340298528737,
+        "Filter cutoff": 0.1687331078148896,
+        "Filter resonance": 0.30122486183212005,
+        "Attack": 0.11264420016607546,
+        "Decay": 0.09296440852272791,
+        "Sustain": 0.26716174360490275,
+        "Release": 0.2402329992084481
+      }
+    },
+    {
+      "trial": 5,
+      "slot": "b",
+      "arm": "same_s-Transformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.26130082933558363,
+        "Pan": 0.17816899160067334,
+        "Unison detune": 0.03424117625360423,
+        "Filter cutoff": 0.13260798431406562,
+        "Filter resonance": 0.3198969108776828,
+        "Attack": 0.29398352368673586,
+        "Decay": 0.2406157232581405,
+        "Sustain": 0.4600309598085923,
+        "Release": 0.46629788983154075
+      }
+    },
+    {
+      "trial": 5,
+      "slot": "c",
+      "arm": "clap_music-Conformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.16438075630320448,
+        "Pan": 0.018742343390781735,
+        "Unison detune": 0.04105631173257762,
+        "Filter cutoff": 0.053755151996713324,
+        "Filter resonance": 0.31927308866546356,
+        "Attack": 0.09472149149575926,
+        "Decay": 0.035633263713005014,
+        "Sustain": 0.17700745340562296,
+        "Release": 0.3426232885150887
+      }
+    },
+    {
+      "trial": 6,
+      "slot": "a",
+      "arm": "same_l-Conformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.29422915880074896,
+        "Pan": 0.028718470015222097,
+        "Unison detune": 0.319691373213163,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.28865536957844395,
+        "Decay": 0.39545897460649926,
+        "Sustain": 0.5461424441461781,
+        "Release": 0.06087829859156535
+      }
+    },
+    {
+      "trial": 6,
+      "slot": "b",
+      "arm": "clap_music-MLP",
+      "usable": true,
+      "closest": true,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.4557865053831617,
+        "Pan": 0.2261424645563903,
+        "Unison detune": 0.052394135101667016,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.1057396242035995,
+        "Decay": 0.49124062872599084,
+        "Sustain": 0.15751464678098948,
+        "Release": 0.023698768924664715
+      }
+    },
+    {
+      "trial": 6,
+      "slot": "c",
+      "arm": "vital_jepa_v7-Conformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.48552058045258917,
+        "Pan": 0.26285403815715935,
+        "Unison detune": 0.2709109617313057,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.0957601377381454,
+        "Decay": 0.2445027313299032,
+        "Sustain": 0.2652281077032307,
+        "Release": 0.12836988956828044
+      }
+    },
+    {
+      "trial": 7,
+      "slot": "a",
+      "arm": "vital_jepa_v7-MLP",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 1,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.21649286272464385,
+        "Pan": 0.4427885951498166,
+        "Unison detune": 0.11318834216814821,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.1710993908063193,
+        "Decay": 0.4802630154822679,
+        "Sustain": 0.14705923539203514,
+        "Release": 0.007404028949934527
+      }
+    },
+    {
+      "trial": 7,
+      "slot": "b",
+      "arm": "same_l-Conformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.28506639721332183,
+        "Pan": 0.05362601001054201,
+        "Unison detune": 0.08060143797177488,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.35280701142704685,
+        "Decay": 0.31733026191934066,
+        "Sustain": 0.43314430457157005,
+        "Release": 0.07628327566166548
+      }
+    },
+    {
+      "trial": 7,
+      "slot": "c",
+      "arm": "clap_music-Conformer",
+      "usable": true,
+      "closest": true,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.1889612984889566,
+        "Pan": 0.41370036620885287,
+        "Unison detune": 0.16202817766446287,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.016816999734999727,
+        "Decay": 0.12494095251306014,
+        "Sustain": 0.10339889269870628,
+        "Release": 0.16210377258281083
+      }
+    },
+    {
+      "trial": 8,
+      "slot": "a",
+      "arm": "same_l-Transformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.15577596015675133,
+        "Pan": 0.19674335258869025,
+        "Unison detune": null,
+        "Filter cutoff": 0.02937728342901702,
+        "Filter resonance": 0.23533656673656245,
+        "Attack": 0.46606948184409713,
+        "Decay": 0.04126962990563399,
+        "Sustain": 0.079245644990386,
+        "Release": 0.4191246497327694
+      }
+    },
+    {
+      "trial": 8,
+      "slot": "b",
+      "arm": "cir_ast-Conformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.3810330886338479,
+        "Pan": 0.5359418823089966,
+        "Unison detune": null,
+        "Filter cutoff": 0.21706431927789216,
+        "Filter resonance": 0.352844352295263,
+        "Attack": 0.06218143510261154,
+        "Decay": 0.13851866097252852,
+        "Sustain": 0.14147474187988185,
+        "Release": 0.03498642322367518
+      }
+    },
+    {
+      "trial": 8,
+      "slot": "c",
+      "arm": "clap_music-MLP",
+      "usable": true,
+      "closest": true,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.031234260270429304,
+        "Pan": 0.5938606395092377,
+        "Unison detune": null,
+        "Filter cutoff": 0.024534819747099923,
+        "Filter resonance": 0.26607724504695673,
+        "Attack": 0.07066377210059738,
+        "Decay": 0.0003080072899531716,
+        "Sustain": 0.2706315698065176,
+        "Release": 0.039212411374389244
+      }
+    },
+    {
+      "trial": 9,
+      "slot": "a",
+      "arm": "clap_music-Conformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.030985916529253976,
+        "Pan": 0.2696969811812173,
+        "Unison detune": 0.14163456431256105,
+        "Filter cutoff": 0.15767713044986031,
+        "Filter resonance": 0.21515744643281998,
+        "Attack": 0.23493203557841646,
+        "Decay": 0.4308485282114701,
+        "Sustain": 0.2981444633127135,
+        "Release": 0.010892757496865801
+      }
+    },
+    {
+      "trial": 9,
+      "slot": "b",
+      "arm": "muq_audio-Conformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 1,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.1402506479364195,
+        "Pan": 0.1732537453070413,
+        "Unison detune": null,
+        "Filter cutoff": 0.0642193093408654,
+        "Filter resonance": 0.20137151794504227,
+        "Attack": 0.4928338531386124,
+        "Decay": 0.4327319753817277,
+        "Sustain": 0.05421102405795275,
+        "Release": 0.19620851548674922
+      }
+    },
+    {
+      "trial": 9,
+      "slot": "c",
+      "arm": "same_s-Transformer",
+      "usable": true,
+      "closest": true,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.12299617615754987,
+        "Pan": 0.4202041332617532,
+        "Unison detune": 0.029473145095245346,
+        "Filter cutoff": 0.10092566753521659,
+        "Filter resonance": 0.18760248737405838,
+        "Attack": 0.531315565479921,
+        "Decay": 0.43591757542407084,
+        "Sustain": 0.19624472023257433,
+        "Release": 0.32897491129401546
+      }
+    },
+    {
+      "trial": 10,
+      "slot": "a",
+      "arm": "same_l-Conformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.5722030820403686,
+        "Pan": 0.05075625790348015,
+        "Unison detune": 0.28503876955085794,
+        "Filter cutoff": 0.011963631959998833,
+        "Filter resonance": 0.44729538586861783,
+        "Attack": 0.513635491511956,
+        "Decay": 0.5188567800564986,
+        "Sustain": 0.273550261073804,
+        "Release": 0.24576839514837512
+      }
+    },
+    {
+      "trial": 10,
+      "slot": "b",
+      "arm": "muq_audio-Transformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.5816477956328979,
+        "Pan": 0.39082281006565056,
+        "Unison detune": null,
+        "Filter cutoff": 0.0733072496928332,
+        "Filter resonance": 0.4319719853711813,
+        "Attack": 0.347143655202523,
+        "Decay": 0.45945365858509357,
+        "Sustain": 0.10040222507069119,
+        "Release": 0.3217194349394823
+      }
+    },
+    {
+      "trial": 10,
+      "slot": "c",
+      "arm": "same_s-Conformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.4821809055362335,
+        "Pan": 0.00018460018625221508,
+        "Unison detune": 0.1114153865056614,
+        "Filter cutoff": 0.07526573911086298,
+        "Filter resonance": 0.4573551001859396,
+        "Attack": 0.4450670532204063,
+        "Decay": 0.5115102095647078,
+        "Sustain": 0.2410201917226077,
+        "Release": 0.20586728759870776
+      }
+    },
+    {
+      "trial": 11,
+      "slot": "a",
+      "arm": "vital_jepa_v7-MLP",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.08345573328553779,
+        "Pan": 0.4904359698870572,
+        "Unison detune": null,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.23804460134123218,
+        "Decay": 0.6269786401513554,
+        "Sustain": 0.19962129877330226,
+        "Release": 0.25287779980785385
+      }
+    },
+    {
+      "trial": 11,
+      "slot": "b",
+      "arm": "clap_music-Conformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.2479091503482972,
+        "Pan": 0.44057665473012053,
+        "Unison detune": null,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.07824079360578906,
+        "Decay": 0.33638412196669354,
+        "Sustain": 0.13079057024241847,
+        "Release": 0.3427810352433397
+      }
+    },
+    {
+      "trial": 11,
+      "slot": "c",
+      "arm": "cir_ast-Transformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.23322077773629768,
+        "Pan": 0.4039108276942166,
+        "Unison detune": null,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.052419882675155516,
+        "Decay": 0.30624655325445904,
+        "Sustain": 0.2222841172051565,
+        "Release": 0.16744169407970444
+      }
+    },
+    {
+      "trial": 12,
+      "slot": "a",
+      "arm": "muq_audio-Transformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 1,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.3410189257130857,
+        "Pan": 0.29412699071176907,
+        "Unison detune": 0.23495839263366003,
+        "Filter cutoff": 0.10477447483257318,
+        "Filter resonance": 0.3963269918264628,
+        "Attack": 0.29288128008137293,
+        "Decay": 0.17830182336988598,
+        "Sustain": 0.3029103092099791,
+        "Release": 0.3896907224152273
+      }
+    },
+    {
+      "trial": 12,
+      "slot": "b",
+      "arm": "same_l-MLP",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 1,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.4222392843232389,
+        "Pan": 0.006552759087165794,
+        "Unison detune": 0.14699946071074743,
+        "Filter cutoff": 0.004438087609252683,
+        "Filter resonance": 0.49437472513334757,
+        "Attack": 0.4482837020326669,
+        "Decay": 0.05607275389852673,
+        "Sustain": 0.3094056657697325,
+        "Release": 0.29418363709189355
+      }
+    },
+    {
+      "trial": 12,
+      "slot": "c",
+      "arm": "vital_jepa_v7-Conformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 1,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.452270667360806,
+        "Pan": 0.3174149426580276,
+        "Unison detune": 0.2723127427236869,
+        "Filter cutoff": 0.04033711579128241,
+        "Filter resonance": 0.49000934055464274,
+        "Attack": 0.24845468987713404,
+        "Decay": 0.08882216834249645,
+        "Sustain": 0.47841815270439436,
+        "Release": 0.2687627925369924
+      }
+    },
+    {
+      "trial": 13,
+      "slot": "a",
+      "arm": "vital_jepa_v7-MLP",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 1,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.37126940689905363,
+        "Pan": 0.22667220352429307,
+        "Unison detune": 0.32678687126949246,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.2157860742280916,
+        "Decay": 0.1972069056780824,
+        "Sustain": 0.31378319902452867,
+        "Release": 0.3240165818743038
+      }
+    },
+    {
+      "trial": 13,
+      "slot": "b",
+      "arm": "same_s-Transformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 1,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.2279211600862332,
+        "Pan": 0.004711775796233053,
+        "Unison detune": 0.41930502207591946,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.4549825535486177,
+        "Decay": 0.22227754314260573,
+        "Sustain": 0.2511014346602861,
+        "Release": 0.3877746273092556
+      }
+    },
+    {
+      "trial": 13,
+      "slot": "c",
+      "arm": "same_l-Transformer",
+      "usable": true,
+      "closest": true,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.3498253246389218,
+        "Pan": 0.10027083636981093,
+        "Unison detune": 0.4137518957407754,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.35547170502643144,
+        "Decay": 0.14598443229513258,
+        "Sustain": 0.17550864858660142,
+        "Release": 0.3822221864275265
+      }
+    },
+    {
+      "trial": 14,
+      "slot": "a",
+      "arm": "cir_ast-Conformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.10793032005343128,
+        "Pan": 0.07254202370254537,
+        "Unison detune": 0.08136775079419822,
+        "Filter cutoff": 0.01588184912228896,
+        "Filter resonance": 0.29398043357614223,
+        "Attack": 0.3461152256713894,
+        "Decay": 0.3934075567521501,
+        "Sustain": 0.08876303882543835,
+        "Release": 0.0948730118886355
+      }
+    },
+    {
+      "trial": 14,
+      "slot": "b",
+      "arm": "clap_music-Conformer",
+      "usable": true,
+      "closest": true,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.03587649509396862,
+        "Pan": 0.14652894143669148,
+        "Unison detune": 0.034803760380055615,
+        "Filter cutoff": 0.039934312594178456,
+        "Filter resonance": 0.07643808328393642,
+        "Attack": 0.049171173690417125,
+        "Decay": 0.2970437738694597,
+        "Sustain": 0.1244764730447987,
+        "Release": 0.0667783535703298
+      }
+    },
+    {
+      "trial": 14,
+      "slot": "c",
+      "arm": "beats_iter3_plus-Conformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.0864608709522755,
+        "Pan": 0.054044258638305864,
+        "Unison detune": 0.07234534356048317,
+        "Filter cutoff": 0.18241159837221788,
+        "Filter resonance": 0.13263974987748806,
+        "Attack": 0.04330524217949183,
+        "Decay": 0.4938555094994951,
+        "Sustain": 0.08350376338903698,
+        "Release": 0.08895889002240931
+      }
+    },
+    {
+      "trial": 15,
+      "slot": "a",
+      "arm": "cir_ast-MLP",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.49129909123318016,
+        "Pan": 0.3211960740905698,
+        "Unison detune": 0.37659364682915153,
+        "Filter cutoff": 0.1319805637625956,
+        "Filter resonance": 0.1196622380000032,
+        "Attack": 0.019737184480488112,
+        "Decay": 0.5895542740267058,
+        "Sustain": 0.44385268679227363,
+        "Release": 0.3013744211968924
+      }
+    },
+    {
+      "trial": 15,
+      "slot": "b",
+      "arm": "same_l-Transformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.44342675651447594,
+        "Pan": 0.25054877480086646,
+        "Unison detune": null,
+        "Filter cutoff": 0.10755230045597786,
+        "Filter resonance": 0.2467037864905275,
+        "Attack": 0.25232183889979143,
+        "Decay": 0.440209025089099,
+        "Sustain": 0.46864523878659736,
+        "Release": 0.4286545372781302
+      }
+    },
+    {
+      "trial": 15,
+      "slot": "c",
+      "arm": "same_s-Conformer",
+      "usable": true,
+      "closest": true,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.4151462897195083,
+        "Pan": 0.34164884170111975,
+        "Unison detune": 0.26286795479538383,
+        "Filter cutoff": 0.05329348451178306,
+        "Filter resonance": 0.23183189117726455,
+        "Attack": 0.166564106508434,
+        "Decay": 0.42476015681441026,
+        "Sustain": 0.43926703324880134,
+        "Release": 0.43732063539595856
+      }
+    },
+    {
+      "trial": 16,
+      "slot": "a",
+      "arm": "clap_music-MLP",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.18509677322544604,
+        "Pan": 0.15985890721254437,
+        "Unison detune": 0.11195321193111984,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.036491381824546365,
+        "Decay": 0.22073382127931673,
+        "Sustain": 0.004931120518889109,
+        "Release": 0.1390021379357126
+      }
+    },
+    {
+      "trial": 16,
+      "slot": "b",
+      "arm": "clap_music-Conformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.2389059242788747,
+        "Pan": 0.17681946848802654,
+        "Unison detune": 0.12084378114117234,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.09680705040746262,
+        "Decay": 0.3101875184839066,
+        "Sustain": 0.08311876809195073,
+        "Release": 0.07533972815330292
+      }
+    },
+    {
+      "trial": 16,
+      "slot": "c",
+      "arm": "same_s-Transformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.4697360572401479,
+        "Pan": 0.09597304965085895,
+        "Unison detune": 0.6152338366783962,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.42007272213750413,
+        "Decay": 0.3245600758855637,
+        "Sustain": 0.26023256933287175,
+        "Release": 0.025207466327593075
+      }
+    },
+    {
+      "trial": 17,
+      "slot": "a",
+      "arm": "clap_music-Conformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.04802750521597898,
+        "Pan": 0.26635510674304064,
+        "Unison detune": null,
+        "Filter cutoff": 0.09764493427565413,
+        "Filter resonance": 0.16449214372635024,
+        "Attack": 0.37479002285607277,
+        "Decay": 0.10266498808587687,
+        "Sustain": 0.05227245800843339,
+        "Release": 0.15805102893674705
+      }
+    },
+    {
+      "trial": 17,
+      "slot": "b",
+      "arm": "same_l-Conformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.1986746090024475,
+        "Pan": 0.033573513714608594,
+        "Unison detune": null,
+        "Filter cutoff": 0.10270304403593855,
+        "Filter resonance": 0.15590815100669997,
+        "Attack": 0.46247113752968727,
+        "Decay": 0.06918369646345479,
+        "Sustain": 0.3504968691552629,
+        "Release": 0.296776786535624
+      }
+    },
+    {
+      "trial": 17,
+      "slot": "c",
+      "arm": "clap_music-MLP",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.005872796240472433,
+        "Pan": 0.2998850142080217,
+        "Unison detune": null,
+        "Filter cutoff": 0.11099673233321028,
+        "Filter resonance": 0.3163899019718184,
+        "Attack": 0.3130744497836393,
+        "Decay": 0.08484597091401713,
+        "Sustain": 0.07218943946709733,
+        "Release": 0.07762517043912742
+      }
+    },
+    {
+      "trial": 18,
+      "slot": "a",
+      "arm": "clap_music-MLP",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.2693462420774405,
+        "Pan": 0.25824886264019065,
+        "Unison detune": 0.11000675658492653,
+        "Filter cutoff": 0.04427153040266851,
+        "Filter resonance": 0.31880660496096,
+        "Attack": 0.30819932396982597,
+        "Decay": 0.20697099498841942,
+        "Sustain": 0.31139680940161096,
+        "Release": 0.03483055395712775
+      }
+    },
+    {
+      "trial": 18,
+      "slot": "b",
+      "arm": "clap_music-Conformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.2883741904569571,
+        "Pan": 0.19907623233013205,
+        "Unison detune": 0.11687440375594704,
+        "Filter cutoff": 0.04926842619276861,
+        "Filter resonance": 0.21695502243379938,
+        "Attack": 0.3132249790010302,
+        "Decay": 0.2677948229703683,
+        "Sustain": 0.2523386796141659,
+        "Release": 0.08081064982047004
+      }
+    },
+    {
+      "trial": 18,
+      "slot": "c",
+      "arm": "same_l-Transformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.42017496121653963,
+        "Pan": 0.024871405975151584,
+        "Unison detune": 0.45119491915015786,
+        "Filter cutoff": 0.07469266484879633,
+        "Filter resonance": 0.34132175288538324,
+        "Attack": 0.4687094169435351,
+        "Decay": 0.07700643471810997,
+        "Sustain": 0.31794402200231897,
+        "Release": 0.41428588194479865
+      }
+    },
+    {
+      "trial": 19,
+      "slot": "a",
+      "arm": "same_s-Conformer",
+      "usable": true,
+      "closest": true,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.19408560594967972,
+        "Pan": 0.2942107799956982,
+        "Unison detune": 0.259986284612578,
+        "Filter cutoff": 0.020518483590212244,
+        "Filter resonance": 0.033135728343074766,
+        "Attack": 0.1663991747101633,
+        "Decay": 0.13536647424837778,
+        "Sustain": 0.06262799112684858,
+        "Release": 0.43270007545288514
+      }
+    },
+    {
+      "trial": 19,
+      "slot": "b",
+      "arm": "cir_ast-Transformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.37594343027524124,
+        "Pan": 0.505843866200227,
+        "Unison detune": 0.14972356283561572,
+        "Filter cutoff": 0.11735622025641479,
+        "Filter resonance": 0.1852023465471916,
+        "Attack": 0.1491659345427664,
+        "Decay": 0.048229907609431244,
+        "Sustain": 0.2890577515829338,
+        "Release": 0.23243878061111878
+      }
+    },
+    {
+      "trial": 19,
+      "slot": "c",
+      "arm": "same_s-Transformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.16823954185895096,
+        "Pan": 0.5238177660415356,
+        "Unison detune": 0.3495081993331133,
+        "Filter cutoff": 0.20788917876395263,
+        "Filter resonance": 0.03724803160006329,
+        "Attack": 0.06769185640419406,
+        "Decay": 0.09032020435473154,
+        "Sustain": 0.008978287292646048,
+        "Release": 0.4385925310307355
+      }
+    },
+    {
+      "trial": 20,
+      "slot": "a",
+      "arm": "cir_ast-Transformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.18663102230375728,
+        "Pan": 0.35838834310880796,
+        "Unison detune": 0.13632737220407187,
+        "Filter cutoff": 0.11290716465616601,
+        "Filter resonance": 0.4145278902002443,
+        "Attack": 0.05924688865760319,
+        "Decay": 0.3411752132508029,
+        "Sustain": 0.08948164336725539,
+        "Release": 0.12304823638202944
+      }
+    },
+    {
+      "trial": 20,
+      "slot": "b",
+      "arm": "clap_music-MLP",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.267642258017716,
+        "Pan": 0.4818463411461462,
+        "Unison detune": 0.04623513044000327,
+        "Filter cutoff": 0.01277709666585547,
+        "Filter resonance": 0.4213284225412477,
+        "Attack": 0.014450481434855389,
+        "Decay": 0.4359306243988742,
+        "Sustain": 0.2716253613714821,
+        "Release": 0.16053681613209048
+      }
+    },
+    {
+      "trial": 20,
+      "slot": "c",
+      "arm": "same_s-Conformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.16563743194883784,
+        "Pan": 0.05909053350797788,
+        "Unison detune": 0.0317711693155831,
+        "Filter cutoff": 0.029045336805824218,
+        "Filter resonance": 0.31252535891018995,
+        "Attack": 0.3074855714044904,
+        "Decay": 0.5159953383537997,
+        "Sustain": 0.18911283366724319,
+        "Release": 0.4300907904029111
+      }
+    },
+    {
+      "trial": 21,
+      "slot": "a",
+      "arm": "same_l-Transformer",
+      "usable": false,
+      "closest": true,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.04606329757204808,
+        "Pan": 0.12922139128137078,
+        "Unison detune": 0.4228340111663893,
+        "Filter cutoff": 0.11098407215200767,
+        "Filter resonance": 0.2621261182837824,
+        "Attack": 0.3516627470550543,
+        "Decay": 0.14380362352012,
+        "Sustain": 0.17139010491944717,
+        "Release": 0.43650211783351156
+      }
+    },
+    {
+      "trial": 21,
+      "slot": "b",
+      "arm": "same_l-MLP",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.022493249592868914,
+        "Pan": 0.3911152001230761,
+        "Unison detune": 0.23136681541710646,
+        "Filter cutoff": 0.25246922678076134,
+        "Filter resonance": 0.3600406352095942,
+        "Attack": 0.5380993107852942,
+        "Decay": 0.1923255594599088,
+        "Sustain": 0.2174212223587172,
+        "Release": 0.42082770558299276
+      }
+    },
+    {
+      "trial": 21,
+      "slot": "c",
+      "arm": "vital_jepa_v7-MLP",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.036979234633533586,
+        "Pan": 0.4499521370737597,
+        "Unison detune": 0.5007510207584456,
+        "Filter cutoff": 0.2170783728989254,
+        "Filter resonance": 0.3322770896964411,
+        "Attack": 0.2330813626346594,
+        "Decay": 0.03754883726714453,
+        "Sustain": 0.20210369291879104,
+        "Release": 0.4249711820691988
+      }
+    },
+    {
+      "trial": 22,
+      "slot": "a",
+      "arm": "same_l-Conformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.10002573866190534,
+        "Pan": 0.05150829841304749,
+        "Unison detune": 0.07654219076820734,
+        "Filter cutoff": 0.0391940893340732,
+        "Filter resonance": 0.28777946915025787,
+        "Attack": 0.001192084458029985,
+        "Decay": 0.12731493280728667,
+        "Sustain": 0.25290306971778864,
+        "Release": 0.12986811851337876
+      }
+    },
+    {
+      "trial": 22,
+      "slot": "b",
+      "arm": "clap_music-MLP",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.03209706682505231,
+        "Pan": 0.07987802316356629,
+        "Unison detune": 0.06748343215175989,
+        "Filter cutoff": 0.2555943308662747,
+        "Filter resonance": 0.14793439592714386,
+        "Attack": 0.08188354125276875,
+        "Decay": 0.15487695501645415,
+        "Sustain": 0.03511645959129328,
+        "Release": 0.03714111303165879
+      }
+    },
+    {
+      "trial": 22,
+      "slot": "c",
+      "arm": "same_l-Transformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.0641080989295445,
+        "Pan": 0.15386391590427428,
+        "Unison detune": 0.11792273030468348,
+        "Filter cutoff": 0.015778523843350545,
+        "Filter resonance": 0.24202855314607696,
+        "Attack": 0.055892757084525346,
+        "Decay": 0.12509185837109893,
+        "Sustain": 0.19164892600288386,
+        "Release": 0.1016596243269774
+      }
+    },
+    {
+      "trial": 23,
+      "slot": "a",
+      "arm": "cir_ast-Transformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 0,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.20218430079559957,
+        "Pan": 0.12405956726840273,
+        "Unison detune": 0.17109368172752315,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.25587257871889724,
+        "Decay": 0.1595085224512277,
+        "Sustain": 0.28134699941953867,
+        "Release": 0.2644731728463653
+      }
+    },
+    {
+      "trial": 23,
+      "slot": "b",
+      "arm": "clap_music-Conformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.14327235139946615,
+        "Pan": 0.04164514880946413,
+        "Unison detune": 0.01679386767280644,
+        "Filter cutoff": 0.17978200700130986,
+        "Filter resonance": 0.2730942675154071,
+        "Attack": 0.09452936182284011,
+        "Decay": 0.27132290214330534,
+        "Sustain": 0.08729925037702768,
+        "Release": 0.07169717085652383
+      }
+    },
+    {
+      "trial": 23,
+      "slot": "c",
+      "arm": "beats_iter3_plus-Conformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 0,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.14949507631401693,
+        "Pan": 0.09231279235652223,
+        "Unison detune": 0.1783540639029687,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.35748979578280105,
+        "Decay": 0.24079119771749358,
+        "Sustain": 0.26572497965177744,
+        "Release": 0.5507405428319457
+      }
+    },
+    {
+      "trial": 24,
+      "slot": "a",
+      "arm": "same_l-Conformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.10170175886883637,
+        "Pan": 0.05688603591257424,
+        "Unison detune": null,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.24644869379658885,
+        "Decay": 0.3005807939349371,
+        "Sustain": 0.3190422794331794,
+        "Release": 0.4984759602783574
+      }
+    },
+    {
+      "trial": 24,
+      "slot": "b",
+      "arm": "clap_music-MLP",
+      "usable": true,
+      "closest": true,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.09452261782421967,
+        "Pan": 0.3855638838940272,
+        "Unison detune": null,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.05847686715464406,
+        "Decay": 0.02610319288360652,
+        "Sustain": 0.14363010139362864,
+        "Release": 0.016642435276354672
+      }
+    },
+    {
+      "trial": 24,
+      "slot": "c",
+      "arm": "same_l-MLP",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.13066228485836884,
+        "Pan": 0.12780574333006234,
+        "Unison detune": null,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.24291181378026194,
+        "Decay": 0.23528944881546077,
+        "Sustain": 0.36537714214222483,
+        "Release": 0.4311648521660222
+      }
+    },
+    {
+      "trial": 25,
+      "slot": "a",
+      "arm": "clap_music-MLP",
+      "usable": true,
+      "closest": true,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.17268424358424406,
+        "Pan": 0.4741656363778841,
+        "Unison detune": 0.01677880701468848,
+        "Filter cutoff": 0.07440346116441032,
+        "Filter resonance": 0.20497197280497204,
+        "Attack": 0.013505190437344772,
+        "Decay": 0.029588289006361346,
+        "Sustain": 0.0012144517842539448,
+        "Release": 0.3366411871644739
+      }
+    },
+    {
+      "trial": 25,
+      "slot": "b",
+      "arm": "encodec_24khz-Transformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.13177563872393827,
+        "Pan": 0.5053702176385653,
+        "Unison detune": 0.12172635379387475,
+        "Filter cutoff": 0.2554423027695968,
+        "Filter resonance": 0.2891811765250648,
+        "Attack": 0.23130047303965495,
+        "Decay": 0.05758423302949367,
+        "Sustain": 0.15811488807761587,
+        "Release": 0.5164129383298639
+      }
+    },
+    {
+      "trial": 25,
+      "slot": "c",
+      "arm": "clap_music-Conformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 1,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.16512744751033048,
+        "Pan": 0.5047537267976534,
+        "Unison detune": 0.06405739006446265,
+        "Filter cutoff": 0.006030667668755263,
+        "Filter resonance": 0.24132508407206188,
+        "Attack": 0.09441389160821034,
+        "Decay": 0.12813971136392055,
+        "Sustain": 0.015218518977998863,
+        "Release": 0.35038774678437745
+      }
+    },
+    {
+      "trial": 26,
+      "slot": "a",
+      "arm": "same_l-Conformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.3607086988418696,
+        "Pan": 0.22371123558994732,
+        "Unison detune": null,
+        "Filter cutoff": 0.20308368283914935,
+        "Filter resonance": 0.21155795405199063,
+        "Attack": 0.4805041713041127,
+        "Decay": 0.3935110047758582,
+        "Sustain": 0.3258964111934358,
+        "Release": 0.31761661993158774
+      }
+    },
+    {
+      "trial": 26,
+      "slot": "b",
+      "arm": "encodec_24khz-MLP",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.20088709911996105,
+        "Pan": 0.566521389551129,
+        "Unison detune": null,
+        "Filter cutoff": 0.23967610675501239,
+        "Filter resonance": 0.1655384595184518,
+        "Attack": 0.41963242118776445,
+        "Decay": 0.4404235557020667,
+        "Sustain": 0.4431634237895662,
+        "Release": 0.3632259749044271
+      }
+    },
+    {
+      "trial": 26,
+      "slot": "c",
+      "arm": "clap_music-Conformer",
+      "usable": true,
+      "closest": true,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.0011253801853062795,
+        "Pan": 0.5348941517543455,
+        "Unison detune": null,
+        "Filter cutoff": 0.0357183702628554,
+        "Filter resonance": 0.3197580272941781,
+        "Attack": 0.1204532248300374,
+        "Decay": 0.41272652897248296,
+        "Sustain": 0.39183345342976394,
+        "Release": 0.251447536813149
+      }
+    },
+    {
+      "trial": 27,
+      "slot": "a",
+      "arm": "beats_iter3_plus-Transformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.33569482029406317,
+        "Pan": 0.08484533588763488,
+        "Unison detune": 0.05978205161075678,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.2886733813154745,
+        "Decay": 0.19064964384413052,
+        "Sustain": 0.4066864719361567,
+        "Release": 0.4181253837547315
+      }
+    },
+    {
+      "trial": 27,
+      "slot": "b",
+      "arm": "clap_music-Conformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.30370664657084234,
+        "Pan": 0.18324378292437804,
+        "Unison detune": 0.21539945049304876,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.09916841517568109,
+        "Decay": 0.10996030301428128,
+        "Sustain": 0.4059738984078669,
+        "Release": 0.44792496432876716
+      }
+    },
+    {
+      "trial": 27,
+      "slot": "c",
+      "arm": "same_s-Conformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 1,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.37629002393213995,
+        "Pan": 0.1025750056969763,
+        "Unison detune": 0.15133798761386785,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.433185528026824,
+        "Decay": 0.3738353106436758,
+        "Sustain": 0.3923354616135859,
+        "Release": 0.40679507722473274
+      }
+    },
+    {
+      "trial": 28,
+      "slot": "a",
+      "arm": "clap_music-Conformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.09639451764010243,
+        "Pan": 0.13351433089286247,
+        "Unison detune": 0.20456263689027165,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.11081307415747155,
+        "Decay": 0.12848392082776494,
+        "Sustain": 0.13366589693441033,
+        "Release": 0.32778353733062005
+      }
+    },
+    {
+      "trial": 28,
+      "slot": "b",
+      "arm": "same_l-MLP",
+      "usable": true,
+      "closest": true,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.14821139834307484,
+        "Pan": 0.32335238268882194,
+        "Unison detune": 0.2016645994566474,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.09066174144959938,
+        "Decay": 0.30454996182050176,
+        "Sustain": 0.4455980434836352,
+        "Release": 0.3004056934738085
+      }
+    },
+    {
+      "trial": 28,
+      "slot": "c",
+      "arm": "clap_music-MLP",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.05478788278483204,
+        "Pan": 0.19064538291007438,
+        "Unison detune": 0.2823164787672553,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.16374989633345116,
+        "Decay": 0.033432214990515186,
+        "Sustain": 0.13015823809518456,
+        "Release": 0.2777629320049212
+      }
+    },
+    {
+      "trial": 29,
+      "slot": "a",
+      "arm": "beats_iter3_plus-Conformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.2418623092024519,
+        "Pan": 0.1867418796142979,
+        "Unison detune": null,
+        "Filter cutoff": 0.44182762273898046,
+        "Filter resonance": 0.05556413893844303,
+        "Attack": 0.06067145394243245,
+        "Decay": 0.4466742283503403,
+        "Sustain": 0.2904668124555799,
+        "Release": 0.130552373387555
+      }
+    },
+    {
+      "trial": 29,
+      "slot": "b",
+      "arm": "clap_music-Conformer",
+      "usable": true,
+      "closest": true,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.008906689509649457,
+        "Pan": 0.18358760181278422,
+        "Unison detune": null,
+        "Filter cutoff": 0.025244744929171392,
+        "Filter resonance": 0.1343816853060883,
+        "Attack": 0.04385965539060588,
+        "Decay": 0.3079154497782578,
+        "Sustain": 0.3854754241346571,
+        "Release": 0.45158352658961187
+      }
+    },
+    {
+      "trial": 29,
+      "slot": "c",
+      "arm": "clap_music-MLP",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.008900674954156695,
+        "Pan": 0.16151039901584818,
+        "Unison detune": null,
+        "Filter cutoff": 0.05089193352808874,
+        "Filter resonance": 0.09859493737365421,
+        "Attack": 0.049663370122089434,
+        "Decay": 0.4040631956259598,
+        "Sustain": 0.5329626323818418,
+        "Release": 0.25820501849863897
+      }
+    },
+    {
+      "trial": 30,
+      "slot": "a",
+      "arm": "clap_music-Conformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.347613293564085,
+        "Pan": 0.4581119176580619,
+        "Unison detune": 0.05080697454400496,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.06289488078222882,
+        "Decay": 0.08985754078091435,
+        "Sustain": 0.03073804268803615,
+        "Release": 0.020755861025476885
+      }
+    },
+    {
+      "trial": 30,
+      "slot": "b",
+      "arm": "same_s-Transformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.48732699815011404,
+        "Pan": 0.04986477462789529,
+        "Unison detune": 0.16804174847789244,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.3462111652003349,
+        "Decay": 0.16926189487637333,
+        "Sustain": 0.0819471348282339,
+        "Release": 0.22187378622946696
+      }
+    },
+    {
+      "trial": 30,
+      "slot": "c",
+      "arm": "clap_music-MLP",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.348154384529356,
+        "Pan": 0.39939702121755594,
+        "Unison detune": 0.11084678538032011,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.13044571877585065,
+        "Decay": 0.10201253717602543,
+        "Sustain": 0.009393466616010482,
+        "Release": 0.04207589842734294
+      }
+    },
+    {
+      "trial": 31,
+      "slot": "a",
+      "arm": "clap_music-MLP",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.1808022962914747,
+        "Pan": 0.08713741948714104,
+        "Unison detune": 0.2300632472062466,
+        "Filter cutoff": 0.14884316582583523,
+        "Filter resonance": 0.2104010320719134,
+        "Attack": 0.018405734324787426,
+        "Decay": 0.39468645382635703,
+        "Sustain": 0.2639425156972752,
+        "Release": 0.19760688809222637
+      }
+    },
+    {
+      "trial": 31,
+      "slot": "b",
+      "arm": "vital_jepa_v7-MLP",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 1,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.23173085917103708,
+        "Pan": 0.1446788792859539,
+        "Unison detune": null,
+        "Filter cutoff": 0.22484109957121945,
+        "Filter resonance": 0.41577378283103816,
+        "Attack": 0.17624843003783064,
+        "Decay": 0.39929281998388877,
+        "Sustain": 0.13127437814692122,
+        "Release": 0.04036331506901325
+      }
+    },
+    {
+      "trial": 31,
+      "slot": "c",
+      "arm": "same_s-Transformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 1,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.20172057617772043,
+        "Pan": 0.3110226874600872,
+        "Unison detune": null,
+        "Filter cutoff": 0.18558796901606656,
+        "Filter resonance": 0.4297458566244494,
+        "Attack": 0.42046141507658796,
+        "Decay": 0.24589555788748374,
+        "Sustain": 0.2856151817701207,
+        "Release": 0.18003285261326374
+      }
+    },
+    {
+      "trial": 32,
+      "slot": "a",
+      "arm": "same_l-Transformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 2,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.49671044374380324,
+        "Pan": 0.01271132639075856,
+        "Unison detune": 0.47878199726298476,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.3740575941154981,
+        "Decay": 0.5240371129423653,
+        "Sustain": 0.23053742938080468,
+        "Release": 0.4525792662197671
+      }
+    },
+    {
+      "trial": 32,
+      "slot": "b",
+      "arm": "clap_music-MLP",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.3187868239966414,
+        "Pan": 0.4445716936287727,
+        "Unison detune": 0.37863078623965407,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.2231791945049787,
+        "Decay": 0.2549663386255776,
+        "Sustain": 0.10948707156220117,
+        "Release": 0.028439874588879088
+      }
+    },
+    {
+      "trial": 32,
+      "slot": "c",
+      "arm": "clap_music-Conformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.33432447338972304,
+        "Pan": 0.30833913871620555,
+        "Unison detune": 0.3662768891449275,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.3098214300224805,
+        "Decay": 0.1941600940138375,
+        "Sustain": 0.033504143286139154,
+        "Release": 0.011877414598496894
+      }
+    },
+    {
+      "trial": 33,
+      "slot": "a",
+      "arm": "same_l-Conformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 1,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.3670060702698439,
+        "Pan": 0.027644829813572636,
+        "Unison detune": 0.15719031155156693,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.07623083070828607,
+        "Decay": 0.39534807003719996,
+        "Sustain": 0.2199081659476032,
+        "Release": 0.2997424108954043
+      }
+    },
+    {
+      "trial": 33,
+      "slot": "b",
+      "arm": "clap_music-Conformer",
+      "usable": true,
+      "closest": true,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.34511632408072646,
+        "Pan": 0.4395176302751572,
+        "Unison detune": 0.14935621976899704,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.04402756019518683,
+        "Decay": 0.2249078134415884,
+        "Sustain": 0.18631134627659418,
+        "Release": 0.0556175457267194
+      }
+    },
+    {
+      "trial": 33,
+      "slot": "c",
+      "arm": "same_l-MLP",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 1,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.28047642792632277,
+        "Pan": 0.02049692160281824,
+        "Unison detune": 0.16333140790509781,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.021882928171893856,
+        "Decay": 0.47076454557163905,
+        "Sustain": 0.12384648920695684,
+        "Release": 0.2694251639814944
+      }
+    },
+    {
+      "trial": 34,
+      "slot": "a",
+      "arm": "same_s-Transformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.22063754204315922,
+        "Pan": 0.17161091301173836,
+        "Unison detune": null,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.29247101568110945,
+        "Decay": 0.4048888786895951,
+        "Sustain": 0.2515342947836715,
+        "Release": 0.5012950375060591
+      }
+    },
+    {
+      "trial": 34,
+      "slot": "b",
+      "arm": "encodec_24khz-Transformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 0,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.3533587277273633,
+        "Pan": 0.33137821290225655,
+        "Unison detune": null,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.27698525213130476,
+        "Decay": 0.32443721138078774,
+        "Sustain": 0.3498566564913589,
+        "Release": 0.4415915086249861
+      }
+    },
+    {
+      "trial": 34,
+      "slot": "c",
+      "arm": "vital_jepa_v7-MLP",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.1984149933199384,
+        "Pan": 0.3021584663125959,
+        "Unison detune": null,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.186439001787982,
+        "Decay": 0.45837135158617104,
+        "Sustain": 0.3348385211821395,
+        "Release": 0.32568822049899426
+      }
+    },
+    {
+      "trial": 35,
+      "slot": "a",
+      "arm": "clap_music-MLP",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.014896341186213413,
+        "Pan": 0.10890303423285674,
+        "Unison detune": null,
+        "Filter cutoff": 0.06732318493744083,
+        "Filter resonance": 0.24335379672651203,
+        "Attack": 0.05870343262862021,
+        "Decay": 0.051055572755873246,
+        "Sustain": 0.2909885046745808,
+        "Release": 0.01604672080148184
+      }
+    },
+    {
+      "trial": 35,
+      "slot": "b",
+      "arm": "clap_music-Transformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.03275925717895023,
+        "Pan": 0.18464006354689788,
+        "Unison detune": null,
+        "Filter cutoff": 0.11580125185867496,
+        "Filter resonance": 0.37056411576871784,
+        "Attack": 0.11415464694212729,
+        "Decay": 0.08761794102960829,
+        "Sustain": 0.6379285452629597,
+        "Release": 0.13263809239734137
+      }
+    },
+    {
+      "trial": 35,
+      "slot": "c",
+      "arm": "muq_audio-Conformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.031563065428090176,
+        "Pan": 0.10723815729499053,
+        "Unison detune": null,
+        "Filter cutoff": 0.28374417927841,
+        "Filter resonance": 0.39010672045354755,
+        "Attack": 0.11675437276650613,
+        "Decay": 0.2413906378822923,
+        "Sustain": 0.40317875125661207,
+        "Release": 0.007713902054915067
+      }
+    },
+    {
+      "trial": 36,
+      "slot": "a",
+      "arm": "clap_music-MLP",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 0,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.275311958582092,
+        "Pan": 0.2006244274465231,
+        "Unison detune": null,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.04953337790456469,
+        "Decay": 0.02719663517835158,
+        "Sustain": 0.19345322756961714,
+        "Release": 0.05122468415296888
+      }
+    },
+    {
+      "trial": 36,
+      "slot": "b",
+      "arm": "encodec_24khz-MLP",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 0,
+      "target_unison": 0,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.1478558001825101,
+        "Pan": 0.21757724011818447,
+        "Unison detune": null,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.37402297141042407,
+        "Decay": 0.3243039144790413,
+        "Sustain": 0.3025224557419194,
+        "Release": 0.26554040070974017
+      }
+    },
+    {
+      "trial": 36,
+      "slot": "c",
+      "arm": "clap_music-Transformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 0,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.21232385614602634,
+        "Pan": 0.20389409984032192,
+        "Unison detune": null,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.09833658816304858,
+        "Decay": 0.04915611880185622,
+        "Sustain": 0.20432976393894087,
+        "Release": 0.10647458377874708
+      }
+    },
+    {
+      "trial": 37,
+      "slot": "a",
+      "arm": "clap_music-Transformer",
+      "usable": true,
+      "closest": true,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.46243336942989244,
+        "Pan": 0.4852920776743088,
+        "Unison detune": null,
+        "Filter cutoff": 0.05674751377416565,
+        "Filter resonance": 0.42921532662316364,
+        "Attack": 0.052652059463571765,
+        "Decay": 0.2499467479846561,
+        "Sustain": 0.02556511784820803,
+        "Release": 0.14739024870955109
+      }
+    },
+    {
+      "trial": 37,
+      "slot": "b",
+      "arm": "same_s-Transformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.4105644836743535,
+        "Pan": 0.7778425222772751,
+        "Unison detune": null,
+        "Filter cutoff": 0.4796881032617183,
+        "Filter resonance": 0.3036881831447701,
+        "Attack": 0.21305284056274965,
+        "Decay": 0.2533078539035404,
+        "Sustain": 0.5280839500305151,
+        "Release": 0.20316286153233887
+      }
+    },
+    {
+      "trial": 37,
+      "slot": "c",
+      "arm": "muq_audio-Transformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.35604804900485887,
+        "Pan": 0.5169579988855515,
+        "Unison detune": null,
+        "Filter cutoff": 0.2690073502690883,
+        "Filter resonance": 0.1566852179329018,
+        "Attack": 0.22506156715958192,
+        "Decay": 0.17406461116290928,
+        "Sustain": 0.3375985917922949,
+        "Release": 0.10500623053944946
+      }
+    },
+    {
+      "trial": 38,
+      "slot": "a",
+      "arm": "cir_ast-MLP",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.1383721210182538,
+        "Pan": 0.049122555533813395,
+        "Unison detune": null,
+        "Filter cutoff": 0.004215558483798398,
+        "Filter resonance": 0.35348801000506525,
+        "Attack": 0.02984218237679226,
+        "Decay": 0.6128335177020444,
+        "Sustain": 0.5390896045244143,
+        "Release": 0.09829409156822477
+      }
+    },
+    {
+      "trial": 38,
+      "slot": "b",
+      "arm": "muq_audio-MLP",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.2285668231666913,
+        "Pan": 0.03333459643499748,
+        "Unison detune": null,
+        "Filter cutoff": 0.1919160881493498,
+        "Filter resonance": 0.541938882903167,
+        "Attack": 0.0884682691307761,
+        "Decay": 0.4890734135226621,
+        "Sustain": 0.5018201910531924,
+        "Release": 0.07219928239368711
+      }
+    },
+    {
+      "trial": 38,
+      "slot": "c",
+      "arm": "clap_music-Conformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 0,
+      "predicted_unison": 0,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.23016395942577028,
+        "Pan": 0.14659403113500968,
+        "Unison detune": null,
+        "Filter cutoff": 0.03187265010138263,
+        "Filter resonance": 0.4653011081972802,
+        "Attack": 0.034664406755378074,
+        "Decay": 0.48383681765359776,
+        "Sustain": 0.6954886757409976,
+        "Release": 0.006354426191084728
+      }
+    },
+    {
+      "trial": 39,
+      "slot": "a",
+      "arm": "clap_music-MLP",
+      "usable": true,
+      "closest": true,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.037670491886453994,
+        "Pan": 0.12250906334583589,
+        "Unison detune": 0.13819217097336622,
+        "Filter cutoff": 0.04182290141022438,
+        "Filter resonance": 0.5549570530309592,
+        "Attack": 0.05352161453838977,
+        "Decay": 0.1889516081311745,
+        "Sustain": 0.19455312199895358,
+        "Release": 0.16029596961602077
+      }
+    },
+    {
+      "trial": 39,
+      "slot": "b",
+      "arm": "clap_music-Transformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.0412272202494911,
+        "Pan": 0.13882932172481843,
+        "Unison detune": 0.18099855792099806,
+        "Filter cutoff": 0.20671676699555153,
+        "Filter resonance": 0.529269537295333,
+        "Attack": 0.023710507882874876,
+        "Decay": 0.1401775445439858,
+        "Sustain": 0.09358535714452243,
+        "Release": 0.07524997628792629
+      }
+    },
+    {
+      "trial": 39,
+      "slot": "c",
+      "arm": "same_l-Transformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 1,
+      "predicted_filter_on": 1,
+      "target_unison": 1,
+      "predicted_unison": 1,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.12447744483979262,
+        "Pan": 0.09469834075634309,
+        "Unison detune": 0.1330106912893596,
+        "Filter cutoff": 0.17581384484207863,
+        "Filter resonance": 0.5176242202176963,
+        "Attack": 0.018060106767457396,
+        "Decay": 0.19382470507407612,
+        "Sustain": 0.2783679217845676,
+        "Release": 0.3886756662236105
+      }
+    },
+    {
+      "trial": 40,
+      "slot": "a",
+      "arm": "clap_music-Transformer",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.079956901031347,
+        "Pan": 0.0934001463960713,
+        "Unison detune": 0.03369129079753219,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.0386811939269569,
+        "Decay": 0.186270854947435,
+        "Sustain": 0.02998561894578189,
+        "Release": 0.11459373842951448
+      }
+    },
+    {
+      "trial": 40,
+      "slot": "b",
+      "arm": "same_l-Conformer",
+      "usable": false,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.1429308771666009,
+        "Pan": 0.03471735533961595,
+        "Unison detune": 0.086072508277238,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.2718815651923683,
+        "Decay": 0.275470815179216,
+        "Sustain": 0.32135109865980893,
+        "Release": 0.4568953008579889
+      }
+    },
+    {
+      "trial": 40,
+      "slot": "c",
+      "arm": "clap_music-MLP",
+      "usable": true,
+      "closest": false,
+      "target_filter_on": 0,
+      "predicted_filter_on": 0,
+      "target_unison": 2,
+      "predicted_unison": 2,
+      "absolute_errors_fraction_of_range": {
+        "Level": 0.049594628852991374,
+        "Pan": 0.07724394980183302,
+        "Unison detune": 0.008828196706116787,
+        "Filter cutoff": null,
+        "Filter resonance": null,
+        "Attack": 0.008185997864577521,
+        "Decay": 0.18777718353019868,
+        "Sustain": 0.0001994248660162068,
+        "Release": 0.11436125051256807
+      }
+    }
+  ]
+}

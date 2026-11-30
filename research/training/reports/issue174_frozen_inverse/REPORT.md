@@ -2,6 +2,8 @@
 
 **Advance CLAP + MLP to basic-model qualification.** It produced the lowest mean native Vital error on changed MIDI for both WAV and MP3 inputs among 24 trained arms. On clean input it reduced changed-MIDI MEL error by **30%** against training-only CLAP retrieval. CLAP + Conformer was close on both input formats and took about 2.6× as long to fit. SAME-L + Conformer had the best validation score and remains a candidate for independent confirmation.
 
+In a subsequent exploratory blind test, one listener marked **40 of 48 CLAP candidates usable**. Cutoff, attack and unison-detune errors were smaller on average among candidates marked usable. The uneven, rank-weighted sample and a single listener do not establish a model ranking or a cause; a balanced listening comparison is the next step.
+
 ## Which encoder and head recover the sound on changed MIDI?
 
 The primary comparison uses original-level **MEL-log1p**, a measure of the difference in log-compressed energy across mel bands. Lower is better. Each head predicts one patch from audio alone. Vital then plays that patch on the source MIDI and on a different performance to test whether the sound carries over.
@@ -21,6 +23,61 @@ On the same cases, the training-only CLAP retrieval baseline scored **0.00848** 
 | BEATs | MLP | 0.00803 | 0.00823 | +0.00212 [+0.00117, +0.00332] |
 | MuQ | Conformer | 0.00821 | 0.00722 | +0.00230 [+0.00140, +0.00331] |
 | EnCodec | MLP | 0.00849 | 0.00849 | +0.00258 [+0.00158, +0.00380] |
+
+## What did the listening test reveal?
+
+One listener rated **40 distinct held-out patch roots**, with three blind candidates per example (120 presentations). In 33 of 40 examples, at least one candidate was marked usable; in 7 none was marked usable. For the closest overall judgment, 20 examples had one selected candidate, 12 were ties and 8 had no close match. The two questions have different criteria, so a closest candidate need not be marked usable.
+
+![Counts of usable candidates and closest-overall judgments across 40 examples](listening-judgments.png)
+
+### How did the top-ranked models sound?
+
+The table shows CLAP and SAME model heads presented at least five times. **Usable** means the listener checked the candidate; **sole closest** means they chose it as the single closest of the three. These questions measure different things. A tie or “no close match” contributes no sole closest choice.
+
+| Model and head | Marked usable / shown | Sole closest / shown |
+| --- | ---: | ---: |
+| CLAP + MLP | 18 / 21 (86%) | 6 / 21 (29%) |
+| CLAP + Conformer | 15 / 20 (75%) | 5 / 20 (25%) |
+| SAME-L + Conformer | 4 / 10 (40%) | 0 / 10 (0%) |
+| SAME-L + Transformer | 4 / 9 (44%) | 2 / 9 (22%) |
+| CLAP + Transformer | 7 / 7 (100%) | 3 / 7 (43%) |
+| SAME-L + MLP | 3 / 5 (60%) | 1 / 5 (20%) |
+| SAME-S + Transformer | 2 / 9 (22%) | 1 / 9 (11%) |
+| SAME-S + Conformer | 3 / 5 (60%) | 2 / 5 (40%) |
+
+![Usability versus sole-closest choice for CLAP and SAME heads with five or more presentations](listening-clap-same-scatter.png)
+
+The scatter shows the usable rate on the horizontal axis and the sole-closest rate on the vertical axis; each label gives usable / shown followed by sole closest / shown. SAME-S + MLP is omitted because it appeared only once. Ties and no-close-match judgments do not count as sole closest choices. The CLAP heads were often usable in this sample. CLAP + Transformer has only seven presentations, so 7/7 should not be read as proof it is the best head. Models saw different cases, and counts reflect rank-weighted sampling rather than a balanced comparison.
+
+![Paired usability when CLAP MLP and another top model appeared on the same example](listening-top-models-paired.png)
+
+The matched subset is small: CLAP + MLP and CLAP + Conformer appeared together nine times, and both were usable in seven. CLAP + MLP and SAME-L + Conformer appeared together six times: only CLAP was usable in three, only SAME-L in one, and both in two. These paired counts are descriptive, not an independent confirmation.
+
+### Which controls differ among these models?
+
+Restricting the analysis to the eight CLAP and SAME heads in the scatter leaves **86 candidate presentations across 40 examples**: 56 marked usable and 30 not marked usable. Mean absolute errors are expressed as a percentage of each control's allowed range; counts at right reflect which controls were active for both target and prediction.
+
+![Control errors for selected CLAP and SAME heads](listening-selected-control-errors.png)
+
+Usable candidates had smaller mean errors for **attack** (14.2% versus 29.1%), **cutoff** (5.6% versus 15.8%), and **unison detune** (14.4% versus 24.8%). Resonance was similar (29.4% versus 28.1%). For examples containing both usable and unmarked candidates with an active cutoff, the usable candidate had the smaller cutoff error in **11 of 11 candidate pairs across nine examples**; for attack this held in **19 of 22 pairs across 16 examples**. Pairs within an example are not independent. The listener focused on timbre rather than pan, so pan is omitted from the charts.
+
+These are descriptive associations: models and patches differ between groups, the listener and sampling are not independent confirmations, and multiple controls change together. Detune comparisons exclude single-voice target or candidate patches; cutoff and resonance comparisons exclude filter-off targets or candidates. The level parameter is shown for completeness even though clips were loudness matched. The fixed filter response and single-listener limitations described below still apply.
+
+### All model combinations
+
+![Usable ratings for each encoder and head, with counts](listening-model-usability.png)
+
+Each dot is the fraction marked usable; the count at right is essential context. CLAP + MLP was marked usable in **18/21** presentations, CLAP + Conformer in **15/20**, and CLAP + Transformer in **7/7**. Three combinations were never drawn. The 24 combinations were sampled with weight 1 / their previously observed MEL rank, without replacement within an example. Models therefore saw different patches and MIDI, and many counts are too small for a useful comparison. Ties are not assigned to individual models. [Case-level judgments and candidate controls](listening-results.json)
+
+![Mean normalized control error for candidates marked usable and those not marked usable](listening-control-errors.png)
+
+The chart compares absolute control errors as a fraction of each control's allowed range. Candidates marked usable had lower average errors for **attack** (14.6% versus 26.0%), **filter cutoff** (5.8% versus 16.6%), and **unison detune** (14.6% versus 23.8%). Resonance errors showed little separation. Detune is counted only when both patches use unison; cutoff and resonance only when both filters are on. The active subsets differ and errors can covary, so these associations do not establish which control caused a listening judgment. Output level was individually loudness matched, making the level comparison a parameter diagnostic rather than a direct test of level perception.
+
+Filter on/off matched in **115/120** predictions; cutoff error is a more visible issue in this sample. The basic codec fixes the filter response to the init low-pass setting: this experiment does **not** compare high-pass against low-pass recovery. Nor does it establish general performance across varied synth patches: all models predict the same 11 basic controls from the fixed template.
+
+The first 11 ratings were collected on the earlier synthetic-MIDI packet; the remaining 29 used distinct train-source MIDI excerpts retained from the separate retrieval benchmark, rendered on held-out Issue 174 patches. The latter were cut to five seconds. All clips were loudness matched within examples, and a common gain per example maintained the peak ceiling; the listener rated timbre rather than original output level. The original validation and test each contain 24 distinct MIDI recipes but only four pitch patterns, including single and repeated notes. The new corpus-MIDI listening examples improve musical coverage but were selected after the listener noticed repetition and are not an independent confirmation.
+
+**Next:** run a balanced, paired comparison on common held-out patches and diverse performances, with more listening judgments per arm. Include controlled changes to cutoff, envelope and unison as well as other audible controls; test high-pass as a separate expanded-control experiment.
 
 ![All 24 WAV-input arms ranked by changed-MIDI MEL error with paired intervals against CLAP + MLP](heldout-native-mel.png)
 
@@ -50,7 +107,7 @@ CLAP + MLP rose from 0.00591 on WAV to 0.00606 on MP3. Its mean increase was 0.0
 
 ![Native Vital reconstruction loss on the 24 development roots, with selected checkpoints marked by rings](validation-native-mel.png)
 
-The paired 95% intervals resample roots within this test panel for one training seed. CLAP + MLP’s difference from CLAP + Conformer is −0.00008 [−0.00050, +0.00032]. The SAME-L + Conformer interval also spans zero against CLAP + MLP. Those comparisons leave room for meaningful differences on new data. The same test cases were reused across extensions. Blind usability, performance outside the authored basic vocabulary, and variation across training seeds remain unmeasured. Reuse CLAP + MLP as the reference for the next basic qualification on fresh roots and MIDI, with blinded judgments of whether each exported patch is usable with minor edits. [All checkpoint scores and paired intervals](metrics.json.gz)
+The paired 95% intervals resample roots within this test panel for one training seed. CLAP + MLP’s difference from CLAP + Conformer is −0.00008 [−0.00050, +0.00032]. The SAME-L + Conformer interval also spans zero against CLAP + MLP. Those comparisons leave room for meaningful differences on new data. The same test cases were reused across extensions. The listening results above are exploratory; independent blind usability, performance outside the authored basic vocabulary, and variation across training seeds remain unmeasured. Reuse CLAP + MLP as the reference for the next basic qualification on fresh roots and MIDI, with balanced blinded judgments of whether each exported patch is usable with minor edits. [All checkpoint scores and paired intervals](metrics.json.gz)
 
 ## Execution and reproducibility
 
@@ -91,6 +148,8 @@ All compared heads predict the same **11 controls with 14 outputs**. The stereo 
 | **Total** | **11 / 979** | **14** |
 
 ### Runners and evidence export
+
+The listening figures can be reproduced from the checked-in [anonymized judgments and control errors](listening-results.json) with `python research/training/reports/scripts/analyze_issue174_listening.py --from-export research/training/reports/issue174_frozen_inverse/listening-results.json --report <output-directory>`. The same runner can reconstruct that export from the local listening packet, source results and submitted judgments.
 
 Use the pinned Windows runtimes from [AGENTS.md](../../../../AGENTS.md#windows-startup). The [pilot runner](../scripts/run_issue174_inverse.py) uses the prior #172 cohort. The [offline dataset builder](../scripts/build_issue174_dataset.py) accepts the pilot output and pinned LAME executable. The [scaled run](../scripts/run_issue174_scaled.py) consumes that dataset. The [SAME](../scripts/run_issue174_same.py) and [BEATs, MuQ and EnCodec](../scripts/run_issue174_retrieval_extension.py) extensions train on the same manifest and reuse earlier case scores. Each script’s `--help` lists its local artifact arguments. SAME uses the [Issue 187 source checkout and patches](../issue187_pretrained_vital_surrogates/XPU_SETUP.md).
 
