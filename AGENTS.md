@@ -49,6 +49,14 @@ Follow the [Research Report Writing Guide](research/REPORT_WRITING_GUIDE.md) for
 
 When a report exists, include a direct, clickable link to it near the top of the PR description. Link to the version on the PR's branch or commit, not a potentially outdated version on the default branch. If there are multiple reports, link each relevant report.
 
+## Listening-test setup
+
+- Define what the listener is judging, the candidate models and their sampling probabilities before preparing the packet. Give every model a blind label and keep a private, reproducible answer key that maps each presentation to its patch, MIDI, model and processing. Report actual presentations per model, including models not drawn; rank-weighted random sampling is not a balanced head-to-head comparison.
+- Select diverse patches and musical performances from the available corpus. Inspect actual note patterns, rhythm, polyphony and pitch register; different MIDI IDs, transpositions or articulation labels alone do not establish different melodies. Record independent patch and MIDI counts and split provenance. Render the target and every candidate on the same performance and use the pinned Vital profile.
+- For timbre comparisons, follow [the listening guide](research/training/LISTENING.md): match integrated loudness per clip using constant gain, verify the match and true peaks, and keep a separate original-level condition if level accuracy matters. If the listener wants louder playback, apply the same additional gain to every clip within an example up to the shared -1 dBTP ceiling, with measurement margin. Do not use limiting or compression for timbre comparisons unless explicitly requested; acknowledge that equal LUFS can still sound unequal and that matching suppresses level differences.
+- Honor requested clip lengths and apply the same cut and any brief click-prevention fade to all clips in a comparison. Recheck loudness and peaks after editing. Give the listener a way to download partial judgments and preserve existing answers and completed examples when revising a packet. Use a new packet identity for changed audio or assignments; migrate answers only for examples whose identity is preserved, and retain the original packet.
+- Include the listener count, independent examples and performances, sample counts, sampling method, ties, exclusions and changes in listening conditions with any findings. Treat sparse, single-listener and adaptively selected results as exploratory. Analyze the controls and perceptual qualities the listener actually attended to; avoid causal conclusions from correlated control errors. Keep reproducible machine-readable judgments and processing evidence alongside the report, while keeping blind answer keys private until judgments are complete.
+
 ## Vital-control scope reporting
 
 Every training or model-comparison report must make the changeable Vital-control scope clear, but it must not displace the scientific results.
