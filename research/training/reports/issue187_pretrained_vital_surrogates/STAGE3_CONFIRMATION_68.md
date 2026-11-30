@@ -15,6 +15,21 @@ Lower native MEL-log1p means the playable patch's Vital render more closely matc
 
 The plot shows mean loss and median wall time. The vertical bars are the intervals for each arm's mean. The table below uses within-case differences.
 
+## Blind listening on 10 held-out examples
+
+Residual MLP + SAME-S produced the most patches the listener would use with minor edits. It was the only usable option on three examples. The direct MLP was the only usable option on one, both were usable on two, and none of the three candidates was usable on four.
+
+| Configuration | Usable | Chosen closest | Mean native MEL-log1p ↓ | Mean shared #185 loss ↓ |
+| --- | ---: | ---: | ---: | ---: |
+| Direct MLP | 3/10 | 2/10 | **0.00792** | **0.4887** |
+| Residual MLP + SAME-S | **5/10** | **4/10** | 0.00896 | 0.6142 |
+| Transformer + SAME-S | 0/10 | 1/10 | 0.00873 | 0.5185 |
+| No close match | — | 3/10 | — | — |
+
+The listener could mark multiple patches usable and choose the closest even if it still needed substantial work. Each metric's lowest-loss candidate agreed with the listener in five of the seven examples where the listener chose a candidate. Both metrics favored direct MLP on average on these same ten cases. The listening result supports trying Residual MLP + SAME-S as a source of editable starting patches. One listener rating ten cases gives limited evidence for changing the system default.
+
+The panel used seed 187 to draw two cases from each quintile of starting-patch MEL error. It covered ten distinct patch roots, ten distinct MIDI performances and all four MIDI styles, with no selection based on candidate results. The listener heard the target, the shared starting patch and three anonymized candidates in shuffled positions. All clips came from the existing Vital render cache and were checked against their receipts. One common playback gain per example preserved level differences between its five clips. The direct MLP used its 4,000-update checkpoint, and both SAME-S arms used their 6,000-update checkpoints. [Per-example judgments and shuffled assignments](STAGE3_CONFIRMATION_68_LISTENING.csv) · [Control scope](STAGE3_ARCHITECTURE_64.md#vital-control-scope)
+
 ## Decision rule
 
 Before rendering began, the confirmation plan set an acceptable mean native MEL-log1p penalty of **+0.0010** for Transformer + SAME-S versus the direct MLP, about 12% of the direct MLP's previous mean. The decision requires the upper bound of the 95% paired MEL interval to be at most +0.0010. A positive lower bound on the paired #185 penalty flags a quality concern on the second metric. Residual SAME-S is evaluated as a speed–quality trade-off using the timing distribution and individual quality regressions.

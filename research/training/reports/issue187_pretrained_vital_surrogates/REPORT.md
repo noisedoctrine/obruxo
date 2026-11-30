@@ -32,7 +32,9 @@ The fresh 16-case waveform-loss pilot gave mean native MEL-log1p of 0.01161 for 
 
 The five-way comparison retained those cases and added 48 held-out roots. The direct MLP scored 0.00831 mean native MEL. Transformer + SAME-S led the pretrained arms at 0.00921, with paired intervals spanning zero against direct on both quality metrics. Residual MLP + SAME-S had the shortest median search including target encoding at 0.232 s and higher mean MEL than the direct MLP. [64-case architecture comparison](STAGE3_ARCHITECTURE_64.md)
 
-The confirmation used 68 cases across 34 unused roots. Transformer + SAME-S beat residual SAME-S on mean MEL. Its paired MEL penalty versus direct was +0.00022, with an upper 95% bound of +0.00178 above the predeclared +0.0010 tolerance. Keep the direct MLP as the default and use Transformer + SAME-S as the pretrained accuracy candidate. Residual SAME-S remains the faster option, with larger quality regressions on some patches. [New-root confirmation](STAGE3_CONFIRMATION_68.md)
+The confirmation used 68 cases across 34 unused roots. Transformer + SAME-S beat residual SAME-S on mean MEL. Its paired MEL penalty versus direct was +0.00022, with an upper 95% bound of +0.00178 above the predeclared +0.0010 tolerance. Keep the direct MLP as the default based on measured reconstruction. Residual SAME-S was the fastest arm. [New-root confirmation](STAGE3_CONFIRMATION_68.md)
+
+In a blind listening check on ten of those cases, one listener marked Residual MLP + SAME-S usable with minor edits in five cases, direct MLP in three and Transformer + SAME-S in zero. Four cases had no usable candidate. Residual SAME-S is worth trying for editable starting patches. Collect more listening judgments before using spectral metrics alone to decide which pretrained arm to advance. [Blind listening results](STAGE3_CONFIRMATION_68.md#blind-listening-on-10-held-out-examples)
 
 ## Reports and evidence
 
@@ -46,4 +48,4 @@ The confirmation used 68 cases across 34 unused roots. Transformer + SAME-S beat
 - [Stage 3 — confirmation on 34 unused patch roots](STAGE3_CONFIRMATION_68.md)
 - [XPU setup](XPU_SETUP.md)
 
-Each stage links to its machine-readable metrics, uncertainty and supporting artifacts. The results use recorded validation panels and single-seed checkpoints. Independent listening ratings are unavailable.
+Each stage links to its machine-readable metrics, uncertainty and supporting artifacts. The results use recorded validation panels and single-seed checkpoints. The blind listening check reflects one listener's judgments.
