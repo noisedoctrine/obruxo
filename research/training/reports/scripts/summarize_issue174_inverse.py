@@ -32,7 +32,18 @@ def plot_transfer_comparison(out, summaries, *, filename="changed-midi-compariso
               if arm != "template" and value is not None and matched[arm] is not None}
     if not points:
         return False
-    fig, ax = plt.subplots(figsize=(8.2, 5.2), layout="constrained")
+    mel = summaries["transfer"].get("mel_log1p")
+    if mel is not None and any(mel.get(arm) is None for arm in points):
+        raise ValueError("MEL-log1p is missing for a plotted arm")
+    if mel is not None:
+        lo, hi = min(mel[arm] for arm in points), max(mel[arm] for arm in points)
+
+    def marker_area(value):
+        return 70 + 250 * (value - lo) / (hi - lo) if hi > lo else 180
+
+    fig, (ax, legend_ax) = plt.subplots(1, 2, figsize=(10.2, 5.8), gridspec_kw={"width_ratios": [4.5, 1.5]},
+                                        layout="constrained")
+    legend_ax.set_axis_off()
     ax.set_title("Reconstruction on changed MIDI", loc="left", fontweight="bold", pad=12)
     ax.set_xlabel("Original-level MR-STFT ↓")
     ax.set_ylabel("Gain-matched MR-STFT ↓")
@@ -40,19 +51,27 @@ def plot_transfer_comparison(out, summaries, *, filename="changed-midi-compariso
     ax.grid(color="#e3eaee", linewidth=.8)
     for arm, xy in points.items():
         encoder, head = arm.split("-")
-        ax.scatter(*xy, color=colors[encoder], marker=HEAD_MARKERS[head], s=86,
-                   edgecolors="white", linewidth=.7, zorder=3)
+        size = marker_area(mel[arm]) if mel is not None else 86
+        ax.scatter(*xy, color=colors[encoder], marker=HEAD_MARKERS[head], s=size,
+                   edgecolors="white", linewidth=.8, alpha=.9, zorder=3)
     encoder_key = [Line2D([], [], linestyle="none", marker="o", markersize=7, color=colors[encoder], label=label)
                    for encoder, label in labels.items()]
     head_key = [Line2D([], [], linestyle="none", marker=marker, markersize=7, color="#384650", label=head)
                 for head, marker in HEAD_MARKERS.items()]
-    encoder_legend = ax.legend(handles=encoder_key, title="Encoder", loc="upper left", bbox_to_anchor=(1.01, 1),
-                               frameon=False)
-    ax.add_artist(encoder_legend)
+    encoder_legend = legend_ax.legend(handles=encoder_key, title="Encoder", loc="upper left", bbox_to_anchor=(0, 1),
+                                      frameon=False)
+    legend_ax.add_artist(encoder_legend)
     head_legend_y = .60 if len(labels) <= 5 else .45
-    ax.legend(handles=head_key, title="Head", loc="upper left", bbox_to_anchor=(1.01, head_legend_y), frameon=False)
+    head_legend = legend_ax.legend(handles=head_key, title="Head", loc="upper left", bbox_to_anchor=(0, head_legend_y), frameon=False)
+    if mel is not None:
+        legend_ax.add_artist(head_legend)
+        keys = [ax.scatter([], [], s=marker_area(value), facecolor="#8999a3", edgecolor="white", alpha=.9)
+                for value in (lo, (lo + hi) / 2, hi)]
+        legend_ax.legend(keys, [f"{value:.4f}" for value in (lo, (lo + hi) / 2, hi)], title="MEL-log1p ↓",
+                         loc="upper left", bbox_to_anchor=(0, .22 if len(labels) > 5 else .37), frameon=False,
+                         scatterpoints=1, labelspacing=1.2)
     ax.margins(x=.075, y=.10)
-    fig.savefig(out / filename, dpi=180)
+    fig.savefig(out / filename, dpi=180, bbox_inches="tight")
     plt.close(fig)
     return True
 

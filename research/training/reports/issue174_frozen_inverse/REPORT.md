@@ -30,6 +30,8 @@ Points show mean paired differences from CLAP + MLP. Bars show 95% patch-root in
 
 ![Original-level and gain-matched MR-STFT on changed MIDI for the 24 learned models](test-mrstft-scatter-learned-models.png)
 
+The scatter uses the same 60 held-out roots for all three metrics. Marker area encodes mean MEL-log1p, with smaller markers indicating lower error. Color identifies the encoder and shape identifies the head. Both axes and marker area favor lower values.
+
 ### How did MP3 input change the results?
 
 CLAP + MLP rose from 0.00591 on WAV to 0.00606 on MP3. Its mean increase was 0.00048 at 128 kbps, 0.00012 at 256 kbps, and 0.00004 at 320 kbps. MuQ + Conformer’s mean fell from 0.00821 to 0.00722 on the same WAV/MP3 source pairs. That is a result on this panel. Each bitrate covers a different subset of roots, with 12 at 128, 12 at 256, and 36 at 320 kbps. A controlled three-bitrate comparison on the same clips would be needed to isolate a bitrate effect. [Per-case scores](cases.json.gz)
@@ -84,4 +86,4 @@ All compared heads predict the same **11 controls with 14 outputs**. The stereo 
 
 Use the pinned Windows runtimes from [AGENTS.md](../../../../AGENTS.md#windows-startup). The [pilot runner](../scripts/run_issue174_inverse.py) uses the prior #172 cohort. The [offline dataset builder](../scripts/build_issue174_dataset.py) accepts the pilot output and pinned LAME executable. The [scaled run](../scripts/run_issue174_scaled.py) consumes that dataset. The [SAME](../scripts/run_issue174_same.py) and [BEATs, MuQ and EnCodec](../scripts/run_issue174_retrieval_extension.py) extensions train on the same manifest and reuse earlier case scores. Each script’s `--help` lists its local artifact arguments. SAME uses the [Issue 187 source checkout and patches](../issue187_pretrained_vital_surrogates/XPU_SETUP.md).
 
-The [report exporter](../scripts/export_issue174_report.py) takes `--source` for the primary checkout with completed outputs and `--output` for this report directory. It verifies all 120 development checkpoint means and all 24 learned arms against native case records, exports the compact evidence, and regenerates the MEL comparison. The scatter and validation panels come from the completed matched runner. Run it with the pinned `bench-env` Python.
+The [report exporter](../scripts/export_issue174_report.py) takes `--source` for the primary checkout with completed outputs and `--output` for this report directory. It verifies all 120 development checkpoint means and all 24 learned arms against native case records, exports the compact evidence, and regenerates the MEL comparison and scatterplot. The validation panel comes from the completed matched runner. Run it with the pinned `bench-env` Python.

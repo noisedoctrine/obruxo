@@ -207,8 +207,15 @@ def export(source, output):
                              fit["fit_seconds"], fit["median_encode_ms"], *([0, 0, 0] if arm == REFERENCE else pairwise(summary, arm, REFERENCE))))
     control_inventory(output, dataset_plan)
     plot_mel(output, summary)
-    for name in ("validation-native-mel.png", "test-mrstft-scatter-learned-models.png"):
-        copyfile(final / name, output / name)
+    copyfile(final / "validation-native-mel.png", output / "validation-native-mel.png")
+    from summarize_issue174_inverse import plot_transfer_comparison
+
+    clean = summary["wav"]["means"]["transfer"]
+    arms = set(selection)
+    metrics = {metric: {arm: value for arm, value in scores.items() if arm in arms} for metric, scores in clean.items()}
+    if not plot_transfer_comparison(output, {"transfer": metrics}, filename="test-mrstft-scatter-learned-models.png",
+                                    labels=LABELS, colors=COLORS):
+        raise ValueError("No learned model points are available for the scatterplot")
     print(f"Verified 120 native development checkpoint scores and 24 held-out arms in {output}")
 
 
