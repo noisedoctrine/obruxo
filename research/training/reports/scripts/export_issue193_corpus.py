@@ -181,12 +181,13 @@ def main():
             table.append(f"| {label} | {seed} | {restored:.1%} | {f1:.1%} | {e:.6g} | {accepted} / {n} | {variants[key]['best_updates']:,} |")
     means = {arm: float(np.mean([metrics[f"{arm}:{seed}"][0] for seed in seeds])) for arm in ARMS}
     best = max(means, key=means.get)
-    feedback_delta = 100 * (means["render_editor"] - means["editor"])
+    feedback_delta = [100 * (metrics[f"render_editor:{seed}"][0] - metrics[f"editor:{seed}"][0]) for seed in seeds]
+    effects = ", ".join(f"{delta:+.1f} points at seed {seed}" for seed, delta in zip(seeds, feedback_delta, strict=True))
+    verdict = "The effect reversed across seeds." if min(feedback_delta) < 0 < max(feedback_delta) else ""
     report = ["# Corpus modulation routing from audio", "",
-              f"Adding current-render feedback changed audible modulation error recovery by **{feedback_delta:+.1f} "
-              f"percentage points** compared with graph-only editing, averaged across two seeds. "
-              f"**{ARMS[best]}** had the highest mean recovery ({means[best]:.1%}). The locked panel includes "
-              f"**{len(routed)} independent routed source presets**, which limits architecture conclusions.", "", *table, "",
+              f"Adding Vital feedback changed recovered modulation error by **{effects}**. {verdict} "
+              f"**{ARMS[best]}** had the highest mean recovery ({means[best]:.1%}) on "
+              f"**{len(routed)} independent routed source presets**.", "", *table, "",
               "Error recovered is the reduction in original-level stereo MEL distance against the route-free render, "
               "divided by the total route-removal error. Negative values indicate worsening. The acoustic column uses "
               "routed views whose route-removal error exceeded 0.000001. The route metric counts each root once and "
@@ -226,7 +227,11 @@ def main():
         n = len(controls_by_root)
         false_positive = f"{1 - correct / n:.1%}" if n else "—"
         report.append(f"| {ARMS[name]} | {seed} | {correct} / {n} | {false_positive} |")
-    report.extend(["", "## Validation and data", "",
+    report.extend(["", "The editors often wrote routes into source patches with none. Training augmented real "
+                   f"route-free backgrounds with active graphs and left {counts['folds']['train']['examples'] - counts['folds']['train']['routed']} route-free recordings in training. "
+                   f"The held-out panel has {len(routed)} routed patches. "
+                   "A larger native routed cohort and calibrated route presence are needed before selecting an architecture.", "",
+                   "## Validation and data", "",
                    "![Validation curves and best development checkpoints](validation.png)", "",
                    f"The training loop ran for **{result['train_loop_seconds'] / 60:.2f} minutes** across "
                    f"{result['rounds']} rounds, including native development renders. Preparation and final testing "

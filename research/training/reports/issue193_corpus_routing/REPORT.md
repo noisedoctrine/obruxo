@@ -1,6 +1,6 @@
 # Corpus modulation routing from audio
 
-Adding current-render feedback changed audible modulation error recovery by **+5.3 percentage points** compared with graph-only editing, averaged across two seeds. **Editor with Vital feedback** had the highest mean recovery (15.6%). The locked panel includes **5 independent routed source presets**, which limits architecture conclusions.
+Adding Vital feedback changed recovered modulation error by **-30.4 points at seed 193, +40.9 points at seed 733**. The effect reversed across seeds. **Editor with Vital feedback** had the highest mean recovery (15.6%) on **5 independent routed source presets**.
 
 | Arm | Seed | Audible modulation error recovered ↑ | Endpoint F1 ↑ | Audible MEL ↓ | Test renders | Best update |
 |---|---:|---:|---:|---:|---:|---:|
@@ -57,6 +57,8 @@ Error recovered is the reduction in original-level stereo MEL distance against t
 | Conditional graph flow | 733 | 6 / 11 | 45.5% |
 | Editor with Vital feedback | 193 | 0 / 11 | 100.0% |
 | Editor with Vital feedback | 733 | 1 / 11 | 90.9% |
+
+The editors often wrote routes into source patches with none. Training augmented real route-free backgrounds with active graphs and left 489 route-free recordings in training. The held-out panel has 5 routed patches. A larger native routed cohort and calibrated route presence are needed before selecting an architecture.
 
 ## Validation and data
 
