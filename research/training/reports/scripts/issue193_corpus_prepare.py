@@ -36,12 +36,12 @@ def document(corpus, row):
 
 
 @contextmanager
-def renderer(output, workers):
+def renderer(output, workers, *, request_for=request):
     pool = RenderWorkerPool(renderer_factory=NativeRendererFactory(renderer_id=FULL_CORPUS_RENDERER_ID),
                             worker_count=workers, max_jobs=32)
     with (output / "renders.jsonl").open("a", encoding="utf-8") as ledger:
         def render(jobs, *, timeout=90.):
-            results = pool.render_many([request(doc, perf) for _, doc, perf in jobs], timeout=timeout)
+            results = pool.render_many([request_for(doc, perf) for _, doc, perf in jobs], timeout=timeout)
             for (label, _, _), (audio, receipt) in zip(jobs, results, strict=True):
                 ledger.write(json.dumps({"label": label, **receipt}, allow_nan=False) + "\n")
                 if audio is not None and receipt["qa"]["audio_float32_sha256"] != audio_float32_sha256(audio):
