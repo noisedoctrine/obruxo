@@ -1,0 +1,54 @@
+{
+  "best": {
+    "epoch": 10,
+    "pcc": [
+      0.4352071285247803,
+      0.7834044694900513,
+      0.6689826250076294
+    ],
+    "seconds": 8581.407,
+    "update": 200,
+    "validation_mss": 1.0980478186233371
+  },
+  "case_counts": {
+    "dev": 204,
+    "test": 1024,
+    "train": 616
+  },
+  "epochs": 10,
+  "metrics": {
+    "add_lfo": {
+      "curve_bootstrap_interval": [
+        0.2881733743253073,
+        0.3747115255903683
+      ],
+      "curve_count": 52,
+      "pcc": 0.332087904214859,
+      "shuffled_pcc": 0.017939668148756027
+    },
+    "env": {
+      "curve_bootstrap_interval": [
+        0.674119347851464,
+        0.7573594962201088
+      ],
+      "curve_count": 52,
+      "pcc": 0.7178702354431152,
+      "shuffled_pcc": 0.016517993062734604
+    },
+    "sub_lfo": {
+      "curve_bootstrap_interval": [
+        0.6507329730469328,
+        0.7280538737583252
+      ],
+      "curve_count": 52,
+      "pcc": 0.6906923651695251,
+      "shuffled_pcc": 0.027419613674283028
+    }
+  },
+  "revision": "ee5191b0b4da226885724734b0f902598e60e5f2",
+  "seed": 0,
+  "test_mss": 1.3504420327953994,
+  "trained_seconds": 9233.515999999996,
+  "updates": 217,
+  "wavetable": "basics__fm_fold__78_1024.pt"
+}
