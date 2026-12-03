@@ -1,0 +1,302 @@
+[
+  {
+    "arm": "flat",
+    "round": 1,
+    "seconds": 4.212499100001878,
+    "seed": 198,
+    "threshold": 0.2,
+    "training_loss": 4.717869984308878,
+    "updates": 150,
+    "validation_score": 0.1427943647066954
+  },
+  {
+    "arm": "factored",
+    "round": 1,
+    "seconds": 4.058083100011572,
+    "seed": 198,
+    "threshold": 0.2,
+    "training_loss": 4.546676049232483,
+    "updates": 150,
+    "validation_score": 0.12130665754340086
+  },
+  {
+    "arm": "flat",
+    "round": 1,
+    "seconds": 4.302240500008338,
+    "seed": 733,
+    "threshold": 0.2,
+    "training_loss": 4.703196875254313,
+    "updates": 150,
+    "validation_score": 0.08521766330456124
+  },
+  {
+    "arm": "factored",
+    "round": 1,
+    "seconds": 4.289083499999833,
+    "seed": 733,
+    "threshold": 0.2,
+    "training_loss": 4.6403062693278,
+    "updates": 150,
+    "validation_score": 0.12899629896205753
+  },
+  {
+    "arm": "flat",
+    "round": 2,
+    "seconds": 8.145416500003194,
+    "seed": 198,
+    "threshold": 0.3,
+    "training_loss": 4.243869624137878,
+    "updates": 300,
+    "validation_score": 0.10505818483305654
+  },
+  {
+    "arm": "factored",
+    "round": 2,
+    "seconds": 8.05820960001438,
+    "seed": 198,
+    "threshold": 0.3,
+    "training_loss": 3.975051565170288,
+    "updates": 300,
+    "validation_score": 0.12300675641819812
+  },
+  {
+    "arm": "flat",
+    "round": 2,
+    "seconds": 9.021728400010034,
+    "seed": 733,
+    "threshold": 0.2,
+    "training_loss": 4.066334740320841,
+    "updates": 300,
+    "validation_score": 0.129739414248856
+  },
+  {
+    "arm": "factored",
+    "round": 2,
+    "seconds": 8.289596000002348,
+    "seed": 733,
+    "threshold": 0.2,
+    "training_loss": 4.130075546900431,
+    "updates": 300,
+    "validation_score": 0.09023307272974665
+  },
+  {
+    "arm": "flat",
+    "round": 3,
+    "seconds": 12.581204500005697,
+    "seed": 198,
+    "threshold": 0.2,
+    "training_loss": 3.9906020832061766,
+    "updates": 450,
+    "validation_score": 0.1155603251812985
+  },
+  {
+    "arm": "factored",
+    "round": 3,
+    "seconds": 12.236292200017488,
+    "seed": 198,
+    "threshold": 0.3,
+    "training_loss": 3.76909117380778,
+    "updates": 450,
+    "validation_score": 0.12283393411491281
+  },
+  {
+    "arm": "flat",
+    "round": 3,
+    "seconds": 13.58205040001485,
+    "seed": 733,
+    "threshold": 0.2,
+    "training_loss": 3.719152331352234,
+    "updates": 450,
+    "validation_score": 0.12341951015592065
+  },
+  {
+    "arm": "factored",
+    "round": 3,
+    "seconds": 12.622651600002428,
+    "seed": 733,
+    "threshold": 0.2,
+    "training_loss": 3.7815518967310586,
+    "updates": 450,
+    "validation_score": 0.09255480341441794
+  },
+  {
+    "arm": "flat",
+    "round": 4,
+    "seconds": 16.953346199996304,
+    "seed": 198,
+    "threshold": 0.2,
+    "training_loss": 3.6734765720367433,
+    "updates": 600,
+    "validation_score": 0.13535061425289047
+  },
+  {
+    "arm": "factored",
+    "round": 4,
+    "seconds": 16.627542700007325,
+    "seed": 198,
+    "threshold": 0.2,
+    "training_loss": 3.4459450101852416,
+    "updates": 600,
+    "validation_score": 0.12263747406602149
+  },
+  {
+    "arm": "flat",
+    "round": 4,
+    "seconds": 18.11216270001023,
+    "seed": 733,
+    "threshold": 0.2,
+    "training_loss": 3.3682205851872764,
+    "updates": 600,
+    "validation_score": 0.12710232672169317
+  },
+  {
+    "arm": "factored",
+    "round": 4,
+    "seconds": 16.864461400007713,
+    "seed": 733,
+    "threshold": 0.2,
+    "training_loss": 3.4931755018234254,
+    "updates": 600,
+    "validation_score": 0.08120893119947721
+  },
+  {
+    "arm": "flat",
+    "round": 5,
+    "seconds": 21.362420199991902,
+    "seed": 198,
+    "threshold": 0.2,
+    "training_loss": 3.2940419054031373,
+    "updates": 750,
+    "validation_score": 0.1072051586851166
+  },
+  {
+    "arm": "factored",
+    "round": 5,
+    "seconds": 21.083635400005733,
+    "seed": 198,
+    "threshold": 0.2,
+    "training_loss": 3.069701026280721,
+    "updates": 750,
+    "validation_score": 0.12167860532216077
+  },
+  {
+    "arm": "flat",
+    "round": 5,
+    "seconds": 22.365254000018467,
+    "seed": 733,
+    "threshold": 0.2,
+    "training_loss": 2.9985021336873374,
+    "updates": 750,
+    "validation_score": 0.11891958140597192
+  },
+  {
+    "arm": "factored",
+    "round": 5,
+    "seconds": 21.223459300003015,
+    "seed": 733,
+    "threshold": 0.2,
+    "training_loss": 3.1095706097284954,
+    "updates": 750,
+    "validation_score": 0.10475982941894946
+  },
+  {
+    "arm": "flat",
+    "round": 6,
+    "seconds": 25.67401269999391,
+    "seed": 198,
+    "threshold": 0.7,
+    "training_loss": 2.974665946960449,
+    "updates": 900,
+    "validation_score": 0.12478236582060862
+  },
+  {
+    "arm": "factored",
+    "round": 6,
+    "seconds": 25.55540280000423,
+    "seed": 198,
+    "threshold": 0.2,
+    "training_loss": 2.7621553166707358,
+    "updates": 900,
+    "validation_score": 0.12217953493969191
+  },
+  {
+    "arm": "flat",
+    "round": 6,
+    "seconds": 26.789760400017258,
+    "seed": 733,
+    "threshold": 0.2,
+    "training_loss": 2.6260694058736167,
+    "updates": 900,
+    "validation_score": 0.10763130167510414
+  },
+  {
+    "arm": "factored",
+    "round": 6,
+    "seconds": 25.66253180000058,
+    "seed": 733,
+    "threshold": 0.2,
+    "training_loss": 2.73817169825236,
+    "updates": 900,
+    "validation_score": 0.10234362476711142
+  },
+  {
+    "arm": "flat",
+    "round": 7,
+    "seconds": 29.957076199993026,
+    "seed": 198,
+    "threshold": 0.3,
+    "training_loss": 2.6614196411768596,
+    "updates": 1050,
+    "validation_score": 0.11507900217839903
+  },
+  {
+    "arm": "factored",
+    "round": 7,
+    "seconds": 30.09270860000106,
+    "seed": 198,
+    "threshold": 0.2,
+    "training_loss": 2.459437247912089,
+    "updates": 1050,
+    "validation_score": 0.11708913484659186
+  },
+  {
+    "arm": "flat",
+    "round": 7,
+    "seconds": 31.35620180000842,
+    "seed": 733,
+    "threshold": 0.2,
+    "training_loss": 2.3277962215741477,
+    "updates": 1050,
+    "validation_score": 0.11729963925597471
+  },
+  {
+    "arm": "factored",
+    "round": 7,
+    "seconds": 30.453916200000094,
+    "seed": 733,
+    "threshold": 0.2,
+    "training_loss": 2.394755751291911,
+    "updates": 1050,
+    "validation_score": 0.09913447155641819
+  },
+  {
+    "arm": "factored",
+    "round": 8,
+    "seconds": 34.59278180000547,
+    "seed": 198,
+    "threshold": 0.2,
+    "training_loss": 2.190572905540466,
+    "updates": 1200,
+    "validation_score": 0.10021330909655526
+  },
+  {
+    "arm": "flat",
+    "round": 8,
+    "seconds": 36.71814300000551,
+    "seed": 733,
+    "threshold": 0.2,
+    "training_loss": 2.0380962610244753,
+    "updates": 1200,
+    "validation_score": 0.09967565364695288
+  }
+]
