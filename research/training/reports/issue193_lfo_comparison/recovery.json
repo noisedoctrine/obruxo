@@ -1,0 +1,14 @@
+{
+  "reason": "Windows Modern Standby interrupted the original DDSP loop and its previous elapsed timer included suspend time.",
+  "ddsp_started_at": "2026-12-01T20:18:31Z",
+  "windows_modern_standby_event_id": 506,
+  "entered_standby_at": "2026-12-01T21:43:14Z",
+  "last_pre_resume_power_event_at": "2026-12-01T21:43:21Z",
+  "windows_resume_event_id": 507,
+  "resumed_at": "2026-12-02T04:50:14Z",
+  "unadjusted_ddsp_elapsed_seconds": 30702.11,
+  "charged_ddsp_seconds": 5100,
+  "charge_basis": "Upper bound rounded up from initial stage start to the last pre-resume power transition, plus allowance for timestamp rounding and same-second exit after resume.",
+  "reused": ["ddsp-heads.pt", "ddsp-curves.json", "ddsp-features.pt", "native-plan.pt", "native-cache"],
+  "scored": "Existing DDSP development-selected checkpoints. No additional DDSP training after the interruption."
+}
