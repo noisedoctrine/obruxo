@@ -1,0 +1,612 @@
+{
+  "panels": {
+    "joint": {
+      "corpus": {
+        "arms": {
+          "flow_first": {
+            "gain_over_mean": -0.06604954867198012,
+            "interval": [
+              -0.3024764609580916,
+              -0.12254684423815708
+            ],
+            "mae": 0.34496787443790305,
+            "recovery": -0.21007146531461007,
+            "route_accuracy": 0.3409090909090909
+          },
+          "flow_oracle": {
+            "gain_over_mean": 0.3437603176586909,
+            "interval": [
+              0.06368261675177495,
+              0.3486060608680901
+            ],
+            "mae": 0.30203118708219096,
+            "recovery": 0.199738401016061,
+            "route_accuracy": 0.6590909090909091
+          },
+          "flow_ranked": {
+            "gain_over_mean": 0.3000743425230858,
+            "interval": [
+              0.00660641556447106,
+              0.31865024486541216
+            ],
+            "mae": 0.32296324792786046,
+            "recovery": 0.15605242588045587,
+            "route_accuracy": 0.6590909090909091
+          },
+          "flow_revised": {
+            "gain_over_mean": 0.3123036500515148,
+            "interval": [
+              0.018074955375246053,
+              0.3329495632102576
+            ],
+            "mae": 0.3217786145314486,
+            "recovery": 0.16828173340888486,
+            "route_accuracy": 0.7954545454545454
+          },
+          "mean_blind": {
+            "gain_over_mean": 0.0,
+            "interval": [
+              -0.29180674377998744,
+              -0.03354933524346571
+            ],
+            "mae": 0.30048994179658034,
+            "recovery": -0.14402191664262975,
+            "route_accuracy": 0.3409090909090909
+          },
+          "mean_supplied": {
+            "gain_over_mean": 0.14827970826624212,
+            "interval": [
+              -0.18129945885494744,
+              0.14041036558846673
+            ],
+            "mae": 0.30048994179658034,
+            "recovery": 0.004257791623612395,
+            "route_accuracy": 1.0
+          },
+          "off": {
+            "gain_over_mean": 0.1440219166426299,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mae": null,
+            "recovery": 0.0,
+            "route_accuracy": 0.0
+          },
+          "retrieve_first": {
+            "gain_over_mean": -0.27903323485295634,
+            "interval": [
+              -0.6766831737338569,
+              -0.25618955550064754
+            ],
+            "mae": 0.37790642951348236,
+            "recovery": -0.42305515149558603,
+            "route_accuracy": 0.20454545454545456
+          },
+          "retrieve_oracle": {
+            "gain_over_mean": 0.38730028023277296,
+            "interval": [
+              0.10608267871751165,
+              0.3840836049653871
+            ],
+            "mae": 0.3143937563484051,
+            "recovery": 0.243278363590143,
+            "route_accuracy": 0.7045454545454546
+          },
+          "retrieve_ranked": {
+            "gain_over_mean": 0.2859216482266638,
+            "interval": [
+              -0.02680457195172594,
+              0.3284406455693519
+            ],
+            "mae": 0.3050195819509702,
+            "recovery": 0.1418997315840339,
+            "route_accuracy": 0.7272727272727273
+          },
+          "retrieve_revised": {
+            "gain_over_mean": 0.33913246001878006,
+            "interval": [
+              0.02859812768456359,
+              0.3761999221320979
+            ],
+            "mae": 0.3040077445450876,
+            "recovery": 0.1951105433761503,
+            "route_accuracy": 0.7954545454545454
+          }
+        },
+        "attempted": 48,
+        "matched": 44,
+        "method_specific": {
+          "flow_first": {
+            "failure_penalized_recovery": -0.21007146531461007,
+            "families": 44,
+            "recovery": -0.21007146531461007
+          },
+          "flow_oracle": {
+            "failure_penalized_recovery": 0.199738401016061,
+            "families": 44,
+            "recovery": 0.199738401016061
+          },
+          "flow_ranked": {
+            "failure_penalized_recovery": 0.15605242588045576,
+            "families": 44,
+            "recovery": 0.15605242588045576
+          },
+          "flow_revised": {
+            "failure_penalized_recovery": 0.16828173340888486,
+            "families": 44,
+            "recovery": 0.16828173340888486
+          },
+          "mean_blind": {
+            "failure_penalized_recovery": -0.14402191664262998,
+            "families": 44,
+            "recovery": -0.14402191664262998
+          },
+          "mean_supplied": {
+            "failure_penalized_recovery": 0.004257791623612173,
+            "families": 44,
+            "recovery": 0.004257791623612173
+          },
+          "off": {
+            "failure_penalized_recovery": 0.0,
+            "families": 44,
+            "recovery": 0.0
+          },
+          "retrieve_first": {
+            "failure_penalized_recovery": -0.42305515149558626,
+            "families": 44,
+            "recovery": -0.42305515149558626
+          },
+          "retrieve_oracle": {
+            "failure_penalized_recovery": 0.243278363590143,
+            "families": 44,
+            "recovery": 0.243278363590143
+          },
+          "retrieve_ranked": {
+            "failure_penalized_recovery": 0.1418997315840338,
+            "families": 44,
+            "recovery": 0.1418997315840338
+          },
+          "retrieve_revised": {
+            "failure_penalized_recovery": 0.19511054337615008,
+            "families": 44,
+            "recovery": 0.19511054337615008
+          }
+        },
+        "reference_valid": 44,
+        "valid": {
+          "flow_first": 44,
+          "flow_oracle": 44,
+          "flow_ranked": 44,
+          "flow_revised": 44,
+          "mean_blind": 44,
+          "mean_supplied": 44,
+          "off": 44,
+          "retrieve_first": 44,
+          "retrieve_oracle": 44,
+          "retrieve_ranked": 44,
+          "retrieve_revised": 44
+        }
+      },
+      "simple": {
+        "arms": {
+          "flow_first": {
+            "gain_over_mean": -0.015895560813423238,
+            "interval": [
+              -0.3374281358068413,
+              0.10141412445505488
+            ],
+            "mae": 0.25978584873859556,
+            "recovery": -0.06728246199178045,
+            "route_accuracy": 0.4375
+          },
+          "flow_oracle": {
+            "gain_over_mean": 0.5804627339502348,
+            "interval": [
+              0.4317816741954149,
+              0.6082239879082185
+            ],
+            "mae": 0.21995457913550784,
+            "recovery": 0.5290758327718774,
+            "route_accuracy": 0.7916666666666666
+          },
+          "flow_ranked": {
+            "gain_over_mean": 0.4744653832075312,
+            "interval": [
+              0.2817501440302726,
+              0.5359452926381059
+            ],
+            "mae": 0.23873179899142982,
+            "recovery": 0.423078482029174,
+            "route_accuracy": 0.7708333333333334
+          },
+          "flow_revised": {
+            "gain_over_mean": 0.5731764446952204,
+            "interval": [
+              0.40205463163243366,
+              0.6096111209322647
+            ],
+            "mae": 0.23938613135143064,
+            "recovery": 0.5217895435168632,
+            "route_accuracy": 0.8541666666666666
+          },
+          "mean_blind": {
+            "gain_over_mean": 0.0,
+            "interval": [
+              -0.1297266912529842,
+              0.005061843863370395
+            ],
+            "mae": 0.30123164861262713,
+            "recovery": -0.0513869011783572,
+            "route_accuracy": 0.3333333333333333
+          },
+          "mean_supplied": {
+            "gain_over_mean": 0.09123467065985238,
+            "interval": [
+              -0.017997343378590585,
+              0.10612497488251613
+            ],
+            "mae": 0.30123164861262713,
+            "recovery": 0.03984776948149493,
+            "route_accuracy": 1.0
+          },
+          "off": {
+            "gain_over_mean": 0.05138690117835734,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mae": null,
+            "recovery": 0.0,
+            "route_accuracy": 0.0
+          },
+          "retrieve_first": {
+            "gain_over_mean": 0.33583849858357445,
+            "interval": [
+              0.08001231952640955,
+              0.4256286033876806
+            ],
+            "mae": 0.3075794045935268,
+            "recovery": 0.28445159740521697,
+            "route_accuracy": 0.6875
+          },
+          "retrieve_oracle": {
+            "gain_over_mean": 0.5904120708730747,
+            "interval": [
+              0.4320980380589441,
+              0.6326238092908387
+            ],
+            "mae": 0.23538954770205275,
+            "recovery": 0.5390251696947175,
+            "route_accuracy": 0.875
+          },
+          "retrieve_ranked": {
+            "gain_over_mean": 0.5329744572157462,
+            "interval": [
+              0.33723801459698327,
+              0.5906815951629613
+            ],
+            "mae": 0.22012988720819812,
+            "recovery": 0.4815875560373888,
+            "route_accuracy": 0.8541666666666666
+          },
+          "retrieve_revised": {
+            "gain_over_mean": 0.5494558551060692,
+            "interval": [
+              0.35518043885266826,
+              0.6081413738937117
+            ],
+            "mae": 0.21018820539549654,
+            "recovery": 0.4980689539277119,
+            "route_accuracy": 0.875
+          }
+        },
+        "attempted": 48,
+        "matched": 48,
+        "method_specific": {
+          "flow_first": {
+            "failure_penalized_recovery": -0.06728246199178045,
+            "families": 48,
+            "recovery": -0.06728246199178045
+          },
+          "flow_oracle": {
+            "failure_penalized_recovery": 0.5290758327718774,
+            "families": 48,
+            "recovery": 0.5290758327718774
+          },
+          "flow_ranked": {
+            "failure_penalized_recovery": 0.42307848202917375,
+            "families": 48,
+            "recovery": 0.42307848202917375
+          },
+          "flow_revised": {
+            "failure_penalized_recovery": 0.5217895435168632,
+            "families": 48,
+            "recovery": 0.5217895435168632
+          },
+          "mean_blind": {
+            "failure_penalized_recovery": -0.051386901178357425,
+            "families": 48,
+            "recovery": -0.051386901178357425
+          },
+          "mean_supplied": {
+            "failure_penalized_recovery": 0.03984776948149504,
+            "families": 48,
+            "recovery": 0.03984776948149504
+          },
+          "off": {
+            "failure_penalized_recovery": 0.0,
+            "families": 48,
+            "recovery": 0.0
+          },
+          "retrieve_first": {
+            "failure_penalized_recovery": 0.2844515974052172,
+            "families": 48,
+            "recovery": 0.2844515974052172
+          },
+          "retrieve_oracle": {
+            "failure_penalized_recovery": 0.5390251696947174,
+            "families": 48,
+            "recovery": 0.5390251696947174
+          },
+          "retrieve_ranked": {
+            "failure_penalized_recovery": 0.4815875560373888,
+            "families": 48,
+            "recovery": 0.4815875560373888
+          },
+          "retrieve_revised": {
+            "failure_penalized_recovery": 0.4980689539277118,
+            "families": 48,
+            "recovery": 0.4980689539277118
+          }
+        },
+        "reference_valid": 48,
+        "valid": {
+          "flow_first": 48,
+          "flow_oracle": 48,
+          "flow_ranked": 48,
+          "flow_revised": 48,
+          "mean_blind": 48,
+          "mean_supplied": 48,
+          "off": 48,
+          "retrieve_first": 48,
+          "retrieve_oracle": 48,
+          "retrieve_ranked": 48,
+          "retrieve_revised": 48
+        }
+      }
+    },
+    "known": {
+      "corpus": {
+        "arms": {
+          "code_revised": {
+            "gain_over_mean": 0.27954374790673203,
+            "interval": [
+              0.20629781829996505,
+              0.4637189013991887
+            ],
+            "mae": 0.1943612390990016,
+            "recovery": 0.3356553227127623,
+            "route_accuracy": 1.0
+          },
+          "grid_revised": {
+            "gain_over_mean": 0.3427518104847871,
+            "interval": [
+              0.2578633224508007,
+              0.5324743088144035
+            ],
+            "mae": 0.1801673849228827,
+            "recovery": 0.39886338529081733,
+            "route_accuracy": 1.0
+          },
+          "mean_supplied": {
+            "gain_over_mean": 0.0,
+            "interval": [
+              -0.00010764577131204252,
+              0.11094479220535135
+            ],
+            "mae": 0.2983707095341282,
+            "recovery": 0.05611157480603024,
+            "route_accuracy": 1.0
+          },
+          "off": {
+            "gain_over_mean": -0.05611157480603019,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mae": null,
+            "recovery": 0.0,
+            "route_accuracy": 0.0
+          },
+          "spline_revised": {
+            "gain_over_mean": 0.3603316026147432,
+            "interval": [
+              0.2764999822999166,
+              0.5547929469471199
+            ],
+            "mae": 0.18184609294008192,
+            "recovery": 0.4164431774207733,
+            "route_accuracy": 1.0
+          },
+          "temporal": {
+            "gain_over_mean": -0.34666272104876433,
+            "interval": [
+              -0.5159772622617445,
+              -0.06362934111944682
+            ],
+            "mae": 0.39007340524719003,
+            "recovery": -0.29055114624273415,
+            "route_accuracy": 1.0
+          }
+        },
+        "attempted": 48,
+        "matched": 45,
+        "method_specific": {
+          "code_revised": {
+            "failure_penalized_recovery": 0.3356553227127623,
+            "families": 45,
+            "recovery": 0.3356553227127623
+          },
+          "grid_revised": {
+            "failure_penalized_recovery": 0.3988633852908172,
+            "families": 45,
+            "recovery": 0.3988633852908172
+          },
+          "mean_supplied": {
+            "failure_penalized_recovery": 0.05611157480603024,
+            "families": 45,
+            "recovery": 0.05611157480603024
+          },
+          "off": {
+            "failure_penalized_recovery": 0.0,
+            "families": 45,
+            "recovery": 0.0
+          },
+          "spline_revised": {
+            "failure_penalized_recovery": 0.4164431774207733,
+            "families": 45,
+            "recovery": 0.4164431774207733
+          },
+          "temporal": {
+            "failure_penalized_recovery": -0.29055114624273415,
+            "families": 45,
+            "recovery": -0.29055114624273415
+          }
+        },
+        "reference_valid": 45,
+        "valid": {
+          "code_revised": 45,
+          "grid_revised": 45,
+          "mean_supplied": 45,
+          "off": 45,
+          "spline_revised": 45,
+          "temporal": 45
+        }
+      },
+      "simple": {
+        "arms": {
+          "code_revised": {
+            "gain_over_mean": 0.43812016834469025,
+            "interval": [
+              0.37127963249924906,
+              0.5559291726903739
+            ],
+            "mae": 0.15609521890237854,
+            "recovery": 0.4663024135695544,
+            "route_accuracy": 1.0
+          },
+          "grid_revised": {
+            "gain_over_mean": 0.49347499929984007,
+            "interval": [
+              0.42066771728828906,
+              0.6193359459050236
+            ],
+            "mae": 0.13749256938470547,
+            "recovery": 0.5216572445247041,
+            "route_accuracy": 1.0
+          },
+          "mean_supplied": {
+            "gain_over_mean": 0.0,
+            "interval": [
+              -0.00711804020016164,
+              0.0656202627331878
+            ],
+            "mae": 0.30123164861262713,
+            "recovery": 0.028182245224864122,
+            "route_accuracy": 1.0
+          },
+          "off": {
+            "gain_over_mean": -0.02818224522486406,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "mae": null,
+            "recovery": 0.0,
+            "route_accuracy": 0.0
+          },
+          "spline_revised": {
+            "gain_over_mean": 0.5260726324553714,
+            "interval": [
+              0.4562518959134364,
+              0.6481034590040377
+            ],
+            "mae": 0.13309959639099395,
+            "recovery": 0.5542548776802354,
+            "route_accuracy": 1.0
+          },
+          "temporal": {
+            "gain_over_mean": 0.6975920377082623,
+            "interval": [
+              0.6569728537352322,
+              0.7902905930451938
+            ],
+            "mae": 0.09062481271013419,
+            "recovery": 0.7257742829331264,
+            "route_accuracy": 1.0
+          }
+        },
+        "attempted": 48,
+        "matched": 48,
+        "method_specific": {
+          "code_revised": {
+            "failure_penalized_recovery": 0.4663024135695544,
+            "families": 48,
+            "recovery": 0.4663024135695544
+          },
+          "grid_revised": {
+            "failure_penalized_recovery": 0.5216572445247041,
+            "families": 48,
+            "recovery": 0.5216572445247041
+          },
+          "mean_supplied": {
+            "failure_penalized_recovery": 0.028182245224864122,
+            "families": 48,
+            "recovery": 0.028182245224864122
+          },
+          "off": {
+            "failure_penalized_recovery": 0.0,
+            "families": 48,
+            "recovery": 0.0
+          },
+          "spline_revised": {
+            "failure_penalized_recovery": 0.5542548776802354,
+            "families": 48,
+            "recovery": 0.5542548776802354
+          },
+          "temporal": {
+            "failure_penalized_recovery": 0.7257742829331264,
+            "families": 48,
+            "recovery": 0.7257742829331264
+          }
+        },
+        "reference_valid": 48,
+        "valid": {
+          "code_revised": 48,
+          "grid_revised": 48,
+          "mean_supplied": 48,
+          "off": 48,
+          "spline_revised": 48,
+          "temporal": 48
+        }
+      }
+    }
+  },
+  "render_receipts": {
+    "accepted": 11767,
+    "rejected": 106
+  },
+  "temporal": {
+    "corpus": {
+      "mean_trace_mae": 0.2980147451951362,
+      "trace_correlation": 0.03683890293883903,
+      "trace_mae": 0.42917148907572483
+    },
+    "simple": {
+      "mean_trace_mae": 0.298798052754378,
+      "trace_correlation": 0.9516617076062256,
+      "trace_mae": 0.07788875655189993
+    }
+  }
+}
