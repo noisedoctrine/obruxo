@@ -1,0 +1,47 @@
+{
+  "available": {
+    "controlled_hosts": {
+      "dev": 20,
+      "test": 25,
+      "train": 209
+    },
+    "curve_donors": {
+      "dev": 81,
+      "test": 56,
+      "train": 414
+    },
+    "untouched_candidates": 5
+  },
+  "dev": {
+    "audible_roots": 12,
+    "examples": 14,
+    "families": 14,
+    "roots": 14
+  },
+  "rejections": {
+    "dev:source or muted transfer rejected": 3,
+    "dev:source rejected": 3,
+    "test:source or muted transfer rejected": 1,
+    "test:source rejected": 6,
+    "train:source rejected": 34,
+    "untouched:source rejected": 1
+  },
+  "test": {
+    "audible_roots": 18,
+    "examples": 18,
+    "families": 18,
+    "roots": 18
+  },
+  "train": {
+    "audible_roots": 0,
+    "examples": 239,
+    "families": 126,
+    "roots": 126
+  },
+  "untouched": {
+    "audible_roots": 4,
+    "examples": 4,
+    "families": 4,
+    "roots": 4
+  }
+}

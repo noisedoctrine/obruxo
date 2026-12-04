@@ -1,0 +1,260 @@
+{
+  "native": {
+    "controlled": {
+      "arms": {
+        "grid:193": {
+          "recovery": -0.015709725422858423,
+          "mae": 0.30304764707883197,
+          "accepted": 36,
+          "recovery_with_failures": -0.015709725422858423
+        },
+        "grid:733": {
+          "recovery": -0.0732023050330266,
+          "mae": 0.3176089881194962,
+          "accepted": 36,
+          "recovery_with_failures": -0.0732023050330266
+        },
+        "code:193": {
+          "recovery": -0.10045171714754875,
+          "mae": 0.38990720444255406,
+          "accepted": 36,
+          "recovery_with_failures": -0.10045171714754875
+        },
+        "code:733": {
+          "recovery": 0.01153583744786768,
+          "mae": 0.3722318137685458,
+          "accepted": 36,
+          "recovery_with_failures": 0.01153583744786768
+        },
+        "true_grid": {
+          "recovery": 0.8017829405447663,
+          "mae": null,
+          "accepted": 36,
+          "recovery_with_failures": 0.8017829405447663
+        },
+        "true_code": {
+          "recovery": 0.6350624997684233,
+          "mae": null,
+          "accepted": 36,
+          "recovery_with_failures": 0.6350624997684233
+        }
+      },
+      "comparisons": {
+        "193": {
+          "difference": -0.08474199172469032,
+          "interval": [
+            -0.32112349457341127,
+            0.12596068373878658
+          ],
+          "groups": 18,
+          "gap_difference": -0.08197844905165276,
+          "gap_interval": [
+            -0.3257543048128242,
+            0.167343187660946
+          ]
+        },
+        "733": {
+          "difference": 0.08473814248089429,
+          "interval": [
+            -0.10242222591234532,
+            0.26409077572520073
+          ],
+          "groups": 18,
+          "gap_difference": -0.25145858325723724,
+          "gap_interval": [
+            -0.4702492505875802,
+            -0.05171532854022728
+          ]
+        }
+      },
+      "roots": 18,
+      "paired_views": 36,
+      "audible_views": 36
+    },
+    "untouched": {
+      "arms": {
+        "grid:193": {
+          "recovery": -0.7282309421971482,
+          "mae": 0.3038216196000576,
+          "accepted": 8,
+          "recovery_with_failures": -0.7282309421971482
+        },
+        "grid:733": {
+          "recovery": -0.5073617250884686,
+          "mae": 0.31480124592781067,
+          "accepted": 8,
+          "recovery_with_failures": -0.5073617250884686
+        },
+        "code:193": {
+          "recovery": -0.032062414223647195,
+          "mae": 0.26476943865418434,
+          "accepted": 8,
+          "recovery_with_failures": -0.032062414223647195
+        },
+        "code:733": {
+          "recovery": -0.1769539969313887,
+          "mae": 0.257393553853035,
+          "accepted": 8,
+          "recovery_with_failures": -0.1769539969313887
+        },
+        "true_grid": {
+          "recovery": 0.4797420088780493,
+          "mae": null,
+          "accepted": 8,
+          "recovery_with_failures": 0.4797420088780493
+        },
+        "true_code": {
+          "recovery": 0.2848174342664751,
+          "mae": null,
+          "accepted": 8,
+          "recovery_with_failures": 0.2848174342664751
+        }
+      },
+      "comparisons": {
+        "193": {
+          "difference": 0.696168527973501,
+          "interval": [
+            0.0010470406531485291,
+            10.547625719989252
+          ],
+          "groups": 4,
+          "gap_difference": -0.8910931025850749,
+          "gap_interval": [
+            -11.216291607005827,
+            -0.134814452871376
+          ]
+        },
+        "733": {
+          "difference": 0.33040772815707986,
+          "interval": [
+            -0.04450177367913531,
+            5.36900469310195
+          ],
+          "groups": 4,
+          "gap_difference": -0.5253323027686541,
+          "gap_interval": [
+            -6.037670580118524,
+            -0.08802219047366049
+          ]
+        }
+      },
+      "roots": 4,
+      "paired_views": 8,
+      "audible_views": 8
+    }
+  },
+  "paper": {
+    "code:193": {
+      "mae": 0.26353633403778076,
+      "mss": 1.6437629340216517,
+      "pcc": 0.35296499729156494,
+      "rmse": 0.3156593441963196
+    },
+    "code:733": {
+      "mae": 0.2630302309989929,
+      "mss": 1.625642002094537,
+      "pcc": 0.19070979952812195,
+      "rmse": 0.318537175655365
+    },
+    "code_oracle": {
+      "mae": 0.03359690308570862,
+      "mss": 1.4266443005762994,
+      "pcc": 0.9711490869522095,
+      "rmse": 0.04521798714995384
+    },
+    "grid:193": {
+      "mae": 0.17636990547180176,
+      "mss": 1.3524129469878972,
+      "pcc": 0.6594955325126648,
+      "rmse": 0.21500305831432343
+    },
+    "grid:733": {
+      "mae": 0.17330391705036163,
+      "mss": 1.3562219883315265,
+      "pcc": 0.664284348487854,
+      "rmse": 0.21218805015087128
+    },
+    "grid_oracle": {
+      "mae": 0.0017477470682933927,
+      "mss": 1.4116148045286536,
+      "pcc": 0.9945907592773438,
+      "rmse": 0.007813152857124805
+    },
+    "published_reproduction": {
+      "mae": 0.17082393169403076,
+      "mss": 1.3504420425742865,
+      "pcc": 0.6906923651695251,
+      "rmse": 0.20865999162197113
+    },
+    "shuffled_target": {
+      "mae": 0.38080161809921265,
+      "mss": 1.9707255703397095,
+      "pcc": 0.02741961181163788,
+      "rmse": 0.4519878029823303
+    },
+    "time:193": {
+      "mae": 0.30928725004196167,
+      "mss": 1.8227226133458316,
+      "pcc": -0.0008315811865031719,
+      "rmse": 0.3423979878425598
+    },
+    "time:733": {
+      "mae": 0.30932629108428955,
+      "mss": 1.8362942291423678,
+      "pcc": 0.004979771561920643,
+      "rmse": 0.3424672484397888
+    }
+  },
+  "paper_paired": {
+    "193": {
+      "difference": -0.30653056906828624,
+      "interval": [
+        -0.34066818563720785,
+        -0.2727748408868988
+      ],
+      "groups": 52,
+      "gap_difference": 0.055317274074325844,
+      "gap_interval": [
+        0.04232975497975917,
+        0.06752579031736161
+      ]
+    },
+    "733": {
+      "difference": -0.4735745412925212,
+      "interval": [
+        -0.5546209710839988,
+        -0.3987020858156407
+      ],
+      "groups": 52,
+      "gap_difference": 0.05787714042307301,
+      "gap_interval": [
+        0.04481137626381896,
+        0.07144012909725442
+      ]
+    }
+  },
+  "training": {
+    "ddsp": 5100,
+    "native": 4.873205099996994
+  },
+  "recovery": {
+    "reason": "Windows Modern Standby interrupted the original DDSP loop and its previous elapsed timer included suspend time.",
+    "ddsp_started_at": "2026-12-01T20:18:31Z",
+    "windows_modern_standby_event_id": 506,
+    "entered_standby_at": "2026-12-01T21:43:14Z",
+    "last_pre_resume_power_event_at": "2026-12-01T21:43:21Z",
+    "windows_resume_event_id": 507,
+    "resumed_at": "2026-12-02T04:50:14Z",
+    "unadjusted_ddsp_elapsed_seconds": 30702.11,
+    "charged_ddsp_seconds": 5100,
+    "charge_basis": "Upper bound rounded up from initial stage start to the last pre-resume power transition, plus allowance for timestamp rounding and same-second exit after resume.",
+    "reused": [
+      "ddsp-heads.pt",
+      "ddsp-curves.json",
+      "ddsp-features.pt",
+      "native-plan.pt",
+      "native-cache"
+    ],
+    "scored": "Existing DDSP development-selected checkpoints. No additional DDSP training after the interruption."
+  }
+}
