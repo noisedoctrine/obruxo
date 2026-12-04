@@ -1,0 +1,178 @@
+{
+  "confirmation/add/200": {
+    "paired": {
+      "cases": 163,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 45,
+      "family_mean": 0.0
+    }
+  },
+  "confirmation/add/201": {
+    "paired": {
+      "cases": 163,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 45,
+      "family_mean": 0.0
+    }
+  },
+  "confirmation/move/200": {
+    "paired": {
+      "cases": 94,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 45,
+      "family_mean": 0.0
+    }
+  },
+  "confirmation/move/201": {
+    "paired": {
+      "cases": 94,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 45,
+      "family_mean": 0.0
+    }
+  },
+  "confirmation/remove/200": {
+    "paired": {
+      "cases": 3,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 2,
+      "family_mean": 0.0
+    }
+  },
+  "confirmation/remove/201": {
+    "paired": {
+      "cases": 3,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 2,
+      "family_mean": 0.0
+    }
+  },
+  "confirmation/repeat/200": {
+    "paired": {
+      "cases": 48,
+      "ci95": [
+        0.07658333333333334,
+        0.37
+      ],
+      "families": 25,
+      "family_mean": 0.2033333333333333
+    }
+  },
+  "confirmation/repeat/201": {
+    "paired": {
+      "cases": 48,
+      "ci95": [
+        -0.22,
+        0.15333333333333335
+      ],
+      "families": 25,
+      "family_mean": -0.03333333333333334
+    }
+  },
+  "test/add/200": {
+    "paired": {
+      "cases": 480,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 93,
+      "family_mean": 0.0
+    }
+  },
+  "test/add/201": {
+    "paired": {
+      "cases": 480,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 93,
+      "family_mean": 0.0
+    }
+  },
+  "test/move/200": {
+    "paired": {
+      "cases": 283,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 93,
+      "family_mean": 0.0
+    }
+  },
+  "test/move/201": {
+    "paired": {
+      "cases": 283,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 93,
+      "family_mean": 0.0
+    }
+  },
+  "test/remove/200": {
+    "paired": {
+      "cases": 16,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 15,
+      "family_mean": 0.0
+    }
+  },
+  "test/remove/201": {
+    "paired": {
+      "cases": 16,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 15,
+      "family_mean": 0.0
+    }
+  },
+  "test/repeat/200": {
+    "paired": {
+      "cases": 47,
+      "ci95": [
+        0.16272435897435897,
+        0.49621794871794866
+      ],
+      "families": 26,
+      "family_mean": 0.3166666666666667
+    }
+  },
+  "test/repeat/201": {
+    "paired": {
+      "cases": 47,
+      "ci95": [
+        -0.44102564102564096,
+        -0.12551282051282062
+      ],
+      "families": 26,
+      "family_mean": -0.27435897435897433
+    }
+  }
+}

@@ -1,0 +1,1448 @@
+{
+  "confirmation": {
+    "audio": {
+      "edited": {
+        "arms": {
+          "baseline-200": {
+            "median_recovery": -0.3217555789803854,
+            "median_spectral_error": 0.012898808761228675,
+            "n_renders": 236
+          },
+          "baseline-201": {
+            "median_recovery": -0.7115588355249158,
+            "median_spectral_error": 0.014821384209471142,
+            "n_renders": 238
+          },
+          "paired-200": {
+            "median_recovery": -0.7275985617368215,
+            "median_spectral_error": 0.017610759583017097,
+            "n_renders": 236
+          },
+          "paired-201": {
+            "median_recovery": -0.08002212737773351,
+            "median_spectral_error": 0.009430635733659917,
+            "n_renders": 237
+          }
+        },
+        "n_audible_complete": 93,
+        "n_total": 263
+      },
+      "edited_two_oscillators": {
+        "arms": {
+          "baseline-200": {
+            "median_recovery": -0.5588045162701076,
+            "median_spectral_error": 0.006096141596721136,
+            "n_renders": 87
+          },
+          "baseline-201": {
+            "median_recovery": -0.7806964371953327,
+            "median_spectral_error": 0.008516772171399548,
+            "n_renders": 87
+          },
+          "paired-200": {
+            "median_recovery": -2.4050325856987644,
+            "median_spectral_error": 0.012214904646832567,
+            "n_renders": 87
+          },
+          "paired-201": {
+            "median_recovery": -0.22460072338828319,
+            "median_spectral_error": 0.0042195296218102306,
+            "n_renders": 87
+          }
+        },
+        "n_audible_complete": 29,
+        "n_total": 96
+      },
+      "native": {
+        "arms": {
+          "baseline-200": {
+            "median_recovery": -0.24341967721159963,
+            "median_spectral_error": 0.07074083874742183,
+            "n_renders": 85
+          },
+          "baseline-201": {
+            "median_recovery": -0.3687203490469758,
+            "median_spectral_error": 0.05861018285043162,
+            "n_renders": 85
+          },
+          "paired-200": {
+            "median_recovery": -0.2959370420659879,
+            "median_spectral_error": 0.0716330640483001,
+            "n_renders": 86
+          },
+          "paired-201": {
+            "median_recovery": -0.32074504523047664,
+            "median_spectral_error": 0.07103320638774246,
+            "n_renders": 86
+          }
+        },
+        "n_audible_complete": 6,
+        "n_total": 96
+      },
+      "two_oscillators": {
+        "arms": {
+          "baseline-200": {
+            "median_recovery": -0.5588045162701076,
+            "median_spectral_error": 0.006096141596721136,
+            "n_renders": 87
+          },
+          "baseline-201": {
+            "median_recovery": -0.7806964371953327,
+            "median_spectral_error": 0.008516772171399548,
+            "n_renders": 87
+          },
+          "paired-200": {
+            "median_recovery": -2.4050325856987644,
+            "median_spectral_error": 0.012214904646832567,
+            "n_renders": 87
+          },
+          "paired-201": {
+            "median_recovery": -0.22460072338828319,
+            "median_spectral_error": 0.0042195296218102306,
+            "n_renders": 87
+          }
+        },
+        "n_audible_complete": 29,
+        "n_total": 96
+      },
+      "two_oscillators_A": {
+        "arms": {
+          "baseline-200": {
+            "median_recovery": -0.4769226761183536,
+            "median_spectral_error": 0.006051619549641385,
+            "n_renders": 29
+          },
+          "baseline-201": {
+            "median_recovery": -0.6365958652522541,
+            "median_spectral_error": 0.004678476355784184,
+            "n_renders": 29
+          },
+          "paired-200": {
+            "median_recovery": -1.32588398241466,
+            "median_spectral_error": 0.012214904646832567,
+            "n_renders": 29
+          },
+          "paired-201": {
+            "median_recovery": -0.40853846883762546,
+            "median_spectral_error": 0.004133336885613637,
+            "n_renders": 29
+          }
+        },
+        "n_audible_complete": 9,
+        "n_total": 32
+      },
+      "two_oscillators_B": {
+        "arms": {
+          "baseline-200": {
+            "median_recovery": -0.7376148242723949,
+            "median_spectral_error": 0.005497479424906771,
+            "n_renders": 29
+          },
+          "baseline-201": {
+            "median_recovery": -1.644656630290283,
+            "median_spectral_error": 0.010864807137769585,
+            "n_renders": 29
+          },
+          "paired-200": {
+            "median_recovery": -3.7632962974680946,
+            "median_spectral_error": 0.01206134014701421,
+            "n_renders": 29
+          },
+          "paired-201": {
+            "median_recovery": -0.26465273256333866,
+            "median_spectral_error": 0.0066609993344795265,
+            "n_renders": 29
+          }
+        },
+        "n_audible_complete": 10,
+        "n_total": 32
+      },
+      "two_oscillators_both": {
+        "arms": {
+          "baseline-200": {
+            "median_recovery": -0.4649867703226025,
+            "median_spectral_error": 0.006503257712748994,
+            "n_renders": 29
+          },
+          "baseline-201": {
+            "median_recovery": -0.682462270835222,
+            "median_spectral_error": 0.006521814909618055,
+            "n_renders": 29
+          },
+          "paired-200": {
+            "median_recovery": -2.207216623642799,
+            "median_spectral_error": 0.012002522041365073,
+            "n_renders": 29
+          },
+          "paired-201": {
+            "median_recovery": -0.13109495645033664,
+            "median_spectral_error": 0.004078514919486201,
+            "n_renders": 29
+          }
+        },
+        "n_audible_complete": 10,
+        "n_total": 32
+      }
+    },
+    "graph": {
+      "baseline-200": {
+        "edited": {
+          "component_recall": 0.6480446927374302,
+          "control_recall": 0.4134078212290503,
+          "count": 0.09125475285171103,
+          "count_mae": 1.3878326996197718,
+          "depth_mae_on_hits": 0.19647712577733228,
+          "exact": 0.0,
+          "f1": 0.12256267409470752,
+          "n": 263,
+          "oscillator_set": 0.21673003802281368,
+          "precision": 0.0917941585535466,
+          "predicted_routes": 719,
+          "recall": 0.18435754189944134,
+          "routes": 358,
+          "sign_accuracy_on_hits": 0.5151515151515151,
+          "source_recall": 0.3770949720670391
+        },
+        "edited_two_oscillators": {
+          "component_recall": 0.7428571428571429,
+          "control_recall": 0.39285714285714285,
+          "count": 0.125,
+          "count_mae": 1.3229166666666667,
+          "depth_mae_on_hits": 0.239326681438564,
+          "exact": 0.0,
+          "f1": 0.12839506172839507,
+          "n": 96,
+          "oscillator_set": 0.2916666666666667,
+          "precision": 0.09811320754716982,
+          "predicted_routes": 265,
+          "recall": 0.18571428571428572,
+          "routes": 140,
+          "sign_accuracy_on_hits": 0.4230769230769231,
+          "source_recall": 0.36428571428571427
+        },
+        "native": {
+          "component_recall": 0.5384615384615384,
+          "control_recall": 0.8461538461538461,
+          "count": 0.0,
+          "count_mae": 2.5833333333333335,
+          "depth_mae_on_hits": 0.06532101929187774,
+          "exact": 0.0,
+          "f1": 0.014598540145985401,
+          "n": 96,
+          "oscillator_set": 0.0,
+          "precision": 0.007662835249042145,
+          "predicted_routes": 261,
+          "recall": 0.15384615384615385,
+          "routes": 13,
+          "sign_accuracy_on_hits": 1.0,
+          "source_recall": 0.3076923076923077
+        },
+        "two_oscillators": {
+          "component_recall": 0.7428571428571429,
+          "control_recall": 0.39285714285714285,
+          "count": 0.125,
+          "count_mae": 1.3229166666666667,
+          "depth_mae_on_hits": 0.239326681438564,
+          "exact": 0.0,
+          "f1": 0.12839506172839507,
+          "n": 96,
+          "oscillator_set": 0.2916666666666667,
+          "precision": 0.09811320754716982,
+          "predicted_routes": 265,
+          "recall": 0.18571428571428572,
+          "routes": 140,
+          "sign_accuracy_on_hits": 0.4230769230769231,
+          "source_recall": 0.36428571428571427
+        },
+        "two_oscillators_A": {
+          "component_recall": 0.6388888888888888,
+          "control_recall": 0.4722222222222222,
+          "count": 0.03125,
+          "count_mae": 1.65625,
+          "depth_mae_on_hits": 0.2645263264242615,
+          "exact": 0.0,
+          "f1": 0.128,
+          "n": 32,
+          "oscillator_set": 0.0625,
+          "precision": 0.0898876404494382,
+          "predicted_routes": 89,
+          "recall": 0.2222222222222222,
+          "routes": 36,
+          "sign_accuracy_on_hits": 0.375,
+          "source_recall": 0.4444444444444444
+        },
+        "two_oscillators_B": {
+          "component_recall": 0.75,
+          "control_recall": 0.3888888888888889,
+          "count": 0.03125,
+          "count_mae": 1.625,
+          "depth_mae_on_hits": 0.217877165578827,
+          "exact": 0.0,
+          "f1": 0.0967741935483871,
+          "n": 32,
+          "oscillator_set": 0.0625,
+          "precision": 0.06818181818181818,
+          "predicted_routes": 88,
+          "recall": 0.16666666666666666,
+          "routes": 36,
+          "sign_accuracy_on_hits": 0.5,
+          "source_recall": 0.3611111111111111
+        },
+        "two_oscillators_both": {
+          "component_recall": 0.7941176470588235,
+          "control_recall": 0.35294117647058826,
+          "count": 0.3125,
+          "count_mae": 0.6875,
+          "depth_mae_on_hits": 0.23325167604463415,
+          "exact": 0.0,
+          "f1": 0.15384615384615385,
+          "n": 32,
+          "oscillator_set": 0.75,
+          "precision": 0.13636363636363635,
+          "predicted_routes": 88,
+          "recall": 0.17647058823529413,
+          "routes": 68,
+          "sign_accuracy_on_hits": 0.4166666666666667,
+          "source_recall": 0.3235294117647059
+        }
+      },
+      "baseline-201": {
+        "edited": {
+          "component_recall": 0.776536312849162,
+          "control_recall": 0.4022346368715084,
+          "count": 0.034220532319391636,
+          "count_mae": 1.688212927756654,
+          "depth_mae_on_hits": 0.1756976203097163,
+          "exact": 0.0,
+          "f1": 0.15025906735751296,
+          "n": 263,
+          "oscillator_set": 0.1634980988593156,
+          "precision": 0.10875,
+          "predicted_routes": 800,
+          "recall": 0.2430167597765363,
+          "routes": 358,
+          "sign_accuracy_on_hits": 0.5632183908045977,
+          "source_recall": 0.3854748603351955
+        },
+        "edited_two_oscillators": {
+          "component_recall": 0.9071428571428571,
+          "control_recall": 0.4357142857142857,
+          "count": 0.041666666666666664,
+          "count_mae": 1.5729166666666667,
+          "depth_mae_on_hits": 0.1764349082699957,
+          "exact": 0.0,
+          "f1": 0.19489559164733178,
+          "n": 96,
+          "oscillator_set": 0.3020833333333333,
+          "precision": 0.14432989690721648,
+          "predicted_routes": 291,
+          "recall": 0.3,
+          "routes": 140,
+          "sign_accuracy_on_hits": 0.4523809523809524,
+          "source_recall": 0.45
+        },
+        "native": {
+          "component_recall": 0.6153846153846154,
+          "control_recall": 0.5384615384615384,
+          "count": 0.0,
+          "count_mae": 2.90625,
+          "depth_mae_on_hits": 0.11086977285798638,
+          "exact": 0.0,
+          "f1": 0.02622950819672131,
+          "n": 96,
+          "oscillator_set": 0.0,
+          "precision": 0.0136986301369863,
+          "predicted_routes": 292,
+          "recall": 0.3076923076923077,
+          "routes": 13,
+          "sign_accuracy_on_hits": 1.0,
+          "source_recall": 0.3076923076923077
+        },
+        "two_oscillators": {
+          "component_recall": 0.9071428571428571,
+          "control_recall": 0.4357142857142857,
+          "count": 0.041666666666666664,
+          "count_mae": 1.5729166666666667,
+          "depth_mae_on_hits": 0.1764349082699957,
+          "exact": 0.0,
+          "f1": 0.19489559164733178,
+          "n": 96,
+          "oscillator_set": 0.3020833333333333,
+          "precision": 0.14432989690721648,
+          "predicted_routes": 291,
+          "recall": 0.3,
+          "routes": 140,
+          "sign_accuracy_on_hits": 0.4523809523809524,
+          "source_recall": 0.45
+        },
+        "two_oscillators_A": {
+          "component_recall": 0.9444444444444444,
+          "control_recall": 0.4444444444444444,
+          "count": 0.0,
+          "count_mae": 1.90625,
+          "depth_mae_on_hits": 0.18714625763935502,
+          "exact": 0.0,
+          "f1": 0.15037593984962405,
+          "n": 32,
+          "oscillator_set": 0.0,
+          "precision": 0.10309278350515463,
+          "predicted_routes": 97,
+          "recall": 0.2777777777777778,
+          "routes": 36,
+          "sign_accuracy_on_hits": 0.5,
+          "source_recall": 0.3888888888888889
+        },
+        "two_oscillators_B": {
+          "component_recall": 0.8333333333333334,
+          "control_recall": 0.4722222222222222,
+          "count": 0.0,
+          "count_mae": 1.90625,
+          "depth_mae_on_hits": 0.15489148370166947,
+          "exact": 0.0,
+          "f1": 0.16541353383458646,
+          "n": 32,
+          "oscillator_set": 0.0,
+          "precision": 0.1134020618556701,
+          "predicted_routes": 97,
+          "recall": 0.3055555555555556,
+          "routes": 36,
+          "sign_accuracy_on_hits": 0.45454545454545453,
+          "source_recall": 0.4444444444444444
+        },
+        "two_oscillators_both": {
+          "component_recall": 0.9264705882352942,
+          "control_recall": 0.4117647058823529,
+          "count": 0.125,
+          "count_mae": 0.90625,
+          "depth_mae_on_hits": 0.18261891667751923,
+          "exact": 0.0,
+          "f1": 0.2545454545454545,
+          "n": 32,
+          "oscillator_set": 0.90625,
+          "precision": 0.21649484536082475,
+          "predicted_routes": 97,
+          "recall": 0.3088235294117647,
+          "routes": 68,
+          "sign_accuracy_on_hits": 0.42857142857142855,
+          "source_recall": 0.4852941176470588
+        }
+      },
+      "paired-200": {
+        "edited": {
+          "component_recall": 0.5949720670391061,
+          "control_recall": 0.33798882681564246,
+          "count": 0.07984790874524715,
+          "count_mae": 1.5399239543726235,
+          "depth_mae_on_hits": 0.1385328674845678,
+          "exact": 0.0038022813688212928,
+          "f1": 0.10366398570151922,
+          "n": 263,
+          "oscillator_set": 0.2623574144486692,
+          "precision": 0.07621550591327202,
+          "predicted_routes": 761,
+          "recall": 0.16201117318435754,
+          "routes": 358,
+          "sign_accuracy_on_hits": 0.5,
+          "source_recall": 0.3324022346368715
+        },
+        "edited_two_oscillators": {
+          "component_recall": 0.6285714285714286,
+          "control_recall": 0.37142857142857144,
+          "count": 0.08333333333333333,
+          "count_mae": 1.5729166666666667,
+          "depth_mae_on_hits": 0.14472175668896983,
+          "exact": 0.0,
+          "f1": 0.12529002320185614,
+          "n": 96,
+          "oscillator_set": 0.28125,
+          "precision": 0.09278350515463918,
+          "predicted_routes": 291,
+          "recall": 0.19285714285714287,
+          "routes": 140,
+          "sign_accuracy_on_hits": 0.37037037037037035,
+          "source_recall": 0.35714285714285715
+        },
+        "native": {
+          "component_recall": 0.6923076923076923,
+          "control_recall": 0.5384615384615384,
+          "count": 0.0,
+          "count_mae": 2.7708333333333335,
+          "depth_mae_on_hits": 0.021531955997149157,
+          "exact": 0.0,
+          "f1": 0.02054794520547945,
+          "n": 96,
+          "oscillator_set": 0.010416666666666666,
+          "precision": 0.010752688172043012,
+          "predicted_routes": 279,
+          "recall": 0.23076923076923078,
+          "routes": 13,
+          "sign_accuracy_on_hits": 1.0,
+          "source_recall": 0.3076923076923077
+        },
+        "two_oscillators": {
+          "component_recall": 0.6285714285714286,
+          "control_recall": 0.37142857142857144,
+          "count": 0.08333333333333333,
+          "count_mae": 1.5729166666666667,
+          "depth_mae_on_hits": 0.14472175668896983,
+          "exact": 0.0,
+          "f1": 0.12529002320185614,
+          "n": 96,
+          "oscillator_set": 0.28125,
+          "precision": 0.09278350515463918,
+          "predicted_routes": 291,
+          "recall": 0.19285714285714287,
+          "routes": 140,
+          "sign_accuracy_on_hits": 0.37037037037037035,
+          "source_recall": 0.35714285714285715
+        },
+        "two_oscillators_A": {
+          "component_recall": 0.6666666666666666,
+          "control_recall": 0.4444444444444444,
+          "count": 0.0,
+          "count_mae": 1.875,
+          "depth_mae_on_hits": 0.13365987942714141,
+          "exact": 0.0,
+          "f1": 0.13636363636363635,
+          "n": 32,
+          "oscillator_set": 0.3125,
+          "precision": 0.09375,
+          "predicted_routes": 96,
+          "recall": 0.25,
+          "routes": 36,
+          "sign_accuracy_on_hits": 0.3333333333333333,
+          "source_recall": 0.4166666666666667
+        },
+        "two_oscillators_B": {
+          "component_recall": 0.5277777777777778,
+          "control_recall": 0.4444444444444444,
+          "count": 0.0,
+          "count_mae": 1.96875,
+          "depth_mae_on_hits": 0.11583976441807733,
+          "exact": 0.0,
+          "f1": 0.1037037037037037,
+          "n": 32,
+          "oscillator_set": 0.125,
+          "precision": 0.0707070707070707,
+          "predicted_routes": 99,
+          "recall": 0.19444444444444445,
+          "routes": 36,
+          "sign_accuracy_on_hits": 0.5714285714285714,
+          "source_recall": 0.3888888888888889
+        },
+        "two_oscillators_both": {
+          "component_recall": 0.6617647058823529,
+          "control_recall": 0.29411764705882354,
+          "count": 0.25,
+          "count_mae": 0.875,
+          "depth_mae_on_hits": 0.17215183316648822,
+          "exact": 0.0,
+          "f1": 0.13414634146341464,
+          "n": 32,
+          "oscillator_set": 0.40625,
+          "precision": 0.11458333333333333,
+          "predicted_routes": 96,
+          "recall": 0.16176470588235295,
+          "routes": 68,
+          "sign_accuracy_on_hits": 0.2727272727272727,
+          "source_recall": 0.3088235294117647
+        }
+      },
+      "paired-201": {
+        "edited": {
+          "component_recall": 0.5139664804469274,
+          "control_recall": 0.3016759776536313,
+          "count": 0.5665399239543726,
+          "count_mae": 0.4828897338403042,
+          "depth_mae_on_hits": 0.16965843660869395,
+          "exact": 0.07604562737642585,
+          "f1": 0.1261744966442953,
+          "n": 263,
+          "oscillator_set": 0.39543726235741444,
+          "precision": 0.12144702842377261,
+          "predicted_routes": 387,
+          "recall": 0.13128491620111732,
+          "routes": 358,
+          "sign_accuracy_on_hits": 0.6808510638297872,
+          "source_recall": 0.23743016759776536
+        },
+        "edited_two_oscillators": {
+          "component_recall": 0.55,
+          "control_recall": 0.2571428571428571,
+          "count": 0.4895833333333333,
+          "count_mae": 0.59375,
+          "depth_mae_on_hits": 0.14746095669485768,
+          "exact": 0.041666666666666664,
+          "f1": 0.10238907849829351,
+          "n": 96,
+          "oscillator_set": 0.3229166666666667,
+          "precision": 0.09803921568627451,
+          "predicted_routes": 153,
+          "recall": 0.10714285714285714,
+          "routes": 140,
+          "sign_accuracy_on_hits": 0.7333333333333333,
+          "source_recall": 0.2571428571428571
+        },
+        "native": {
+          "component_recall": 0.3076923076923077,
+          "control_recall": 0.46153846153846156,
+          "count": 0.041666666666666664,
+          "count_mae": 1.375,
+          "depth_mae_on_hits": 0.09741452783346176,
+          "exact": 0.0,
+          "f1": 0.02564102564102564,
+          "n": 96,
+          "oscillator_set": 0.0,
+          "precision": 0.013986013986013986,
+          "predicted_routes": 143,
+          "recall": 0.15384615384615385,
+          "routes": 13,
+          "sign_accuracy_on_hits": 1.0,
+          "source_recall": 0.23076923076923078
+        },
+        "two_oscillators": {
+          "component_recall": 0.55,
+          "control_recall": 0.2571428571428571,
+          "count": 0.4895833333333333,
+          "count_mae": 0.59375,
+          "depth_mae_on_hits": 0.14746095669485768,
+          "exact": 0.041666666666666664,
+          "f1": 0.10238907849829351,
+          "n": 96,
+          "oscillator_set": 0.3229166666666667,
+          "precision": 0.09803921568627451,
+          "predicted_routes": 153,
+          "recall": 0.10714285714285714,
+          "routes": 140,
+          "sign_accuracy_on_hits": 0.7333333333333333,
+          "source_recall": 0.2571428571428571
+        },
+        "two_oscillators_A": {
+          "component_recall": 0.9166666666666666,
+          "control_recall": 0.3611111111111111,
+          "count": 0.59375,
+          "count_mae": 0.53125,
+          "depth_mae_on_hits": 0.14934452409555488,
+          "exact": 0.125,
+          "f1": 0.16091954022988506,
+          "n": 32,
+          "oscillator_set": 0.84375,
+          "precision": 0.13725490196078433,
+          "predicted_routes": 51,
+          "recall": 0.19444444444444445,
+          "routes": 36,
+          "sign_accuracy_on_hits": 0.7142857142857143,
+          "source_recall": 0.3611111111111111
+        },
+        "two_oscillators_B": {
+          "component_recall": 0.19444444444444445,
+          "control_recall": 0.2777777777777778,
+          "count": 0.5625,
+          "count_mae": 0.53125,
+          "depth_mae_on_hits": 0.14286186516284943,
+          "exact": 0.0,
+          "f1": 0.022988505747126436,
+          "n": 32,
+          "oscillator_set": 0.0,
+          "precision": 0.0196078431372549,
+          "predicted_routes": 51,
+          "recall": 0.027777777777777776,
+          "routes": 36,
+          "sign_accuracy_on_hits": 1.0,
+          "source_recall": 0.2222222222222222
+        },
+        "two_oscillators_both": {
+          "component_recall": 0.5441176470588235,
+          "control_recall": 0.19117647058823528,
+          "count": 0.3125,
+          "count_mae": 0.71875,
+          "depth_mae_on_hits": 0.1462344023701617,
+          "exact": 0.0,
+          "f1": 0.11764705882352941,
+          "n": 32,
+          "oscillator_set": 0.125,
+          "precision": 0.13725490196078433,
+          "predicted_routes": 51,
+          "recall": 0.10294117647058823,
+          "routes": 68,
+          "sign_accuracy_on_hits": 0.7142857142857143,
+          "source_recall": 0.22058823529411764
+        }
+      }
+    },
+    "repeat_panel": {
+      "accepted": 48,
+      "requested": 48
+    }
+  },
+  "test": {
+    "audio": {
+      "edited": {
+        "arms": {
+          "baseline-200": {
+            "median_recovery": -0.07148934840933152,
+            "median_spectral_error": 0.012822024283367062,
+            "n_renders": 711
+          },
+          "baseline-201": {
+            "median_recovery": -0.22925234107060555,
+            "median_spectral_error": 0.01837946776797821,
+            "n_renders": 710
+          },
+          "paired-200": {
+            "median_recovery": -0.2134191046093583,
+            "median_spectral_error": 0.018482754357794822,
+            "n_renders": 713
+          },
+          "paired-201": {
+            "median_recovery": -0.0066791524290312765,
+            "median_spectral_error": 0.011278408587226146,
+            "n_renders": 715
+          }
+        },
+        "n_audible_complete": 181,
+        "n_total": 786
+      },
+      "edited_two_oscillators": {
+        "arms": {
+          "baseline-200": {
+            "median_recovery": -0.03597574570419215,
+            "median_spectral_error": 0.01512782113580366,
+            "n_renders": 237
+          },
+          "baseline-201": {
+            "median_recovery": -0.10040281988055322,
+            "median_spectral_error": 0.018577911895353558,
+            "n_renders": 236
+          },
+          "paired-200": {
+            "median_recovery": -0.17671080287299668,
+            "median_spectral_error": 0.015918866537365482,
+            "n_renders": 240
+          },
+          "paired-201": {
+            "median_recovery": -0.003048142265057452,
+            "median_spectral_error": 0.010597452532781753,
+            "n_renders": 238
+          }
+        },
+        "n_audible_complete": 52,
+        "n_total": 262
+      },
+      "native": {
+        "arms": {
+          "baseline-200": {
+            "median_recovery": -0.011506019246351862,
+            "median_spectral_error": 0.019214142637924665,
+            "n_renders": 266
+          },
+          "baseline-201": {
+            "median_recovery": -0.011275157601161157,
+            "median_spectral_error": 0.021879787537521914,
+            "n_renders": 265
+          },
+          "paired-200": {
+            "median_recovery": -0.036346822344117236,
+            "median_spectral_error": 0.020646569096392328,
+            "n_renders": 265
+          },
+          "paired-201": {
+            "median_recovery": -1.599150581554909e-05,
+            "median_spectral_error": 0.015451614996776572,
+            "n_renders": 266
+          }
+        },
+        "n_audible_complete": 17,
+        "n_total": 294
+      },
+      "native_two_oscillators": {
+        "arms": {
+          "baseline-200": {
+            "median_recovery": null,
+            "median_spectral_error": null,
+            "n_renders": 3
+          },
+          "baseline-201": {
+            "median_recovery": null,
+            "median_spectral_error": null,
+            "n_renders": 3
+          },
+          "paired-200": {
+            "median_recovery": null,
+            "median_spectral_error": null,
+            "n_renders": 3
+          },
+          "paired-201": {
+            "median_recovery": null,
+            "median_spectral_error": null,
+            "n_renders": 3
+          }
+        },
+        "n_audible_complete": 0,
+        "n_total": 3
+      },
+      "two_oscillators": {
+        "arms": {
+          "baseline-200": {
+            "median_recovery": -0.03597574570419215,
+            "median_spectral_error": 0.01512782113580366,
+            "n_renders": 240
+          },
+          "baseline-201": {
+            "median_recovery": -0.10040281988055322,
+            "median_spectral_error": 0.018577911895353558,
+            "n_renders": 239
+          },
+          "paired-200": {
+            "median_recovery": -0.17671080287299668,
+            "median_spectral_error": 0.015918866537365482,
+            "n_renders": 243
+          },
+          "paired-201": {
+            "median_recovery": -0.003048142265057452,
+            "median_spectral_error": 0.010597452532781753,
+            "n_renders": 241
+          }
+        },
+        "n_audible_complete": 52,
+        "n_total": 265
+      },
+      "two_oscillators_A": {
+        "arms": {
+          "baseline-200": {
+            "median_recovery": -0.0233099985348888,
+            "median_spectral_error": 0.01682750527461238,
+            "n_renders": 81
+          },
+          "baseline-201": {
+            "median_recovery": -0.05423975146233295,
+            "median_spectral_error": 0.018776356022728907,
+            "n_renders": 82
+          },
+          "paired-200": {
+            "median_recovery": -0.21886764465570785,
+            "median_spectral_error": 0.016416944880892025,
+            "n_renders": 83
+          },
+          "paired-201": {
+            "median_recovery": -0.0036174433507438764,
+            "median_spectral_error": 0.012203891335531862,
+            "n_renders": 82
+          }
+        },
+        "n_audible_complete": 17,
+        "n_total": 90
+      },
+      "two_oscillators_B": {
+        "arms": {
+          "baseline-200": {
+            "median_recovery": -0.12191236331916167,
+            "median_spectral_error": 0.011657948487380798,
+            "n_renders": 80
+          },
+          "baseline-201": {
+            "median_recovery": -0.3838800219156182,
+            "median_spectral_error": 0.01699778594822996,
+            "n_renders": 79
+          },
+          "paired-200": {
+            "median_recovery": -0.08094698878443762,
+            "median_spectral_error": 0.013163858788586,
+            "n_renders": 81
+          },
+          "paired-201": {
+            "median_recovery": 0.0,
+            "median_spectral_error": 0.009688580067784154,
+            "n_renders": 80
+          }
+        },
+        "n_audible_complete": 17,
+        "n_total": 88
+      },
+      "two_oscillators_both": {
+        "arms": {
+          "baseline-200": {
+            "median_recovery": -0.08450282503276285,
+            "median_spectral_error": 0.013549845710746647,
+            "n_renders": 79
+          },
+          "baseline-201": {
+            "median_recovery": -0.12450400470011058,
+            "median_spectral_error": 0.01880888694394959,
+            "n_renders": 78
+          },
+          "paired-200": {
+            "median_recovery": -0.2185380836723726,
+            "median_spectral_error": 0.014463393650398823,
+            "n_renders": 79
+          },
+          "paired-201": {
+            "median_recovery": -0.002400224934939077,
+            "median_spectral_error": 0.009911699337825878,
+            "n_renders": 79
+          }
+        },
+        "n_audible_complete": 18,
+        "n_total": 87
+      }
+    },
+    "graph": {
+      "baseline-200": {
+        "edited": {
+          "component_recall": 0.6308610400682012,
+          "control_recall": 0.46121057118499575,
+          "count": 0.14631043256997456,
+          "count_mae": 1.2697201017811706,
+          "depth_mae_on_hits": 0.18021904345699352,
+          "exact": 0.001272264631043257,
+          "f1": 0.1367259350091968,
+          "n": 786,
+          "oscillator_set": 0.19083969465648856,
+          "precision": 0.1067496409765438,
+          "predicted_routes": 2089,
+          "recall": 0.19011082693947143,
+          "routes": 1173,
+          "sign_accuracy_on_hits": 0.5650224215246636,
+          "source_recall": 0.3307757885763001
+        },
+        "edited_two_oscillators": {
+          "component_recall": 0.7486910994764397,
+          "control_recall": 0.39528795811518325,
+          "count": 0.16412213740458015,
+          "count_mae": 1.2328244274809161,
+          "depth_mae_on_hits": 0.20063676620447,
+          "exact": 0.003816793893129771,
+          "f1": 0.15598885793871867,
+          "n": 262,
+          "oscillator_set": 0.30916030534351147,
+          "precision": 0.12086330935251799,
+          "predicted_routes": 695,
+          "recall": 0.2198952879581152,
+          "routes": 382,
+          "sign_accuracy_on_hits": 0.36904761904761907,
+          "source_recall": 0.337696335078534
+        },
+        "native": {
+          "component_recall": 0.3977272727272727,
+          "control_recall": 0.5681818181818182,
+          "count": 0.02040816326530612,
+          "count_mae": 2.4047619047619047,
+          "depth_mae_on_hits": 0.11039231444592586,
+          "exact": 0.0,
+          "f1": 0.03673938002296211,
+          "n": 294,
+          "oscillator_set": 0.006802721088435374,
+          "precision": 0.020434227330779056,
+          "predicted_routes": 783,
+          "recall": 0.18181818181818182,
+          "routes": 88,
+          "sign_accuracy_on_hits": 0.8125,
+          "source_recall": 0.375
+        },
+        "native_two_oscillators": {
+          "component_recall": 0.3333333333333333,
+          "control_recall": 0.3333333333333333,
+          "count": 0.0,
+          "count_mae": 1.3333333333333333,
+          "depth_mae_on_hits": null,
+          "exact": 0.0,
+          "f1": 0.0,
+          "n": 3,
+          "oscillator_set": 0.0,
+          "precision": 0.0,
+          "predicted_routes": 7,
+          "recall": 0.0,
+          "routes": 3,
+          "sign_accuracy_on_hits": null,
+          "source_recall": 0.3333333333333333
+        },
+        "two_oscillators": {
+          "component_recall": 0.7454545454545455,
+          "control_recall": 0.3948051948051948,
+          "count": 0.16226415094339622,
+          "count_mae": 1.2339622641509433,
+          "depth_mae_on_hits": 0.20063676620447,
+          "exact": 0.0037735849056603774,
+          "f1": 0.1545538178472861,
+          "n": 265,
+          "oscillator_set": 0.30566037735849055,
+          "precision": 0.11965811965811966,
+          "predicted_routes": 702,
+          "recall": 0.21818181818181817,
+          "routes": 385,
+          "sign_accuracy_on_hits": 0.36904761904761907,
+          "source_recall": 0.33766233766233766
+        },
+        "two_oscillators_A": {
+          "component_recall": 0.693069306930693,
+          "control_recall": 0.4752475247524752,
+          "count": 0.06666666666666667,
+          "count_mae": 1.5222222222222221,
+          "depth_mae_on_hits": 0.22007782217239263,
+          "exact": 0.0,
+          "f1": 0.1592920353982301,
+          "n": 90,
+          "oscillator_set": 0.07777777777777778,
+          "precision": 0.1134453781512605,
+          "predicted_routes": 238,
+          "recall": 0.26732673267326734,
+          "routes": 101,
+          "sign_accuracy_on_hits": 0.2962962962962963,
+          "source_recall": 0.42574257425742573
+        },
+        "two_oscillators_B": {
+          "component_recall": 0.7373737373737373,
+          "control_recall": 0.41414141414141414,
+          "count": 0.06818181818181818,
+          "count_mae": 1.5227272727272727,
+          "depth_mae_on_hits": 0.18441289978008127,
+          "exact": 0.0,
+          "f1": 0.13855421686746988,
+          "n": 88,
+          "oscillator_set": 0.1590909090909091,
+          "precision": 0.09871244635193133,
+          "predicted_routes": 233,
+          "recall": 0.23232323232323232,
+          "routes": 99,
+          "sign_accuracy_on_hits": 0.4782608695652174,
+          "source_recall": 0.3434343434343434
+        },
+        "two_oscillators_both": {
+          "component_recall": 0.7783783783783784,
+          "control_recall": 0.34054054054054056,
+          "count": 0.3563218390804598,
+          "count_mae": 0.6436781609195402,
+          "depth_mae_on_hits": 0.19617324904644168,
+          "exact": 0.011494252873563218,
+          "f1": 0.16346153846153846,
+          "n": 87,
+          "oscillator_set": 0.6896551724137931,
+          "precision": 0.1471861471861472,
+          "predicted_routes": 231,
+          "recall": 0.1837837837837838,
+          "routes": 185,
+          "sign_accuracy_on_hits": 0.35294117647058826,
+          "source_recall": 0.2864864864864865
+        }
+      },
+      "baseline-201": {
+        "edited": {
+          "component_recall": 0.7203751065643649,
+          "control_recall": 0.4390451832907076,
+          "count": 0.061068702290076333,
+          "count_mae": 1.6450381679389312,
+          "depth_mae_on_hits": 0.15292599184244116,
+          "exact": 0.002544529262086514,
+          "f1": 0.14839609483960947,
+          "n": 786,
+          "oscillator_set": 0.15776081424936386,
+          "precision": 0.11028192371475953,
+          "predicted_routes": 2412,
+          "recall": 0.226768968456948,
+          "routes": 1173,
+          "sign_accuracy_on_hits": 0.5977443609022557,
+          "source_recall": 0.37681159420289856
+        },
+        "edited_two_oscillators": {
+          "component_recall": 0.8455497382198953,
+          "control_recall": 0.4214659685863874,
+          "count": 0.04580152671755725,
+          "count_mae": 1.618320610687023,
+          "depth_mae_on_hits": 0.17043025133350487,
+          "exact": 0.003816793893129771,
+          "f1": 0.18043844856661045,
+          "n": 262,
+          "oscillator_set": 0.31297709923664124,
+          "precision": 0.13308457711442787,
+          "predicted_routes": 804,
+          "recall": 0.2801047120418848,
+          "routes": 382,
+          "sign_accuracy_on_hits": 0.45794392523364486,
+          "source_recall": 0.43455497382198954
+        },
+        "native": {
+          "component_recall": 0.5340909090909091,
+          "control_recall": 0.625,
+          "count": 0.006802721088435374,
+          "count_mae": 2.8095238095238093,
+          "depth_mae_on_hits": 0.10795722467899323,
+          "exact": 0.0,
+          "f1": 0.050505050505050504,
+          "n": 294,
+          "oscillator_set": 0.003401360544217687,
+          "precision": 0.02771618625277162,
+          "predicted_routes": 902,
+          "recall": 0.2840909090909091,
+          "routes": 88,
+          "sign_accuracy_on_hits": 0.88,
+          "source_recall": 0.5
+        },
+        "native_two_oscillators": {
+          "component_recall": 0.6666666666666666,
+          "control_recall": 0.6666666666666666,
+          "count": 0.0,
+          "count_mae": 2.0,
+          "depth_mae_on_hits": null,
+          "exact": 0.0,
+          "f1": 0.0,
+          "n": 3,
+          "oscillator_set": 0.0,
+          "precision": 0.0,
+          "predicted_routes": 9,
+          "recall": 0.0,
+          "routes": 3,
+          "sign_accuracy_on_hits": null,
+          "source_recall": 0.3333333333333333
+        },
+        "two_oscillators": {
+          "component_recall": 0.8441558441558441,
+          "control_recall": 0.42337662337662335,
+          "count": 0.045283018867924525,
+          "count_mae": 1.6226415094339623,
+          "depth_mae_on_hits": 0.17043025133350487,
+          "exact": 0.0037735849056603774,
+          "f1": 0.17863105175292154,
+          "n": 265,
+          "oscillator_set": 0.30943396226415093,
+          "precision": 0.13161131611316113,
+          "predicted_routes": 813,
+          "recall": 0.2779220779220779,
+          "routes": 385,
+          "sign_accuracy_on_hits": 0.45794392523364486,
+          "source_recall": 0.43376623376623374
+        },
+        "two_oscillators_A": {
+          "component_recall": 0.8514851485148515,
+          "control_recall": 0.43564356435643564,
+          "count": 0.011111111111111112,
+          "count_mae": 1.9555555555555555,
+          "depth_mae_on_hits": 0.1686899967707426,
+          "exact": 0.0,
+          "f1": 0.15873015873015872,
+          "n": 90,
+          "oscillator_set": 0.0,
+          "precision": 0.10830324909747292,
+          "predicted_routes": 277,
+          "recall": 0.297029702970297,
+          "routes": 101,
+          "sign_accuracy_on_hits": 0.43333333333333335,
+          "source_recall": 0.44554455445544555
+        },
+        "two_oscillators_B": {
+          "component_recall": 0.7373737373737373,
+          "control_recall": 0.5151515151515151,
+          "count": 0.011363636363636364,
+          "count_mae": 1.9318181818181819,
+          "depth_mae_on_hits": 0.17278234358195615,
+          "exact": 0.0,
+          "f1": 0.16847826086956522,
+          "n": 88,
+          "oscillator_set": 0.0,
+          "precision": 0.11524163568773234,
+          "predicted_routes": 269,
+          "recall": 0.31313131313131315,
+          "routes": 99,
+          "sign_accuracy_on_hits": 0.5161290322580645,
+          "source_recall": 0.45454545454545453
+        },
+        "two_oscillators_both": {
+          "component_recall": 0.8972972972972973,
+          "control_recall": 0.3675675675675676,
+          "count": 0.11494252873563218,
+          "count_mae": 0.9655172413793104,
+          "depth_mae_on_hits": 0.169980094315698,
+          "exact": 0.011494252873563218,
+          "f1": 0.20353982300884957,
+          "n": 87,
+          "oscillator_set": 0.9425287356321839,
+          "precision": 0.17228464419475656,
+          "predicted_routes": 267,
+          "recall": 0.24864864864864866,
+          "routes": 185,
+          "sign_accuracy_on_hits": 0.43478260869565216,
+          "source_recall": 0.41621621621621624
+        }
+      },
+      "paired-200": {
+        "edited": {
+          "component_recall": 0.6086956521739131,
+          "control_recall": 0.39641943734015345,
+          "count": 0.08015267175572519,
+          "count_mae": 1.5687022900763359,
+          "depth_mae_on_hits": 0.15675658956852337,
+          "exact": 0.002544529262086514,
+          "f1": 0.1294016604637847,
+          "n": 786,
+          "oscillator_set": 0.22519083969465647,
+          "precision": 0.09741379310344828,
+          "predicted_routes": 2320,
+          "recall": 0.1926683716965047,
+          "routes": 1173,
+          "sign_accuracy_on_hits": 0.6061946902654868,
+          "source_recall": 0.36658141517476556
+        },
+        "edited_two_oscillators": {
+          "component_recall": 0.6596858638743456,
+          "control_recall": 0.38481675392670156,
+          "count": 0.07633587786259542,
+          "count_mae": 1.5076335877862594,
+          "depth_mae_on_hits": 0.17485503798484436,
+          "exact": 0.0,
+          "f1": 0.14323144104803492,
+          "n": 262,
+          "oscillator_set": 0.2748091603053435,
+          "precision": 0.10747051114023591,
+          "predicted_routes": 763,
+          "recall": 0.21465968586387435,
+          "routes": 382,
+          "sign_accuracy_on_hits": 0.5365853658536586,
+          "source_recall": 0.4109947643979058
+        },
+        "native": {
+          "component_recall": 0.5340909090909091,
+          "control_recall": 0.5454545454545454,
+          "count": 0.013605442176870748,
+          "count_mae": 2.7006802721088436,
+          "depth_mae_on_hits": 0.14039554204629814,
+          "exact": 0.0,
+          "f1": 0.04781704781704782,
+          "n": 294,
+          "oscillator_set": 0.013605442176870748,
+          "precision": 0.02631578947368421,
+          "predicted_routes": 874,
+          "recall": 0.26136363636363635,
+          "routes": 88,
+          "sign_accuracy_on_hits": 0.8260869565217391,
+          "source_recall": 0.4431818181818182
+        },
+        "native_two_oscillators": {
+          "component_recall": 0.3333333333333333,
+          "control_recall": 0.3333333333333333,
+          "count": 0.0,
+          "count_mae": 1.6666666666666667,
+          "depth_mae_on_hits": null,
+          "exact": 0.0,
+          "f1": 0.0,
+          "n": 3,
+          "oscillator_set": 0.6666666666666666,
+          "precision": 0.0,
+          "predicted_routes": 8,
+          "recall": 0.0,
+          "routes": 3,
+          "sign_accuracy_on_hits": null,
+          "source_recall": 0.6666666666666666
+        },
+        "two_oscillators": {
+          "component_recall": 0.6571428571428571,
+          "control_recall": 0.38441558441558443,
+          "count": 0.07547169811320754,
+          "count_mae": 1.509433962264151,
+          "depth_mae_on_hits": 0.17485503798484436,
+          "exact": 0.0,
+          "f1": 0.14186851211072665,
+          "n": 265,
+          "oscillator_set": 0.2792452830188679,
+          "precision": 0.10635538261997406,
+          "predicted_routes": 771,
+          "recall": 0.21298701298701297,
+          "routes": 385,
+          "sign_accuracy_on_hits": 0.5365853658536586,
+          "source_recall": 0.412987012987013
+        },
+        "two_oscillators_A": {
+          "component_recall": 0.7623762376237624,
+          "control_recall": 0.42574257425742573,
+          "count": 0.03333333333333333,
+          "count_mae": 1.8,
+          "depth_mae_on_hits": 0.13714733374825794,
+          "exact": 0.0,
+          "f1": 0.13812154696132597,
+          "n": 90,
+          "oscillator_set": 0.36666666666666664,
+          "precision": 0.09578544061302682,
+          "predicted_routes": 261,
+          "recall": 0.24752475247524752,
+          "routes": 101,
+          "sign_accuracy_on_hits": 0.64,
+          "source_recall": 0.43564356435643564
+        },
+        "two_oscillators_B": {
+          "component_recall": 0.5252525252525253,
+          "control_recall": 0.45454545454545453,
+          "count": 0.03409090909090909,
+          "count_mae": 1.7954545454545454,
+          "depth_mae_on_hits": 0.21148488515987585,
+          "exact": 0.0,
+          "f1": 0.11299435028248588,
+          "n": 88,
+          "oscillator_set": 0.06818181818181818,
+          "precision": 0.0784313725490196,
+          "predicted_routes": 255,
+          "recall": 0.20202020202020202,
+          "routes": 99,
+          "sign_accuracy_on_hits": 0.5,
+          "source_recall": 0.40404040404040403
+        },
+        "two_oscillators_both": {
+          "component_recall": 0.6702702702702703,
+          "control_recall": 0.32432432432432434,
+          "count": 0.16091954022988506,
+          "count_mae": 0.9195402298850575,
+          "depth_mae_on_hits": 0.18053329913116958,
+          "exact": 0.0,
+          "f1": 0.16818181818181818,
+          "n": 87,
+          "oscillator_set": 0.40229885057471265,
+          "precision": 0.1450980392156863,
+          "predicted_routes": 255,
+          "recall": 0.2,
+          "routes": 185,
+          "sign_accuracy_on_hits": 0.4864864864864865,
+          "source_recall": 0.40540540540540543
+        }
+      },
+      "paired-201": {
+        "edited": {
+          "component_recall": 0.45865302642796246,
+          "control_recall": 0.28388746803069054,
+          "count": 0.4847328244274809,
+          "count_mae": 0.5966921119592875,
+          "depth_mae_on_hits": 0.1637689670442972,
+          "exact": 0.0648854961832061,
+          "f1": 0.14045669969840585,
+          "n": 786,
+          "oscillator_set": 0.37786259541984735,
+          "precision": 0.14198606271777003,
+          "predicted_routes": 1148,
+          "recall": 0.13895993179880647,
+          "routes": 1173,
+          "sign_accuracy_on_hits": 0.6441717791411042,
+          "source_recall": 0.2310315430520034
+        },
+        "edited_two_oscillators": {
+          "component_recall": 0.47643979057591623,
+          "control_recall": 0.2774869109947644,
+          "count": 0.48854961832061067,
+          "count_mae": 0.5572519083969466,
+          "depth_mae_on_hits": 0.15201756408771444,
+          "exact": 0.05725190839694656,
+          "f1": 0.15526315789473685,
+          "n": 262,
+          "oscillator_set": 0.3282442748091603,
+          "precision": 0.15608465608465608,
+          "predicted_routes": 378,
+          "recall": 0.1544502617801047,
+          "routes": 382,
+          "sign_accuracy_on_hits": 0.6271186440677966,
+          "source_recall": 0.22251308900523561
+        },
+        "native": {
+          "component_recall": 0.3181818181818182,
+          "control_recall": 0.32954545454545453,
+          "count": 0.10204081632653061,
+          "count_mae": 1.2551020408163265,
+          "depth_mae_on_hits": 0.14829604519597653,
+          "exact": 0.0,
+          "f1": 0.05458089668615984,
+          "n": 294,
+          "oscillator_set": 0.01020408163265306,
+          "precision": 0.03294117647058824,
+          "predicted_routes": 425,
+          "recall": 0.1590909090909091,
+          "routes": 88,
+          "sign_accuracy_on_hits": 0.7857142857142857,
+          "source_recall": 0.3068181818181818
+        },
+        "native_two_oscillators": {
+          "component_recall": 0.6666666666666666,
+          "control_recall": 0.3333333333333333,
+          "count": 0.6666666666666666,
+          "count_mae": 0.3333333333333333,
+          "depth_mae_on_hits": null,
+          "exact": 0.0,
+          "f1": 0.0,
+          "n": 3,
+          "oscillator_set": 0.6666666666666666,
+          "precision": 0.0,
+          "predicted_routes": 4,
+          "recall": 0.0,
+          "routes": 3,
+          "sign_accuracy_on_hits": null,
+          "source_recall": 0.3333333333333333
+        },
+        "two_oscillators": {
+          "component_recall": 0.4779220779220779,
+          "control_recall": 0.2779220779220779,
+          "count": 0.49056603773584906,
+          "count_mae": 0.5547169811320755,
+          "depth_mae_on_hits": 0.15201756408771444,
+          "exact": 0.05660377358490566,
+          "f1": 0.15384615384615385,
+          "n": 265,
+          "oscillator_set": 0.3320754716981132,
+          "precision": 0.1544502617801047,
+          "predicted_routes": 382,
+          "recall": 0.15324675324675324,
+          "routes": 385,
+          "sign_accuracy_on_hits": 0.6271186440677966,
+          "source_recall": 0.22337662337662337
+        },
+        "two_oscillators_A": {
+          "component_recall": 0.8811881188118812,
+          "control_recall": 0.38613861386138615,
+          "count": 0.5666666666666667,
+          "count_mae": 0.4666666666666667,
+          "depth_mae_on_hits": 0.15395999739658664,
+          "exact": 0.16666666666666666,
+          "f1": 0.2413793103448276,
+          "n": 90,
+          "oscillator_set": 0.9666666666666667,
+          "precision": 0.21374045801526717,
+          "predicted_routes": 131,
+          "recall": 0.27722772277227725,
+          "routes": 101,
+          "sign_accuracy_on_hits": 0.6071428571428571,
+          "source_recall": 0.3465346534653465
+        },
+        "two_oscillators_B": {
+          "component_recall": 0.050505050505050504,
+          "control_recall": 0.31313131313131315,
+          "count": 0.5681818181818182,
+          "count_mae": 0.45454545454545453,
+          "depth_mae_on_hits": 0.14107569232583045,
+          "exact": 0.0,
+          "f1": 0.035398230088495575,
+          "n": 88,
+          "oscillator_set": 0.0,
+          "precision": 0.031496062992125984,
+          "predicted_routes": 127,
+          "recall": 0.04040404040404041,
+          "routes": 99,
+          "sign_accuracy_on_hits": 0.75,
+          "source_recall": 0.15151515151515152
+        },
+        "two_oscillators_both": {
+          "component_recall": 0.4864864864864865,
+          "control_recall": 0.2,
+          "count": 0.3333333333333333,
+          "count_mae": 0.7471264367816092,
+          "depth_mae_on_hits": 0.15162420684323716,
+          "exact": 0.0,
+          "f1": 0.17475728155339806,
+          "n": 87,
+          "oscillator_set": 0.011494252873563218,
+          "precision": 0.21774193548387097,
+          "predicted_routes": 124,
+          "recall": 0.14594594594594595,
+          "routes": 185,
+          "sign_accuracy_on_hits": 0.6296296296296297,
+          "source_recall": 0.1945945945945946
+        }
+      }
+    },
+    "repeat_panel": {
+      "accepted": 47,
+      "requested": 48
+    }
+  }
+}
