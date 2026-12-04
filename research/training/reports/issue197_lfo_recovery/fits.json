@@ -1,0 +1,120 @@
+{
+  "corpus": {
+    "flow_curve": [
+      {
+        "step": 0,
+        "validation_loss": 2.073701858520508
+      },
+      {
+        "step": 40,
+        "validation_loss": 1.9802064895629883
+      },
+      {
+        "step": 80,
+        "validation_loss": 1.9146023988723755
+      },
+      {
+        "step": 120,
+        "validation_loss": 1.8902605772018433
+      },
+      {
+        "step": 160,
+        "validation_loss": 1.8340390920639038
+      },
+      {
+        "step": 200,
+        "validation_loss": 1.829185962677002
+      },
+      {
+        "step": 240,
+        "validation_loss": 1.8029536008834839
+      },
+      {
+        "step": 280,
+        "validation_loss": 1.7724624872207642
+      },
+      {
+        "step": 320,
+        "validation_loss": 1.844255805015564
+      },
+      {
+        "step": 360,
+        "validation_loss": 1.8517283201217651
+      },
+      {
+        "step": 400,
+        "validation_loss": 1.8816229104995728
+      },
+      {
+        "step": 440,
+        "validation_loss": 1.867813229560852
+      }
+    ],
+    "temporal_training": 192,
+    "training_examples": 448,
+    "validation_examples": 122
+  },
+  "simple": {
+    "flow_curve": [
+      {
+        "step": 0,
+        "validation_loss": 2.100301504135132
+      },
+      {
+        "step": 40,
+        "validation_loss": 1.7885710000991821
+      },
+      {
+        "step": 80,
+        "validation_loss": 1.7552156448364258
+      },
+      {
+        "step": 120,
+        "validation_loss": 1.7027826309204102
+      },
+      {
+        "step": 160,
+        "validation_loss": 1.7005960941314697
+      },
+      {
+        "step": 200,
+        "validation_loss": 1.6756417751312256
+      },
+      {
+        "step": 240,
+        "validation_loss": 1.597297191619873
+      },
+      {
+        "step": 280,
+        "validation_loss": 1.6307567358016968
+      },
+      {
+        "step": 320,
+        "validation_loss": 1.5731501579284668
+      },
+      {
+        "step": 360,
+        "validation_loss": 1.5675090551376343
+      },
+      {
+        "step": 400,
+        "validation_loss": 1.6020591259002686
+      },
+      {
+        "step": 440,
+        "validation_loss": 1.5973173379898071
+      },
+      {
+        "step": 480,
+        "validation_loss": 1.6037143468856812
+      },
+      {
+        "step": 520,
+        "validation_loss": 1.6366181373596191
+      }
+    ],
+    "temporal_training": 192,
+    "training_examples": 576,
+    "validation_examples": 144
+  }
+}

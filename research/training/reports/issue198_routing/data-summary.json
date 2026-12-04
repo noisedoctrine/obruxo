@@ -1,0 +1,29 @@
+{
+  "test": {
+    "dual_oscillator": 1548,
+    "families": 139,
+    "native": 539,
+    "native_routed": 98,
+    "presets": 549,
+    "rejected_renders": 1365,
+    "rows": 1984
+  },
+  "train": {
+    "dual_oscillator": 5982,
+    "families": 592,
+    "native": 1959,
+    "native_routed": 350,
+    "presets": 2014,
+    "rejected_renders": 6973,
+    "rows": 7304
+  },
+  "validation": {
+    "dual_oscillator": 1046,
+    "families": 98,
+    "native": 341,
+    "native_routed": 128,
+    "presets": 343,
+    "rejected_renders": 1178,
+    "rows": 1247
+  }
+}

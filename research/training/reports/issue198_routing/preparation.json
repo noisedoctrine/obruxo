@@ -1,0 +1,9 @@
+{
+  "checkpoint": "072c648699072b27c145c507b29795ee144eb0b71acad0a9dbc8e010e6bac2ec",
+  "planned_presets": {
+    "test": 900,
+    "train": 3800,
+    "validation": 650
+  },
+  "signature": "3763cdbe4b585998211c4cef1b7daaef6b605813a21d61bada81d98ee7c45665"
+}
