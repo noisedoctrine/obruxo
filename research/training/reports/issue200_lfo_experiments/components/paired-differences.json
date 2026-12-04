@@ -1,0 +1,286 @@
+{
+  "confirmation/add/200": {
+    "joint": {
+      "cases": 79,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "known": {
+      "cases": 79,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    }
+  },
+  "confirmation/add/201": {
+    "joint": {
+      "cases": 79,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "known": {
+      "cases": 79,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    }
+  },
+  "confirmation/move/200": {
+    "joint": {
+      "cases": 40,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "known": {
+      "cases": 40,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    }
+  },
+  "confirmation/move/201": {
+    "joint": {
+      "cases": 40,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "known": {
+      "cases": 40,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    }
+  },
+  "confirmation/remove/200": {
+    "joint": {
+      "cases": 1,
+      "ci95": null,
+      "families": 1,
+      "family_mean": 0.0
+    },
+    "known": {
+      "cases": 1,
+      "ci95": null,
+      "families": 1,
+      "family_mean": 0.0
+    }
+  },
+  "confirmation/remove/201": {
+    "joint": {
+      "cases": 1,
+      "ci95": null,
+      "families": 1,
+      "family_mean": 0.0
+    },
+    "known": {
+      "cases": 1,
+      "ci95": null,
+      "families": 1,
+      "family_mean": 0.0
+    }
+  },
+  "confirmation/repeat/200": {
+    "joint": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    },
+    "known": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "confirmation/repeat/201": {
+    "joint": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    },
+    "known": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "test/add/200": {
+    "joint": {
+      "cases": 309,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "known": {
+      "cases": 309,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    }
+  },
+  "test/add/201": {
+    "joint": {
+      "cases": 309,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "known": {
+      "cases": 309,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    }
+  },
+  "test/move/200": {
+    "joint": {
+      "cases": 158,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "known": {
+      "cases": 158,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    }
+  },
+  "test/move/201": {
+    "joint": {
+      "cases": 158,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "known": {
+      "cases": 158,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    }
+  },
+  "test/remove/200": {
+    "joint": {
+      "cases": 6,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 6,
+      "family_mean": 0.0
+    },
+    "known": {
+      "cases": 6,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 6,
+      "family_mean": 0.0
+    }
+  },
+  "test/remove/201": {
+    "joint": {
+      "cases": 6,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 6,
+      "family_mean": 0.0
+    },
+    "known": {
+      "cases": 6,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 6,
+      "family_mean": 0.0
+    }
+  },
+  "test/repeat/200": {
+    "joint": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    },
+    "known": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "test/repeat/201": {
+    "joint": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    },
+    "known": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  }
+}

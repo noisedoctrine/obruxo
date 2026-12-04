@@ -1,0 +1,22 @@
+{
+  "confirmation": {
+    "examples": 359,
+    "families": 47,
+    "presets": 99
+  },
+  "test": {
+    "examples": 1080,
+    "families": 95,
+    "presets": 297
+  },
+  "train": {
+    "examples": 5393,
+    "families": 461,
+    "presets": 1492
+  },
+  "validation": {
+    "examples": 768,
+    "families": 76,
+    "presets": 210
+  }
+}

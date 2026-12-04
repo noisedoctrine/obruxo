@@ -1,0 +1,1208 @@
+{
+  "confirmation / baseline / 200 / add": {
+    "delta_exact": {
+      "cases": 79,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 79,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 79,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "confirmation / baseline / 200 / move": {
+    "delta_exact": {
+      "cases": 40,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 40,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 40,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "confirmation / baseline / 200 / remove": {
+    "delta_exact": {
+      "cases": 1,
+      "ci95": null,
+      "families": 1,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 1,
+      "ci95": null,
+      "families": 1,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 1,
+      "ci95": null,
+      "families": 1,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "confirmation / baseline / 201 / add": {
+    "delta_exact": {
+      "cases": 79,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 79,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 79,
+      "ci95": [
+        0.0,
+        0.06521739130434782
+      ],
+      "families": 23,
+      "family_mean": 0.021739130434782608
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "confirmation / baseline / 201 / move": {
+    "delta_exact": {
+      "cases": 40,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 40,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 40,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "confirmation / baseline / 201 / remove": {
+    "delta_exact": {
+      "cases": 1,
+      "ci95": null,
+      "families": 1,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 1,
+      "ci95": null,
+      "families": 1,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 1,
+      "ci95": null,
+      "families": 1,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "confirmation / joint / 200 / add": {
+    "delta_exact": {
+      "cases": 79,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 79,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 79,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "confirmation / joint / 200 / move": {
+    "delta_exact": {
+      "cases": 40,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 40,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 40,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "confirmation / joint / 200 / remove": {
+    "delta_exact": {
+      "cases": 1,
+      "ci95": null,
+      "families": 1,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 1,
+      "ci95": null,
+      "families": 1,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 1,
+      "ci95": null,
+      "families": 1,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "confirmation / joint / 201 / add": {
+    "delta_exact": {
+      "cases": 79,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 79,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 79,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "confirmation / joint / 201 / move": {
+    "delta_exact": {
+      "cases": 40,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 40,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 40,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "confirmation / joint / 201 / remove": {
+    "delta_exact": {
+      "cases": 1,
+      "ci95": null,
+      "families": 1,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 1,
+      "ci95": null,
+      "families": 1,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 1,
+      "ci95": null,
+      "families": 1,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "confirmation / known / 200 / add": {
+    "delta_exact": {
+      "cases": 79,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 79,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 79,
+      "ci95": [
+        0.0,
+        0.021739130434782608
+      ],
+      "families": 23,
+      "family_mean": 0.007246376811594202
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "confirmation / known / 200 / move": {
+    "delta_exact": {
+      "cases": 40,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 40,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 40,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "confirmation / known / 200 / remove": {
+    "delta_exact": {
+      "cases": 1,
+      "ci95": null,
+      "families": 1,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 1,
+      "ci95": null,
+      "families": 1,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 1,
+      "ci95": null,
+      "families": 1,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "confirmation / known / 201 / add": {
+    "delta_exact": {
+      "cases": 79,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 79,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 79,
+      "ci95": [
+        0.0,
+        0.032608695652173905
+      ],
+      "families": 23,
+      "family_mean": 0.012681159420289854
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "confirmation / known / 201 / move": {
+    "delta_exact": {
+      "cases": 40,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 40,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 40,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 23,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "confirmation / known / 201 / remove": {
+    "delta_exact": {
+      "cases": 1,
+      "ci95": null,
+      "families": 1,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 1,
+      "ci95": null,
+      "families": 1,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 1,
+      "ci95": null,
+      "families": 1,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "test / baseline / 200 / add": {
+    "delta_exact": {
+      "cases": 309,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 309,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 309,
+      "ci95": [
+        0.0008680555555555555,
+        0.014951859483109469
+      ],
+      "families": 72,
+      "family_mean": 0.006378459503459503
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "test / baseline / 200 / move": {
+    "delta_exact": {
+      "cases": 158,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 158,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 158,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "test / baseline / 200 / remove": {
+    "delta_exact": {
+      "cases": 6,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 6,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 6,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 6,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 6,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 6,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "test / baseline / 201 / add": {
+    "delta_exact": {
+      "cases": 309,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 309,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 309,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "test / baseline / 201 / move": {
+    "delta_exact": {
+      "cases": 158,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 158,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 158,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "test / baseline / 201 / remove": {
+    "delta_exact": {
+      "cases": 6,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 6,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 6,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 6,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 6,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 6,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "test / joint / 200 / add": {
+    "delta_exact": {
+      "cases": 309,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 309,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 309,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "test / joint / 200 / move": {
+    "delta_exact": {
+      "cases": 158,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 158,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 158,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "test / joint / 200 / remove": {
+    "delta_exact": {
+      "cases": 6,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 6,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 6,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 6,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 6,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 6,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "test / joint / 201 / add": {
+    "delta_exact": {
+      "cases": 309,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 309,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 309,
+      "ci95": [
+        0.0,
+        0.020833333333333332
+      ],
+      "families": 72,
+      "family_mean": 0.006944444444444444
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "test / joint / 201 / move": {
+    "delta_exact": {
+      "cases": 158,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 158,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 158,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "test / joint / 201 / remove": {
+    "delta_exact": {
+      "cases": 6,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 6,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 6,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 6,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 6,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 6,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "test / known / 200 / add": {
+    "delta_exact": {
+      "cases": 309,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 309,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 309,
+      "ci95": [
+        0.0,
+        0.017717236467236466
+      ],
+      "families": 72,
+      "family_mean": 0.007300569800569801
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "test / known / 200 / move": {
+    "delta_exact": {
+      "cases": 158,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 158,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 158,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "test / known / 200 / remove": {
+    "delta_exact": {
+      "cases": 6,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 6,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 6,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 6,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 6,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 6,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "test / known / 201 / add": {
+    "delta_exact": {
+      "cases": 309,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 309,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 309,
+      "ci95": [
+        0.0,
+        0.01807336182336182
+      ],
+      "families": 72,
+      "family_mean": 0.007300569800569801
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "test / known / 201 / move": {
+    "delta_exact": {
+      "cases": 158,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 158,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 158,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 72,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  },
+  "test / known / 201 / remove": {
+    "delta_exact": {
+      "cases": 6,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 6,
+      "family_mean": 0.0
+    },
+    "edited_and_preserved": {
+      "cases": 6,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 6,
+      "family_mean": 0.0
+    },
+    "oscillator_pair_correct": {
+      "cases": 6,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 6,
+      "family_mean": 0.0
+    },
+    "spurious_edit": {
+      "cases": 0,
+      "ci95": null,
+      "families": 0,
+      "family_mean": null
+    }
+  }
+}

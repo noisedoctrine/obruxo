@@ -1,0 +1,16 @@
+{
+  "device": "cpu",
+  "experiment": "assignments",
+  "feature_device": "cpu",
+  "patience": 4,
+  "presets": [
+    3000,
+    400,
+    500
+  ],
+  "repeat_presets": 48,
+  "rounds": 20,
+  "seed": 200,
+  "updates": 100,
+  "workers": 2
+}

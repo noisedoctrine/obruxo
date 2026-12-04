@@ -1,0 +1,11 @@
+{
+  "completed": 316,
+  "failures": 151,
+  "message": null,
+  "phase": "Score temporal recovery on independent phrases",
+  "stage_count": 5,
+  "stage_index": 5,
+  "state": "complete",
+  "total": 316,
+  "updated_at": "2026-12-03T11:51:07+00:00"
+}

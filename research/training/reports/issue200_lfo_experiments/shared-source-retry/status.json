@@ -1,0 +1,11 @@
+{
+  "completed": 920,
+  "failures": 4971,
+  "message": "Stop requested",
+  "phase": "Render controlled interventions",
+  "stage_count": 5,
+  "stage_index": 2,
+  "state": "failed",
+  "total": 3885,
+  "updated_at": "2026-12-04T09:45:50+00:00"
+}

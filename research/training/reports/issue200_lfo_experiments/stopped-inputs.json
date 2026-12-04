@@ -1,0 +1,19 @@
+{
+  "issue198-routing": {
+    "accepted_receipts_in_snapshot": 3562,
+    "raw_receipts_sha256": "5d83c89862841674178ae73e03a905948e3d45ee33d02fa226811aa42f3fdce4",
+    "snapshot_sha256": "bb39d4af6227ed3aecdfc01bf5508186476e38388b6b95368dee94ac75908f9e"
+  },
+  "issue200-assignments-retry": {
+    "accepted_receipts_in_snapshot": 6052,
+    "membership_sha256": "3a2c52dc5fa0bef58de81312ec7a44b20cfcb61a25e232b4f48d1298184e8f60",
+    "raw_receipts_sha256": "07261dd965a1365cca852c8adbfd33f3adf96a750c36f37d1606ca3e42d6ec35",
+    "snapshot_sha256": "971876a047ad9ccaf39b04dabbe4604e51d10da154036774acb079e7dfbf15f7"
+  },
+  "issue200-shared-source-retry": {
+    "accepted_receipts_in_snapshot": 5505,
+    "membership_sha256": "1bd7e0daf649fe2ae11c70d24321557fcab4f11d332d38153644deb4d0ce790e",
+    "raw_receipts_sha256": "4a2539c8820667f7b3ec382afed7c6c372b7b01ecaf87ca69aa2a6ac6ff565fa",
+    "snapshot_sha256": "d254f9e4034e391310b42049c47002000de8dc80bba772b62d72b57507e0e129"
+  }
+}
