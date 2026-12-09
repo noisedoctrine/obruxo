@@ -1,0 +1,10 @@
+{
+  "attempts": 2696,
+  "fresh_source_renders": 800,
+  "fresh_test_novel_graph_roots": 45,
+  "outcomes": {
+    "accepted": 2692,
+    "rejected": 4
+  },
+  "reused_source_renders": 256
+}
