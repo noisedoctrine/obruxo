@@ -1,0 +1,333 @@
+[
+  {
+    "id": "2442dee8efd09f93404a",
+    "osc": 3,
+    "fx": [
+      "reverb",
+      "delay",
+      "chorus",
+      "flanger",
+      "distortion",
+      "compressor"
+    ]
+  },
+  {
+    "id": "0c97bced3f20012186a0",
+    "osc": 1,
+    "fx": [
+      "reverb",
+      "delay",
+      "eq"
+    ]
+  },
+  {
+    "id": "1bff0a18fa0f5c6f0cd2",
+    "osc": 2,
+    "fx": [
+      "reverb",
+      "delay",
+      "eq"
+    ]
+  },
+  {
+    "id": "3cd2e7c23d5a30712150",
+    "osc": 3,
+    "fx": [
+      "reverb",
+      "chorus",
+      "distortion",
+      "compressor",
+      "eq"
+    ]
+  },
+  {
+    "id": "bdef2a15217b6ae57e9c",
+    "osc": 1,
+    "fx": [
+      "reverb",
+      "delay"
+    ]
+  },
+  {
+    "id": "5c667e3ccddea7cfa95e",
+    "osc": 2,
+    "fx": [
+      "reverb"
+    ]
+  },
+  {
+    "id": "6672fd51677b40ce1cb0",
+    "osc": 3,
+    "fx": [
+      "phaser",
+      "distortion",
+      "compressor",
+      "eq"
+    ]
+  },
+  {
+    "id": "0a27d71bdfcdc54d57c4",
+    "osc": 2,
+    "fx": [
+      "reverb",
+      "chorus",
+      "distortion",
+      "compressor"
+    ]
+  },
+  {
+    "id": "83cea7c617498b38abb2",
+    "osc": 1,
+    "fx": [
+      "reverb",
+      "chorus",
+      "compressor",
+      "eq",
+      "filter_fx"
+    ]
+  },
+  {
+    "id": "cae4c1b2f2a567ac8339",
+    "osc": 2,
+    "fx": [
+      "delay",
+      "chorus",
+      "filter_fx"
+    ]
+  },
+  {
+    "id": "15391d7fa6bf6c278667",
+    "osc": 3,
+    "fx": [
+      "reverb",
+      "chorus",
+      "distortion",
+      "compressor",
+      "eq",
+      "filter_fx"
+    ]
+  },
+  {
+    "id": "dd8e1ae03ea9e59e5d9f",
+    "osc": 3,
+    "fx": [
+      "reverb",
+      "distortion",
+      "compressor",
+      "eq"
+    ]
+  },
+  {
+    "id": "eaab92391bd98022a18b",
+    "osc": 2,
+    "fx": [
+      "reverb",
+      "distortion",
+      "compressor"
+    ]
+  },
+  {
+    "id": "2bf2972abf3f08a617d2",
+    "osc": 3,
+    "fx": [
+      "reverb",
+      "distortion"
+    ]
+  },
+  {
+    "id": "4f57ee549058ec011619",
+    "osc": 3,
+    "fx": [
+      "reverb",
+      "distortion",
+      "compressor",
+      "eq",
+      "filter_fx"
+    ]
+  },
+  {
+    "id": "35b60c00ded9c034f414",
+    "osc": 2,
+    "fx": [
+      "reverb",
+      "phaser",
+      "distortion",
+      "compressor",
+      "eq",
+      "filter_fx"
+    ]
+  },
+  {
+    "id": "ddd595c16dddda1fb1f6",
+    "osc": 3,
+    "fx": [
+      "reverb",
+      "delay",
+      "chorus",
+      "distortion",
+      "compressor"
+    ]
+  },
+  {
+    "id": "345c0f86b165c84f4d6f",
+    "osc": 1,
+    "fx": [
+      "reverb",
+      "delay",
+      "chorus",
+      "flanger",
+      "phaser",
+      "distortion",
+      "compressor",
+      "eq"
+    ]
+  },
+  {
+    "id": "e021f379bd440b8e2b4c",
+    "osc": 2,
+    "fx": [
+      "reverb",
+      "delay",
+      "chorus",
+      "compressor",
+      "eq"
+    ]
+  },
+  {
+    "id": "11716bb9134af2c86b19",
+    "osc": 1,
+    "fx": [
+      "reverb",
+      "eq"
+    ]
+  },
+  {
+    "id": "80ad6d1c4b168ce3453a",
+    "osc": 3,
+    "fx": [
+      "reverb",
+      "delay",
+      "distortion",
+      "eq",
+      "filter_fx"
+    ]
+  },
+  {
+    "id": "9f962520f44898ca7d4b",
+    "osc": 3,
+    "fx": [
+      "reverb",
+      "delay",
+      "chorus",
+      "flanger",
+      "phaser",
+      "compressor",
+      "eq"
+    ]
+  },
+  {
+    "id": "1d00e917f85b8b9a28c6",
+    "osc": 2,
+    "fx": [
+      "reverb",
+      "delay",
+      "phaser",
+      "compressor"
+    ]
+  },
+  {
+    "id": "9c1611ba63272226612e",
+    "osc": 2,
+    "fx": [
+      "compressor"
+    ]
+  },
+  {
+    "id": "1ae858422ae5466eaea2",
+    "osc": 3,
+    "fx": [
+      "reverb",
+      "delay",
+      "chorus",
+      "compressor",
+      "eq"
+    ]
+  },
+  {
+    "id": "e6daa9a46137e3282207",
+    "osc": 3,
+    "fx": [
+      "flanger",
+      "distortion",
+      "compressor",
+      "eq"
+    ]
+  },
+  {
+    "id": "21bc8171c7a93b1357d5",
+    "osc": 3,
+    "fx": [
+      "reverb",
+      "delay",
+      "distortion",
+      "compressor",
+      "eq"
+    ]
+  },
+  {
+    "id": "19388dafa8c7474438fd",
+    "osc": 3,
+    "fx": [
+      "flanger",
+      "distortion",
+      "compressor"
+    ]
+  },
+  {
+    "id": "3205237013335d600ae8",
+    "osc": 3,
+    "fx": [
+      "reverb",
+      "chorus",
+      "distortion",
+      "compressor",
+      "eq"
+    ]
+  },
+  {
+    "id": "68feea9666ac48d5f9be",
+    "osc": 2,
+    "fx": [
+      "reverb",
+      "delay",
+      "chorus",
+      "flanger",
+      "phaser",
+      "distortion",
+      "compressor",
+      "eq",
+      "filter_fx"
+    ]
+  },
+  {
+    "id": "d8b5864f30a63f54db2c",
+    "osc": 3,
+    "fx": [
+      "reverb",
+      "chorus",
+      "distortion",
+      "compressor",
+      "eq"
+    ]
+  },
+  {
+    "id": "3cd1c1e6f9af5ffdcf7c",
+    "osc": 1,
+    "fx": [
+      "distortion",
+      "compressor",
+      "eq",
+      "filter_fx"
+    ]
+  }
+]

@@ -43,6 +43,10 @@ $obruxoNativeSite = Join-Path $obruxoConda 'obruxo-data-generation/Lib/site-pack
 - On Windows high-DPI displays, set Tk process DPI awareness before creating the root window so monitor text stays crisp; launch it visibly in the interactive desktop session.
 - Once the monitor is visible and useful, stop polling continuously; let the user request progress updates when wanted.
 
+## Shared batches for model comparisons
+
+When comparing heads with identical inputs and a frozen encoder, render and encode each example once and share the batch across candidates. Keep model parameters, optimizer state and validation metrics independent. Prefer vectorized updates for compatible heads. Use separate updates when the architectures or schedules differ. Recheck throughput and memory on the actual workload before choosing a group size. See the [training protocol](research/training/README.md#sharing-batches-across-candidates).
+
 # Research findings and experiment reporting
 
 Follow the [Research Report Writing Guide](research/REPORT_WRITING_GUIDE.md) for every empirical training, model-comparison or diagnostic report and its PR summary. Answer what we learned, how strong the evidence is, and what we should do next.
