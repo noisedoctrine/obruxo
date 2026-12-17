@@ -1,5 +1,31 @@
 # Training contracts, online pilot and trainer
 
+## Sharing batches across candidates
+
+By default, render each input once and share its frozen features across all candidates in a comparison. This saves work and ensures that random synth state cannot give one candidate a different target sound. Only share features when the encoder, weights, preprocessing, augmentations and input are identical. When testing different encoders, share the source audio and encode separately.
+
+Keep weights, optimizer moments and validation scores independent. Compare at equal example counts on a fixed validation set. Record how many updates each model receives and retire candidates at the experiment's planned stopping points. With a fixed wall-clock budget, log time as well as examples.
+
+For identical, buffer-free heads on a common optimizer schedule, start with a small vectorized group and check against a no-training baseline. The [XPU benchmark](reports/shared_batch_xpu/REPORT.md) tested independent Stage A MLPs with one frozen CLAP encoder. Different architectures, individual learning rates or independent stopping schedules can use separate updates on the same batch.
+
+```python
+from obruxo_training.shared_heads import VectorizedHeads
+
+# make_head creates a new head on the target device each time.
+heads = VectorizedHeads(make_head, count=8)
+optimizer = torch.optim.AdamW(heads.parameters(), lr=0.001)
+for features, labels in batches:
+    optimizer.zero_grad(set_to_none=True)
+    predictions = heads(features, None)
+    losses = torch.vmap(loss_per_head, in_dims=(0, None))(predictions, labels)
+    losses.sum().backward()
+    optimizer.step()
+```
+
+Each loss is a scalar averaged over one model's batch. Summing keeps the gradient scale independent of group size. Export one model with `heads.head_state(i)`. To resume the whole group, save the stacked parameters and optimizer state together. Avoid global gradient clipping across heads. Masking a stopped head's loss alone can still let AdamW move its weights.
+
+## Current training evidence
+
 The Issue 193 [authored CLAP routing pilot](reports/issue193_clap_routing/REPORT.md) and [three-times continuation](reports/issue193_clap_routing_scaled/REPORT.md) compare parallel and autoregressive decoding and native audio preference. The scaled autoregressive checkpoint selected on development improved route endpoint F1 from 33.3% to 39.6% on the fresh test roots. Its mean changed-MIDI sound error stayed close to the original checkpoint's, and the paired comparison left an acoustic benefit from scaling unresolved.
 
 The [Issue 185 learning curves](reports/issue185_direct_flow_mlp/REPORT.md) extend the matched Residual MLP direct-prediction and eight-step flow runs to 8,000 updates. On the one-seed validation panel (256 clips, 64 patch roots, 16 MIDI performances), direct prediction ends at 0.5552 spectral loss versus 0.6899 for flow matching; the gap grows from +0.0691 at update 500 to +0.1347 at update 8,000. Direct remains better-supported on this panel, pending a second seed.
