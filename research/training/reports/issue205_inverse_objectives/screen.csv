@@ -1,0 +1,29 @@
+model,one,ten,transfer,trained,checkpoint,reason,selection_score,finalist
+A1,,,,1,6,plateau at round 9,2.4594811675261083,1
+STFT-R,7,8,7,1,1,plateau at round 4,,0
+STFT-M,6,7,7,1,10,update ceiling,4.855370444073654,0
+STFT-L,5,6,4,0,,native check failed,,0
+Mel-R,7,5,6,0,,native check failed,,0
+Mel-M,6,8,9,1,1,plateau at round 4,,0
+Mel-L,4,5,4,0,,native check failed,,0
+MelSTFT-R,8,7,7,1,1,plateau at round 4,,0
+MelSTFT-M,8,8,7,1,1,plateau at round 4,,0
+MelSTFT-L,5,6,3,0,,native check failed,,0
+Pitch-R,8,7,8,1,1,plateau at round 4,,0
+Pitch-M,5,9,7,1,1,plateau at round 4,,0
+Pitch-L,4,7,6,1,1,plateau at round 4,1.87518524416098,1
+Env-R,9,5,7,0,,native check failed,,0
+Env-M,7,8,5,1,1,plateau at round 4,,0
+Env-L,4,6,8,0,,native check failed,,0
+CLAP-R,5,5,6,0,,native check failed,,0
+CLAP-M,5,7,7,1,4,plateau at round 7,,0
+CLAP-L,3,5,4,0,,native check failed,,0
+Time-R,5,3,5,0,,native check failed,,0
+Time-M,6,7,7,1,1,plateau at round 4,2.325311629735871,0
+Time-L,4,5,4,0,,native check failed,,0
+Adaptive-R,7,8,6,1,1,plateau at round 4,2.0600161184784467,1
+Adaptive-M,6,9,6,1,1,plateau at round 4,2.0908880689006017,0
+Adaptive-L,4,4,3,0,,native check failed,,0
+All26-R,6,7,6,1,1,plateau at round 4,2.1296945895839925,0
+All26-M,6,9,4,1,1,plateau at round 4,,0
+All26-L,3,5,2,0,,native check failed,,0
