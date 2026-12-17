@@ -1,0 +1,913 @@
+experiment,family,field,learned,outputs,range_or_options,fixed_or_source,label_mask,method
+205,Delay,delay_aux_frequency,0,0,,2.0,,fixed
+205,Delay,delay_aux_sync,0,0,,1.0,,fixed
+205,Delay,delay_aux_tempo,0,0,,9.0,,fixed
+205,Delay,delay_dry_wet,1,1,"[0.0,1.0]",,delay_on > first category,AdamW / A1 labels or frozen surrogate
+205,Delay,delay_feedback,0,0,,0.5,,fixed
+205,Delay,delay_filter_cutoff,0,0,,60.0,,fixed
+205,Delay,delay_filter_spread,0,0,,1.0,,fixed
+205,Delay,delay_frequency,0,0,,2.0,,fixed
+205,Delay,delay_on,1,2,"[0,1]",,,AdamW / A1 labels or frozen surrogate
+205,Delay,delay_style,0,0,,0.0,,fixed
+205,Delay,delay_sync,0,0,,1.0,,fixed
+205,Delay,delay_tempo,0,0,,9.0,,fixed
+205,Distortion,distortion_drive,1,1,"[-30.0,30.0]",,distortion_on > first category,AdamW / A1 labels or frozen surrogate
+205,Distortion,distortion_filter_blend,0,0,,0.0,,fixed
+205,Distortion,distortion_filter_cutoff,0,0,,80.0,,fixed
+205,Distortion,distortion_filter_order,0,0,,0.0,,fixed
+205,Distortion,distortion_filter_resonance,0,0,,0.5,,fixed
+205,Distortion,distortion_mix,0,0,,1.0,,fixed
+205,Distortion,distortion_on,1,2,"[0,1]",,,AdamW / A1 labels or frozen surrogate
+205,Distortion,distortion_type,0,0,,0.0,,fixed
+205,Envelope,env_1_attack,1,1,"[0,1.1]",,,AdamW / A1 labels or frozen surrogate
+205,Envelope,env_1_attack_power,0,0,,0.0,,fixed
+205,Envelope,env_1_decay,1,1,"[0,1.6]",,,AdamW / A1 labels or frozen surrogate
+205,Envelope,env_1_decay_power,0,0,,-2.0,,fixed
+205,Envelope,env_1_delay,0,0,,0.0,,fixed
+205,Envelope,env_1_hold,0,0,,0.0,,fixed
+205,Envelope,env_1_release,1,1,"[0,1.4]",,,AdamW / A1 labels or frozen surrogate
+205,Envelope,env_1_release_power,0,0,,-2.0,,fixed
+205,Envelope,env_1_sustain,1,1,"[0.0,1.0]",,,AdamW / A1 labels or frozen surrogate
+205,Envelope,env_2_attack,0,0,,0.14949999749660492,,fixed
+205,Envelope,env_2_attack_power,0,0,,0.0,,fixed
+205,Envelope,env_2_decay,0,0,,1.0,,fixed
+205,Envelope,env_2_decay_power,0,0,,-2.0,,fixed
+205,Envelope,env_2_delay,0,0,,0.0,,fixed
+205,Envelope,env_2_hold,0,0,,0.0,,fixed
+205,Envelope,env_2_release,0,0,,0.5475999712944031,,fixed
+205,Envelope,env_2_release_power,0,0,,-2.0,,fixed
+205,Envelope,env_2_sustain,0,0,,1.0,,fixed
+205,Envelope,env_3_attack,0,0,,0.14949999749660492,,fixed
+205,Envelope,env_3_attack_power,0,0,,0.0,,fixed
+205,Envelope,env_3_decay,0,0,,1.0,,fixed
+205,Envelope,env_3_decay_power,0,0,,-2.0,,fixed
+205,Envelope,env_3_delay,0,0,,0.0,,fixed
+205,Envelope,env_3_hold,0,0,,0.0,,fixed
+205,Envelope,env_3_release,0,0,,0.5475999712944031,,fixed
+205,Envelope,env_3_release_power,0,0,,-2.0,,fixed
+205,Envelope,env_3_sustain,0,0,,1.0,,fixed
+205,Envelope,env_4_attack,0,0,,0.14949999749660492,,fixed
+205,Envelope,env_4_attack_power,0,0,,0.0,,fixed
+205,Envelope,env_4_decay,0,0,,1.0,,fixed
+205,Envelope,env_4_decay_power,0,0,,-2.0,,fixed
+205,Envelope,env_4_delay,0,0,,0.0,,fixed
+205,Envelope,env_4_hold,0,0,,0.0,,fixed
+205,Envelope,env_4_release,0,0,,0.5475999712944031,,fixed
+205,Envelope,env_4_release_power,0,0,,-2.0,,fixed
+205,Envelope,env_4_sustain,0,0,,1.0,,fixed
+205,Envelope,env_5_attack,0,0,,0.14949999749660492,,fixed
+205,Envelope,env_5_attack_power,0,0,,0.0,,fixed
+205,Envelope,env_5_decay,0,0,,1.0,,fixed
+205,Envelope,env_5_decay_power,0,0,,-2.0,,fixed
+205,Envelope,env_5_delay,0,0,,0.0,,fixed
+205,Envelope,env_5_hold,0,0,,0.0,,fixed
+205,Envelope,env_5_release,0,0,,0.5475999712944031,,fixed
+205,Envelope,env_5_release_power,0,0,,-2.0,,fixed
+205,Envelope,env_5_sustain,0,0,,1.0,,fixed
+205,Envelope,env_6_attack,0,0,,0.14949999749660492,,fixed
+205,Envelope,env_6_attack_power,0,0,,0.0,,fixed
+205,Envelope,env_6_decay,0,0,,1.0,,fixed
+205,Envelope,env_6_decay_power,0,0,,-2.0,,fixed
+205,Envelope,env_6_delay,0,0,,0.0,,fixed
+205,Envelope,env_6_hold,0,0,,0.0,,fixed
+205,Envelope,env_6_release,0,0,,0.5475999712944031,,fixed
+205,Envelope,env_6_release_power,0,0,,-2.0,,fixed
+205,Envelope,env_6_sustain,0,0,,1.0,,fixed
+205,Filter,filter_1_blend,0,0,,0.0,,fixed
+205,Filter,filter_1_blend_transpose,0,0,,42.0,,fixed
+205,Filter,filter_1_cutoff,1,1,"[8.0,136.0]",,filter_1_on > first category,AdamW / A1 labels or frozen surrogate
+205,Filter,filter_1_drive,0,0,,0.0,,fixed
+205,Filter,filter_1_filter_input,0,0,,0.0,,fixed
+205,Filter,filter_1_formant_resonance,0,0,,0.8500000238418579,,fixed
+205,Filter,filter_1_formant_spread,0,0,,0.0,,fixed
+205,Filter,filter_1_formant_transpose,0,0,,0.0,,fixed
+205,Filter,filter_1_formant_x,0,0,,0.5,,fixed
+205,Filter,filter_1_formant_y,0,0,,0.5,,fixed
+205,Filter,filter_1_keytrack,0,0,,0.0,,fixed
+205,Filter,filter_1_mix,0,0,,1.0,,fixed
+205,Filter,filter_1_model,0,0,,0.0,,fixed
+205,Filter,filter_1_on,1,2,"[0,1]",,,AdamW / A1 labels or frozen surrogate
+205,Filter,filter_1_resonance,1,1,"[0.0,1.0]",,filter_1_on > first category,AdamW / A1 labels or frozen surrogate
+205,Filter,filter_1_style,0,0,,0.0,,fixed
+205,Filter,filter_2_blend,0,0,,0.0,,fixed
+205,Filter,filter_2_blend_transpose,0,0,,42.0,,fixed
+205,Filter,filter_2_cutoff,0,0,,60.0,,fixed
+205,Filter,filter_2_drive,0,0,,0.0,,fixed
+205,Filter,filter_2_filter_input,0,0,,0.0,,fixed
+205,Filter,filter_2_formant_resonance,0,0,,0.8500000238418579,,fixed
+205,Filter,filter_2_formant_spread,0,0,,0.0,,fixed
+205,Filter,filter_2_formant_transpose,0,0,,0.0,,fixed
+205,Filter,filter_2_formant_x,0,0,,0.5,,fixed
+205,Filter,filter_2_formant_y,0,0,,0.5,,fixed
+205,Filter,filter_2_keytrack,0,0,,0.0,,fixed
+205,Filter,filter_2_mix,0,0,,1.0,,fixed
+205,Filter,filter_2_model,0,0,,0.0,,fixed
+205,Filter,filter_2_on,0,0,,0.0,,fixed
+205,Filter,filter_2_resonance,0,0,,0.5,,fixed
+205,Filter,filter_2_style,0,0,,0.0,,fixed
+205,Filter,filter_fx_blend,0,0,,0.0,,fixed
+205,Filter,filter_fx_blend_transpose,0,0,,42.0,,fixed
+205,Filter,filter_fx_cutoff,0,0,,60.0,,fixed
+205,Filter,filter_fx_drive,0,0,,0.0,,fixed
+205,Filter,filter_fx_formant_resonance,0,0,,0.8500000238418579,,fixed
+205,Filter,filter_fx_formant_spread,0,0,,0.0,,fixed
+205,Filter,filter_fx_formant_transpose,0,0,,0.0,,fixed
+205,Filter,filter_fx_formant_x,0,0,,0.5,,fixed
+205,Filter,filter_fx_formant_y,0,0,,0.5,,fixed
+205,Filter,filter_fx_keytrack,0,0,,0.0,,fixed
+205,Filter,filter_fx_mix,0,0,,1.0,,fixed
+205,Filter,filter_fx_model,0,0,,0.0,,fixed
+205,Filter,filter_fx_on,0,0,,0.0,,fixed
+205,Filter,filter_fx_resonance,0,0,,0.5,,fixed
+205,Filter,filter_fx_style,0,0,,0.0,,fixed
+205,LFO shapes,lfos[0],0,0,,Vital init curve,,fixed
+205,LFO shapes,lfos[1],0,0,,Vital init curve,,fixed
+205,LFO shapes,lfos[2],0,0,,Vital init curve,,fixed
+205,LFO shapes,lfos[3],0,0,,Vital init curve,,fixed
+205,LFO shapes,lfos[4],0,0,,Vital init curve,,fixed
+205,LFO shapes,lfos[5],0,0,,Vital init curve,,fixed
+205,LFO shapes,lfos[6],0,0,,Vital init curve,,fixed
+205,LFO shapes,lfos[7],0,0,,Vital init curve,,fixed
+205,Modulation,lfo_1_delay_time,0,0,,0.0,,fixed
+205,Modulation,lfo_1_fade_time,0,0,,0.0,,fixed
+205,Modulation,lfo_1_frequency,0,0,,1.0,,fixed
+205,Modulation,lfo_1_keytrack_transpose,0,0,,-12.0,,fixed
+205,Modulation,lfo_1_keytrack_tune,0,0,,0.0,,fixed
+205,Modulation,lfo_1_phase,0,0,,0.0,,fixed
+205,Modulation,lfo_1_smooth_mode,0,0,,1.0,,fixed
+205,Modulation,lfo_1_smooth_time,0,0,,-7.5,,fixed
+205,Modulation,lfo_1_stereo,0,0,,0.0,,fixed
+205,Modulation,lfo_1_sync,0,0,,1.0,,fixed
+205,Modulation,lfo_1_sync_type,0,0,,0.0,,fixed
+205,Modulation,lfo_1_tempo,1,13,"[0,1,2,3,4,5,6,7,8,9,10,11,12]",,route > first category,AdamW / A1 labels or frozen surrogate
+205,Modulation,lfo_2_delay_time,0,0,,0.0,,fixed
+205,Modulation,lfo_2_fade_time,0,0,,0.0,,fixed
+205,Modulation,lfo_2_frequency,0,0,,1.0,,fixed
+205,Modulation,lfo_2_keytrack_transpose,0,0,,-12.0,,fixed
+205,Modulation,lfo_2_keytrack_tune,0,0,,0.0,,fixed
+205,Modulation,lfo_2_phase,0,0,,0.0,,fixed
+205,Modulation,lfo_2_smooth_mode,0,0,,1.0,,fixed
+205,Modulation,lfo_2_smooth_time,0,0,,-7.5,,fixed
+205,Modulation,lfo_2_stereo,0,0,,0.0,,fixed
+205,Modulation,lfo_2_sync,0,0,,1.0,,fixed
+205,Modulation,lfo_2_sync_type,0,0,,0.0,,fixed
+205,Modulation,lfo_2_tempo,0,0,,7.0,,fixed
+205,Modulation,lfo_3_delay_time,0,0,,0.0,,fixed
+205,Modulation,lfo_3_fade_time,0,0,,0.0,,fixed
+205,Modulation,lfo_3_frequency,0,0,,1.0,,fixed
+205,Modulation,lfo_3_keytrack_transpose,0,0,,-12.0,,fixed
+205,Modulation,lfo_3_keytrack_tune,0,0,,0.0,,fixed
+205,Modulation,lfo_3_phase,0,0,,0.0,,fixed
+205,Modulation,lfo_3_smooth_mode,0,0,,1.0,,fixed
+205,Modulation,lfo_3_smooth_time,0,0,,-7.5,,fixed
+205,Modulation,lfo_3_stereo,0,0,,0.0,,fixed
+205,Modulation,lfo_3_sync,0,0,,1.0,,fixed
+205,Modulation,lfo_3_sync_type,0,0,,0.0,,fixed
+205,Modulation,lfo_3_tempo,0,0,,7.0,,fixed
+205,Modulation,lfo_4_delay_time,0,0,,0.0,,fixed
+205,Modulation,lfo_4_fade_time,0,0,,0.0,,fixed
+205,Modulation,lfo_4_frequency,0,0,,1.0,,fixed
+205,Modulation,lfo_4_keytrack_transpose,0,0,,-12.0,,fixed
+205,Modulation,lfo_4_keytrack_tune,0,0,,0.0,,fixed
+205,Modulation,lfo_4_phase,0,0,,0.0,,fixed
+205,Modulation,lfo_4_smooth_mode,0,0,,1.0,,fixed
+205,Modulation,lfo_4_smooth_time,0,0,,-7.5,,fixed
+205,Modulation,lfo_4_stereo,0,0,,0.0,,fixed
+205,Modulation,lfo_4_sync,0,0,,1.0,,fixed
+205,Modulation,lfo_4_sync_type,0,0,,0.0,,fixed
+205,Modulation,lfo_4_tempo,0,0,,7.0,,fixed
+205,Modulation,lfo_5_delay_time,0,0,,0.0,,fixed
+205,Modulation,lfo_5_fade_time,0,0,,0.0,,fixed
+205,Modulation,lfo_5_frequency,0,0,,1.0,,fixed
+205,Modulation,lfo_5_keytrack_transpose,0,0,,-12.0,,fixed
+205,Modulation,lfo_5_keytrack_tune,0,0,,0.0,,fixed
+205,Modulation,lfo_5_phase,0,0,,0.0,,fixed
+205,Modulation,lfo_5_smooth_mode,0,0,,1.0,,fixed
+205,Modulation,lfo_5_smooth_time,0,0,,-7.5,,fixed
+205,Modulation,lfo_5_stereo,0,0,,0.0,,fixed
+205,Modulation,lfo_5_sync,0,0,,1.0,,fixed
+205,Modulation,lfo_5_sync_type,0,0,,0.0,,fixed
+205,Modulation,lfo_5_tempo,0,0,,7.0,,fixed
+205,Modulation,lfo_6_delay_time,0,0,,0.0,,fixed
+205,Modulation,lfo_6_fade_time,0,0,,0.0,,fixed
+205,Modulation,lfo_6_frequency,0,0,,1.0,,fixed
+205,Modulation,lfo_6_keytrack_transpose,0,0,,-12.0,,fixed
+205,Modulation,lfo_6_keytrack_tune,0,0,,0.0,,fixed
+205,Modulation,lfo_6_phase,0,0,,0.0,,fixed
+205,Modulation,lfo_6_smooth_mode,0,0,,1.0,,fixed
+205,Modulation,lfo_6_smooth_time,0,0,,-7.5,,fixed
+205,Modulation,lfo_6_stereo,0,0,,0.0,,fixed
+205,Modulation,lfo_6_sync,0,0,,1.0,,fixed
+205,Modulation,lfo_6_sync_type,0,0,,0.0,,fixed
+205,Modulation,lfo_6_tempo,0,0,,7.0,,fixed
+205,Modulation,lfo_7_delay_time,0,0,,0.0,,fixed
+205,Modulation,lfo_7_fade_time,0,0,,0.0,,fixed
+205,Modulation,lfo_7_frequency,0,0,,1.0,,fixed
+205,Modulation,lfo_7_keytrack_transpose,0,0,,-12.0,,fixed
+205,Modulation,lfo_7_keytrack_tune,0,0,,0.0,,fixed
+205,Modulation,lfo_7_phase,0,0,,0.0,,fixed
+205,Modulation,lfo_7_smooth_mode,0,0,,1.0,,fixed
+205,Modulation,lfo_7_smooth_time,0,0,,-7.5,,fixed
+205,Modulation,lfo_7_stereo,0,0,,0.0,,fixed
+205,Modulation,lfo_7_sync,0,0,,1.0,,fixed
+205,Modulation,lfo_7_sync_type,0,0,,0.0,,fixed
+205,Modulation,lfo_7_tempo,0,0,,7.0,,fixed
+205,Modulation,lfo_8_delay_time,0,0,,0.0,,fixed
+205,Modulation,lfo_8_fade_time,0,0,,0.0,,fixed
+205,Modulation,lfo_8_frequency,0,0,,1.0,,fixed
+205,Modulation,lfo_8_keytrack_transpose,0,0,,-12.0,,fixed
+205,Modulation,lfo_8_keytrack_tune,0,0,,0.0,,fixed
+205,Modulation,lfo_8_phase,0,0,,0.0,,fixed
+205,Modulation,lfo_8_smooth_mode,0,0,,1.0,,fixed
+205,Modulation,lfo_8_smooth_time,0,0,,-7.5,,fixed
+205,Modulation,lfo_8_stereo,0,0,,0.0,,fixed
+205,Modulation,lfo_8_sync,0,0,,1.0,,fixed
+205,Modulation,lfo_8_sync_type,0,0,,0.0,,fixed
+205,Modulation,lfo_8_tempo,0,0,,7.0,,fixed
+205,Modulation,modulation_10_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_10_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_10_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_10_power,0,0,,0.0,,fixed
+205,Modulation,modulation_10_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_11_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_11_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_11_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_11_power,0,0,,0.0,,fixed
+205,Modulation,modulation_11_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_12_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_12_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_12_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_12_power,0,0,,0.0,,fixed
+205,Modulation,modulation_12_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_13_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_13_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_13_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_13_power,0,0,,0.0,,fixed
+205,Modulation,modulation_13_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_14_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_14_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_14_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_14_power,0,0,,0.0,,fixed
+205,Modulation,modulation_14_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_15_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_15_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_15_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_15_power,0,0,,0.0,,fixed
+205,Modulation,modulation_15_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_16_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_16_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_16_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_16_power,0,0,,0.0,,fixed
+205,Modulation,modulation_16_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_17_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_17_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_17_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_17_power,0,0,,0.0,,fixed
+205,Modulation,modulation_17_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_18_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_18_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_18_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_18_power,0,0,,0.0,,fixed
+205,Modulation,modulation_18_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_19_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_19_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_19_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_19_power,0,0,,0.0,,fixed
+205,Modulation,modulation_19_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_1_amount,1,1,"[-1.0,1.0]",,route > first category,AdamW / A1 labels or frozen surrogate
+205,Modulation,modulation_1_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_1_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_1_power,0,0,,0.0,,fixed
+205,Modulation,modulation_1_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_20_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_20_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_20_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_20_power,0,0,,0.0,,fixed
+205,Modulation,modulation_20_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_21_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_21_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_21_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_21_power,0,0,,0.0,,fixed
+205,Modulation,modulation_21_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_22_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_22_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_22_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_22_power,0,0,,0.0,,fixed
+205,Modulation,modulation_22_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_23_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_23_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_23_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_23_power,0,0,,0.0,,fixed
+205,Modulation,modulation_23_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_24_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_24_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_24_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_24_power,0,0,,0.0,,fixed
+205,Modulation,modulation_24_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_25_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_25_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_25_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_25_power,0,0,,0.0,,fixed
+205,Modulation,modulation_25_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_26_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_26_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_26_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_26_power,0,0,,0.0,,fixed
+205,Modulation,modulation_26_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_27_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_27_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_27_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_27_power,0,0,,0.0,,fixed
+205,Modulation,modulation_27_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_28_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_28_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_28_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_28_power,0,0,,0.0,,fixed
+205,Modulation,modulation_28_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_29_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_29_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_29_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_29_power,0,0,,0.0,,fixed
+205,Modulation,modulation_29_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_2_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_2_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_2_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_2_power,0,0,,0.0,,fixed
+205,Modulation,modulation_2_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_30_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_30_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_30_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_30_power,0,0,,0.0,,fixed
+205,Modulation,modulation_30_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_31_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_31_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_31_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_31_power,0,0,,0.0,,fixed
+205,Modulation,modulation_31_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_32_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_32_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_32_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_32_power,0,0,,0.0,,fixed
+205,Modulation,modulation_32_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_33_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_33_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_33_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_33_power,0,0,,0.0,,fixed
+205,Modulation,modulation_33_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_34_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_34_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_34_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_34_power,0,0,,0.0,,fixed
+205,Modulation,modulation_34_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_35_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_35_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_35_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_35_power,0,0,,0.0,,fixed
+205,Modulation,modulation_35_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_36_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_36_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_36_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_36_power,0,0,,0.0,,fixed
+205,Modulation,modulation_36_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_37_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_37_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_37_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_37_power,0,0,,0.0,,fixed
+205,Modulation,modulation_37_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_38_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_38_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_38_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_38_power,0,0,,0.0,,fixed
+205,Modulation,modulation_38_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_39_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_39_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_39_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_39_power,0,0,,0.0,,fixed
+205,Modulation,modulation_39_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_3_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_3_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_3_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_3_power,0,0,,0.0,,fixed
+205,Modulation,modulation_3_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_40_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_40_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_40_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_40_power,0,0,,0.0,,fixed
+205,Modulation,modulation_40_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_41_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_41_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_41_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_41_power,0,0,,0.0,,fixed
+205,Modulation,modulation_41_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_42_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_42_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_42_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_42_power,0,0,,0.0,,fixed
+205,Modulation,modulation_42_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_43_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_43_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_43_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_43_power,0,0,,0.0,,fixed
+205,Modulation,modulation_43_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_44_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_44_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_44_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_44_power,0,0,,0.0,,fixed
+205,Modulation,modulation_44_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_45_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_45_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_45_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_45_power,0,0,,0.0,,fixed
+205,Modulation,modulation_45_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_46_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_46_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_46_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_46_power,0,0,,0.0,,fixed
+205,Modulation,modulation_46_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_47_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_47_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_47_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_47_power,0,0,,0.0,,fixed
+205,Modulation,modulation_47_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_48_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_48_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_48_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_48_power,0,0,,0.0,,fixed
+205,Modulation,modulation_48_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_49_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_49_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_49_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_49_power,0,0,,0.0,,fixed
+205,Modulation,modulation_49_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_4_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_4_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_4_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_4_power,0,0,,0.0,,fixed
+205,Modulation,modulation_4_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_50_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_50_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_50_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_50_power,0,0,,0.0,,fixed
+205,Modulation,modulation_50_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_51_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_51_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_51_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_51_power,0,0,,0.0,,fixed
+205,Modulation,modulation_51_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_52_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_52_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_52_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_52_power,0,0,,0.0,,fixed
+205,Modulation,modulation_52_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_53_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_53_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_53_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_53_power,0,0,,0.0,,fixed
+205,Modulation,modulation_53_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_54_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_54_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_54_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_54_power,0,0,,0.0,,fixed
+205,Modulation,modulation_54_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_55_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_55_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_55_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_55_power,0,0,,0.0,,fixed
+205,Modulation,modulation_55_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_56_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_56_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_56_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_56_power,0,0,,0.0,,fixed
+205,Modulation,modulation_56_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_57_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_57_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_57_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_57_power,0,0,,0.0,,fixed
+205,Modulation,modulation_57_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_58_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_58_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_58_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_58_power,0,0,,0.0,,fixed
+205,Modulation,modulation_58_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_59_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_59_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_59_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_59_power,0,0,,0.0,,fixed
+205,Modulation,modulation_59_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_5_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_5_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_5_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_5_power,0,0,,0.0,,fixed
+205,Modulation,modulation_5_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_60_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_60_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_60_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_60_power,0,0,,0.0,,fixed
+205,Modulation,modulation_60_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_61_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_61_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_61_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_61_power,0,0,,0.0,,fixed
+205,Modulation,modulation_61_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_62_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_62_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_62_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_62_power,0,0,,0.0,,fixed
+205,Modulation,modulation_62_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_63_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_63_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_63_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_63_power,0,0,,0.0,,fixed
+205,Modulation,modulation_63_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_64_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_64_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_64_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_64_power,0,0,,0.0,,fixed
+205,Modulation,modulation_64_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_6_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_6_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_6_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_6_power,0,0,,0.0,,fixed
+205,Modulation,modulation_6_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_7_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_7_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_7_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_7_power,0,0,,0.0,,fixed
+205,Modulation,modulation_7_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_8_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_8_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_8_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_8_power,0,0,,0.0,,fixed
+205,Modulation,modulation_8_stereo,0,0,,0.0,,fixed
+205,Modulation,modulation_9_amount,0,0,,0.0,,fixed
+205,Modulation,modulation_9_bipolar,0,0,,0.0,,fixed
+205,Modulation,modulation_9_bypass,0,0,,0.0,,fixed
+205,Modulation,modulation_9_power,0,0,,0.0,,fixed
+205,Modulation,modulation_9_stereo,0,0,,0.0,,fixed
+205,Modulation,modulations[0].destination,1,6,"["""",""osc_1_level"",""osc_1_pan"",""osc_1_tune"",""filter_1_cutoff"",""osc_1_wave_frame""]","LFO 1 if active, empty source when off",,AdamW / A1 labels or frozen surrogate
+205,Modulation,modulations[0].source,0,0,,"LFO 1 when routed, otherwise empty",,fixed
+205,Modulation,modulations[10].destination,0,0,,empty,,fixed
+205,Modulation,modulations[10].source,0,0,,empty,,fixed
+205,Modulation,modulations[11].destination,0,0,,empty,,fixed
+205,Modulation,modulations[11].source,0,0,,empty,,fixed
+205,Modulation,modulations[12].destination,0,0,,empty,,fixed
+205,Modulation,modulations[12].source,0,0,,empty,,fixed
+205,Modulation,modulations[13].destination,0,0,,empty,,fixed
+205,Modulation,modulations[13].source,0,0,,empty,,fixed
+205,Modulation,modulations[14].destination,0,0,,empty,,fixed
+205,Modulation,modulations[14].source,0,0,,empty,,fixed
+205,Modulation,modulations[15].destination,0,0,,empty,,fixed
+205,Modulation,modulations[15].source,0,0,,empty,,fixed
+205,Modulation,modulations[16].destination,0,0,,empty,,fixed
+205,Modulation,modulations[16].source,0,0,,empty,,fixed
+205,Modulation,modulations[17].destination,0,0,,empty,,fixed
+205,Modulation,modulations[17].source,0,0,,empty,,fixed
+205,Modulation,modulations[18].destination,0,0,,empty,,fixed
+205,Modulation,modulations[18].source,0,0,,empty,,fixed
+205,Modulation,modulations[19].destination,0,0,,empty,,fixed
+205,Modulation,modulations[19].source,0,0,,empty,,fixed
+205,Modulation,modulations[1].destination,0,0,,empty,,fixed
+205,Modulation,modulations[1].source,0,0,,empty,,fixed
+205,Modulation,modulations[20].destination,0,0,,empty,,fixed
+205,Modulation,modulations[20].source,0,0,,empty,,fixed
+205,Modulation,modulations[21].destination,0,0,,empty,,fixed
+205,Modulation,modulations[21].source,0,0,,empty,,fixed
+205,Modulation,modulations[22].destination,0,0,,empty,,fixed
+205,Modulation,modulations[22].source,0,0,,empty,,fixed
+205,Modulation,modulations[23].destination,0,0,,empty,,fixed
+205,Modulation,modulations[23].source,0,0,,empty,,fixed
+205,Modulation,modulations[24].destination,0,0,,empty,,fixed
+205,Modulation,modulations[24].source,0,0,,empty,,fixed
+205,Modulation,modulations[25].destination,0,0,,empty,,fixed
+205,Modulation,modulations[25].source,0,0,,empty,,fixed
+205,Modulation,modulations[26].destination,0,0,,empty,,fixed
+205,Modulation,modulations[26].source,0,0,,empty,,fixed
+205,Modulation,modulations[27].destination,0,0,,empty,,fixed
+205,Modulation,modulations[27].source,0,0,,empty,,fixed
+205,Modulation,modulations[28].destination,0,0,,empty,,fixed
+205,Modulation,modulations[28].source,0,0,,empty,,fixed
+205,Modulation,modulations[29].destination,0,0,,empty,,fixed
+205,Modulation,modulations[29].source,0,0,,empty,,fixed
+205,Modulation,modulations[2].destination,0,0,,empty,,fixed
+205,Modulation,modulations[2].source,0,0,,empty,,fixed
+205,Modulation,modulations[30].destination,0,0,,empty,,fixed
+205,Modulation,modulations[30].source,0,0,,empty,,fixed
+205,Modulation,modulations[31].destination,0,0,,empty,,fixed
+205,Modulation,modulations[31].source,0,0,,empty,,fixed
+205,Modulation,modulations[32].destination,0,0,,empty,,fixed
+205,Modulation,modulations[32].source,0,0,,empty,,fixed
+205,Modulation,modulations[33].destination,0,0,,empty,,fixed
+205,Modulation,modulations[33].source,0,0,,empty,,fixed
+205,Modulation,modulations[34].destination,0,0,,empty,,fixed
+205,Modulation,modulations[34].source,0,0,,empty,,fixed
+205,Modulation,modulations[35].destination,0,0,,empty,,fixed
+205,Modulation,modulations[35].source,0,0,,empty,,fixed
+205,Modulation,modulations[36].destination,0,0,,empty,,fixed
+205,Modulation,modulations[36].source,0,0,,empty,,fixed
+205,Modulation,modulations[37].destination,0,0,,empty,,fixed
+205,Modulation,modulations[37].source,0,0,,empty,,fixed
+205,Modulation,modulations[38].destination,0,0,,empty,,fixed
+205,Modulation,modulations[38].source,0,0,,empty,,fixed
+205,Modulation,modulations[39].destination,0,0,,empty,,fixed
+205,Modulation,modulations[39].source,0,0,,empty,,fixed
+205,Modulation,modulations[3].destination,0,0,,empty,,fixed
+205,Modulation,modulations[3].source,0,0,,empty,,fixed
+205,Modulation,modulations[40].destination,0,0,,empty,,fixed
+205,Modulation,modulations[40].source,0,0,,empty,,fixed
+205,Modulation,modulations[41].destination,0,0,,empty,,fixed
+205,Modulation,modulations[41].source,0,0,,empty,,fixed
+205,Modulation,modulations[42].destination,0,0,,empty,,fixed
+205,Modulation,modulations[42].source,0,0,,empty,,fixed
+205,Modulation,modulations[43].destination,0,0,,empty,,fixed
+205,Modulation,modulations[43].source,0,0,,empty,,fixed
+205,Modulation,modulations[44].destination,0,0,,empty,,fixed
+205,Modulation,modulations[44].source,0,0,,empty,,fixed
+205,Modulation,modulations[45].destination,0,0,,empty,,fixed
+205,Modulation,modulations[45].source,0,0,,empty,,fixed
+205,Modulation,modulations[46].destination,0,0,,empty,,fixed
+205,Modulation,modulations[46].source,0,0,,empty,,fixed
+205,Modulation,modulations[47].destination,0,0,,empty,,fixed
+205,Modulation,modulations[47].source,0,0,,empty,,fixed
+205,Modulation,modulations[48].destination,0,0,,empty,,fixed
+205,Modulation,modulations[48].source,0,0,,empty,,fixed
+205,Modulation,modulations[49].destination,0,0,,empty,,fixed
+205,Modulation,modulations[49].source,0,0,,empty,,fixed
+205,Modulation,modulations[4].destination,0,0,,empty,,fixed
+205,Modulation,modulations[4].source,0,0,,empty,,fixed
+205,Modulation,modulations[50].destination,0,0,,empty,,fixed
+205,Modulation,modulations[50].source,0,0,,empty,,fixed
+205,Modulation,modulations[51].destination,0,0,,empty,,fixed
+205,Modulation,modulations[51].source,0,0,,empty,,fixed
+205,Modulation,modulations[52].destination,0,0,,empty,,fixed
+205,Modulation,modulations[52].source,0,0,,empty,,fixed
+205,Modulation,modulations[53].destination,0,0,,empty,,fixed
+205,Modulation,modulations[53].source,0,0,,empty,,fixed
+205,Modulation,modulations[54].destination,0,0,,empty,,fixed
+205,Modulation,modulations[54].source,0,0,,empty,,fixed
+205,Modulation,modulations[55].destination,0,0,,empty,,fixed
+205,Modulation,modulations[55].source,0,0,,empty,,fixed
+205,Modulation,modulations[56].destination,0,0,,empty,,fixed
+205,Modulation,modulations[56].source,0,0,,empty,,fixed
+205,Modulation,modulations[57].destination,0,0,,empty,,fixed
+205,Modulation,modulations[57].source,0,0,,empty,,fixed
+205,Modulation,modulations[58].destination,0,0,,empty,,fixed
+205,Modulation,modulations[58].source,0,0,,empty,,fixed
+205,Modulation,modulations[59].destination,0,0,,empty,,fixed
+205,Modulation,modulations[59].source,0,0,,empty,,fixed
+205,Modulation,modulations[5].destination,0,0,,empty,,fixed
+205,Modulation,modulations[5].source,0,0,,empty,,fixed
+205,Modulation,modulations[60].destination,0,0,,empty,,fixed
+205,Modulation,modulations[60].source,0,0,,empty,,fixed
+205,Modulation,modulations[61].destination,0,0,,empty,,fixed
+205,Modulation,modulations[61].source,0,0,,empty,,fixed
+205,Modulation,modulations[62].destination,0,0,,empty,,fixed
+205,Modulation,modulations[62].source,0,0,,empty,,fixed
+205,Modulation,modulations[63].destination,0,0,,empty,,fixed
+205,Modulation,modulations[63].source,0,0,,empty,,fixed
+205,Modulation,modulations[6].destination,0,0,,empty,,fixed
+205,Modulation,modulations[6].source,0,0,,empty,,fixed
+205,Modulation,modulations[7].destination,0,0,,empty,,fixed
+205,Modulation,modulations[7].source,0,0,,empty,,fixed
+205,Modulation,modulations[8].destination,0,0,,empty,,fixed
+205,Modulation,modulations[8].source,0,0,,empty,,fixed
+205,Modulation,modulations[9].destination,0,0,,empty,,fixed
+205,Modulation,modulations[9].source,0,0,,empty,,fixed
+205,Oscillator,osc_1_destination,0,0,,0.0,,fixed
+205,Oscillator,osc_1_detune_power,0,0,,1.5,,fixed
+205,Oscillator,osc_1_detune_range,0,0,,2.0,,fixed
+205,Oscillator,osc_1_distortion_amount,0,0,,0.5,,fixed
+205,Oscillator,osc_1_distortion_phase,0,0,,0.5,,fixed
+205,Oscillator,osc_1_distortion_spread,0,0,,0.0,,fixed
+205,Oscillator,osc_1_distortion_type,0,0,,0.0,,fixed
+205,Oscillator,osc_1_frame_spread,0,0,,0.0,,fixed
+205,Oscillator,osc_1_level,1,1,"[0.0,1.0]",,,AdamW / A1 labels or frozen surrogate
+205,Oscillator,osc_1_midi_track,0,0,,1.0,,fixed
+205,Oscillator,osc_1_on,0,0,,1.0,,fixed
+205,Oscillator,osc_1_pan,1,1,"[-1.0,1.0]",,,AdamW / A1 labels or frozen surrogate
+205,Oscillator,osc_1_phase,0,0,,0.5,,fixed
+205,Oscillator,osc_1_random_phase,0,0,,0.0,,fixed
+205,Oscillator,osc_1_smooth_interpolation,0,0,,0.0,,fixed
+205,Oscillator,osc_1_spectral_morph_amount,0,0,,0.5,,fixed
+205,Oscillator,osc_1_spectral_morph_spread,0,0,,0.0,,fixed
+205,Oscillator,osc_1_spectral_morph_type,0,0,,0.0,,fixed
+205,Oscillator,osc_1_spectral_unison,0,0,,1.0,,fixed
+205,Oscillator,osc_1_stack_style,0,0,,0.0,,fixed
+205,Oscillator,osc_1_stereo_spread,0,0,,1.0,,fixed
+205,Oscillator,osc_1_transpose,1,5,"[-24,-12,0,12,24]",,,AdamW / A1 labels or frozen surrogate
+205,Oscillator,osc_1_transpose_quantize,0,0,,0.0,,fixed
+205,Oscillator,osc_1_tune,1,1,"[-1.0,1.0]",,,AdamW / A1 labels or frozen surrogate
+205,Oscillator,osc_1_unison_blend,0,0,,0.800000011920929,,fixed
+205,Oscillator,osc_1_unison_detune,1,1,"[0.0,10.0]",,osc_1_unison_voices > first category,AdamW / A1 labels or frozen surrogate
+205,Oscillator,osc_1_unison_voices,1,5,"[1,2,4,8,16]",,,AdamW / A1 labels or frozen surrogate
+205,Oscillator,osc_1_view_2d,0,0,,1.0,,fixed
+205,Oscillator,osc_1_wave_frame,1,1,"[0,255]",,,AdamW / A1 labels or frozen surrogate
+205,Oscillator,osc_2_destination,0,0,,1.0,,fixed
+205,Oscillator,osc_2_detune_power,0,0,,1.5,,fixed
+205,Oscillator,osc_2_detune_range,0,0,,2.0,,fixed
+205,Oscillator,osc_2_distortion_amount,0,0,,0.5,,fixed
+205,Oscillator,osc_2_distortion_phase,0,0,,0.5,,fixed
+205,Oscillator,osc_2_distortion_spread,0,0,,0.0,,fixed
+205,Oscillator,osc_2_distortion_type,0,0,,0.0,,fixed
+205,Oscillator,osc_2_frame_spread,0,0,,0.0,,fixed
+205,Oscillator,osc_2_level,0,0,,0.7071067690849304,,fixed
+205,Oscillator,osc_2_midi_track,0,0,,1.0,,fixed
+205,Oscillator,osc_2_on,0,0,,0.0,,fixed
+205,Oscillator,osc_2_pan,0,0,,0.0,,fixed
+205,Oscillator,osc_2_phase,0,0,,0.5,,fixed
+205,Oscillator,osc_2_random_phase,0,0,,1.0,,fixed
+205,Oscillator,osc_2_smooth_interpolation,0,0,,0.0,,fixed
+205,Oscillator,osc_2_spectral_morph_amount,0,0,,0.5,,fixed
+205,Oscillator,osc_2_spectral_morph_spread,0,0,,0.0,,fixed
+205,Oscillator,osc_2_spectral_morph_type,0,0,,0.0,,fixed
+205,Oscillator,osc_2_spectral_unison,0,0,,1.0,,fixed
+205,Oscillator,osc_2_stack_style,0,0,,0.0,,fixed
+205,Oscillator,osc_2_stereo_spread,0,0,,1.0,,fixed
+205,Oscillator,osc_2_transpose,0,0,,0.0,,fixed
+205,Oscillator,osc_2_transpose_quantize,0,0,,0.0,,fixed
+205,Oscillator,osc_2_tune,0,0,,0.0,,fixed
+205,Oscillator,osc_2_unison_blend,0,0,,0.800000011920929,,fixed
+205,Oscillator,osc_2_unison_detune,0,0,,4.4721360206604,,fixed
+205,Oscillator,osc_2_unison_voices,0,0,,1.0,,fixed
+205,Oscillator,osc_2_view_2d,0,0,,1.0,,fixed
+205,Oscillator,osc_2_wave_frame,0,0,,0.0,,fixed
+205,Oscillator,osc_3_destination,0,0,,3.0,,fixed
+205,Oscillator,osc_3_detune_power,0,0,,1.5,,fixed
+205,Oscillator,osc_3_detune_range,0,0,,2.0,,fixed
+205,Oscillator,osc_3_distortion_amount,0,0,,0.5,,fixed
+205,Oscillator,osc_3_distortion_phase,0,0,,0.5,,fixed
+205,Oscillator,osc_3_distortion_spread,0,0,,0.0,,fixed
+205,Oscillator,osc_3_distortion_type,0,0,,0.0,,fixed
+205,Oscillator,osc_3_frame_spread,0,0,,0.0,,fixed
+205,Oscillator,osc_3_level,0,0,,0.7071067690849304,,fixed
+205,Oscillator,osc_3_midi_track,0,0,,1.0,,fixed
+205,Oscillator,osc_3_on,0,0,,0.0,,fixed
+205,Oscillator,osc_3_pan,0,0,,0.0,,fixed
+205,Oscillator,osc_3_phase,0,0,,0.5,,fixed
+205,Oscillator,osc_3_random_phase,0,0,,1.0,,fixed
+205,Oscillator,osc_3_smooth_interpolation,0,0,,0.0,,fixed
+205,Oscillator,osc_3_spectral_morph_amount,0,0,,0.5,,fixed
+205,Oscillator,osc_3_spectral_morph_spread,0,0,,0.0,,fixed
+205,Oscillator,osc_3_spectral_morph_type,0,0,,0.0,,fixed
+205,Oscillator,osc_3_spectral_unison,0,0,,1.0,,fixed
+205,Oscillator,osc_3_stack_style,0,0,,0.0,,fixed
+205,Oscillator,osc_3_stereo_spread,0,0,,1.0,,fixed
+205,Oscillator,osc_3_transpose,0,0,,0.0,,fixed
+205,Oscillator,osc_3_transpose_quantize,0,0,,0.0,,fixed
+205,Oscillator,osc_3_tune,0,0,,0.0,,fixed
+205,Oscillator,osc_3_unison_blend,0,0,,0.800000011920929,,fixed
+205,Oscillator,osc_3_unison_detune,0,0,,4.4721360206604,,fixed
+205,Oscillator,osc_3_unison_voices,0,0,,1.0,,fixed
+205,Oscillator,osc_3_view_2d,0,0,,1.0,,fixed
+205,Oscillator,osc_3_wave_frame,0,0,,0.0,,fixed
+205,Other FX,chorus_cutoff,0,0,,60.0,,fixed
+205,Other FX,chorus_delay_1,0,0,,-9.0,,fixed
+205,Other FX,chorus_delay_2,0,0,,-7.0,,fixed
+205,Other FX,chorus_dry_wet,0,0,,0.5,,fixed
+205,Other FX,chorus_feedback,0,0,,0.4000000059604645,,fixed
+205,Other FX,chorus_frequency,0,0,,-3.0,,fixed
+205,Other FX,chorus_mod_depth,0,0,,0.5,,fixed
+205,Other FX,chorus_on,0,0,,0.0,,fixed
+205,Other FX,chorus_spread,0,0,,1.0,,fixed
+205,Other FX,chorus_sync,0,0,,1.0,,fixed
+205,Other FX,chorus_tempo,0,0,,4.0,,fixed
+205,Other FX,chorus_voices,0,0,,4.0,,fixed
+205,Other FX,compressor_attack,0,0,,0.5,,fixed
+205,Other FX,compressor_band_gain,0,0,,11.699999809265137,,fixed
+205,Other FX,compressor_band_lower_ratio,0,0,,0.800000011920929,,fixed
+205,Other FX,compressor_band_lower_threshold,0,0,,-36.0,,fixed
+205,Other FX,compressor_band_upper_ratio,0,0,,0.8569999933242798,,fixed
+205,Other FX,compressor_band_upper_threshold,0,0,,-25.0,,fixed
+205,Other FX,compressor_enabled_bands,0,0,,0.0,,fixed
+205,Other FX,compressor_high_gain,0,0,,16.299999237060547,,fixed
+205,Other FX,compressor_high_lower_ratio,0,0,,0.800000011920929,,fixed
+205,Other FX,compressor_high_lower_threshold,0,0,,-35.0,,fixed
+205,Other FX,compressor_high_upper_ratio,0,0,,1.0,,fixed
+205,Other FX,compressor_high_upper_threshold,0,0,,-30.0,,fixed
+205,Other FX,compressor_low_gain,0,0,,16.299999237060547,,fixed
+205,Other FX,compressor_low_lower_ratio,0,0,,0.800000011920929,,fixed
+205,Other FX,compressor_low_lower_threshold,0,0,,-35.0,,fixed
+205,Other FX,compressor_low_upper_ratio,0,0,,0.8999999761581421,,fixed
+205,Other FX,compressor_low_upper_threshold,0,0,,-28.0,,fixed
+205,Other FX,compressor_mix,0,0,,1.0,,fixed
+205,Other FX,compressor_on,0,0,,0.0,,fixed
+205,Other FX,compressor_release,0,0,,0.5,,fixed
+205,Other FX,eq_band_cutoff,0,0,,80.0,,fixed
+205,Other FX,eq_band_gain,0,0,,0.0,,fixed
+205,Other FX,eq_band_mode,0,0,,0.0,,fixed
+205,Other FX,eq_band_resonance,0,0,,0.447299987077713,,fixed
+205,Other FX,eq_high_cutoff,0,0,,100.0,,fixed
+205,Other FX,eq_high_gain,0,0,,0.0,,fixed
+205,Other FX,eq_high_mode,0,0,,0.0,,fixed
+205,Other FX,eq_high_resonance,0,0,,0.31630000472068787,,fixed
+205,Other FX,eq_low_cutoff,0,0,,40.0,,fixed
+205,Other FX,eq_low_gain,0,0,,0.0,,fixed
+205,Other FX,eq_low_mode,0,0,,0.0,,fixed
+205,Other FX,eq_low_resonance,0,0,,0.31630000472068787,,fixed
+205,Other FX,eq_on,0,0,,0.0,,fixed
+205,Other FX,flanger_center,0,0,,64.0,,fixed
+205,Other FX,flanger_dry_wet,0,0,,0.5,,fixed
+205,Other FX,flanger_feedback,0,0,,0.5,,fixed
+205,Other FX,flanger_frequency,0,0,,2.0,,fixed
+205,Other FX,flanger_mod_depth,0,0,,0.5,,fixed
+205,Other FX,flanger_on,0,0,,0.0,,fixed
+205,Other FX,flanger_phase_offset,0,0,,0.3333333432674408,,fixed
+205,Other FX,flanger_sync,0,0,,1.0,,fixed
+205,Other FX,flanger_tempo,0,0,,4.0,,fixed
+205,Other FX,phaser_blend,0,0,,1.0,,fixed
+205,Other FX,phaser_center,0,0,,80.0,,fixed
+205,Other FX,phaser_dry_wet,0,0,,1.0,,fixed
+205,Other FX,phaser_feedback,0,0,,0.5,,fixed
+205,Other FX,phaser_frequency,0,0,,-3.0,,fixed
+205,Other FX,phaser_mod_depth,0,0,,24.0,,fixed
+205,Other FX,phaser_on,0,0,,0.0,,fixed
+205,Other FX,phaser_phase_offset,0,0,,0.3333333432674408,,fixed
+205,Other FX,phaser_sync,0,0,,1.0,,fixed
+205,Other FX,phaser_tempo,0,0,,3.0,,fixed
+205,Random and macros,macro_control_1,0,0,,0.0,,fixed
+205,Random and macros,macro_control_2,0,0,,0.0,,fixed
+205,Random and macros,macro_control_3,0,0,,0.0,,fixed
+205,Random and macros,macro_control_4,0,0,,0.0,,fixed
+205,Random and macros,random_1_frequency,0,0,,1.0,,fixed
+205,Random and macros,random_1_keytrack_transpose,0,0,,-12.0,,fixed
+205,Random and macros,random_1_keytrack_tune,0,0,,0.0,,fixed
+205,Random and macros,random_1_stereo,0,0,,0.0,,fixed
+205,Random and macros,random_1_style,0,0,,0.0,,fixed
+205,Random and macros,random_1_sync,0,0,,1.0,,fixed
+205,Random and macros,random_1_sync_type,0,0,,0.0,,fixed
+205,Random and macros,random_1_tempo,0,0,,8.0,,fixed
+205,Random and macros,random_2_frequency,0,0,,1.0,,fixed
+205,Random and macros,random_2_keytrack_transpose,0,0,,-12.0,,fixed
+205,Random and macros,random_2_keytrack_tune,0,0,,0.0,,fixed
+205,Random and macros,random_2_stereo,0,0,,0.0,,fixed
+205,Random and macros,random_2_style,0,0,,0.0,,fixed
+205,Random and macros,random_2_sync,0,0,,1.0,,fixed
+205,Random and macros,random_2_sync_type,0,0,,0.0,,fixed
+205,Random and macros,random_2_tempo,0,0,,8.0,,fixed
+205,Random and macros,random_3_frequency,0,0,,1.0,,fixed
+205,Random and macros,random_3_keytrack_transpose,0,0,,-12.0,,fixed
+205,Random and macros,random_3_keytrack_tune,0,0,,0.0,,fixed
+205,Random and macros,random_3_stereo,0,0,,0.0,,fixed
+205,Random and macros,random_3_style,0,0,,0.0,,fixed
+205,Random and macros,random_3_sync,0,0,,1.0,,fixed
+205,Random and macros,random_3_sync_type,0,0,,0.0,,fixed
+205,Random and macros,random_3_tempo,0,0,,8.0,,fixed
+205,Random and macros,random_4_frequency,0,0,,1.0,,fixed
+205,Random and macros,random_4_keytrack_transpose,0,0,,-12.0,,fixed
+205,Random and macros,random_4_keytrack_tune,0,0,,0.0,,fixed
+205,Random and macros,random_4_stereo,0,0,,0.0,,fixed
+205,Random and macros,random_4_style,0,0,,0.0,,fixed
+205,Random and macros,random_4_sync,0,0,,1.0,,fixed
+205,Random and macros,random_4_sync_type,0,0,,0.0,,fixed
+205,Random and macros,random_4_tempo,0,0,,8.0,,fixed
+205,Reverb,reverb_chorus_amount,0,0,,0.22360700368881226,,fixed
+205,Reverb,reverb_chorus_frequency,0,0,,-2.0,,fixed
+205,Reverb,reverb_decay_time,0,0,,0.0,,fixed
+205,Reverb,reverb_delay,0,0,,0.0,,fixed
+205,Reverb,reverb_dry_wet,1,1,"[0.0,1.0]",,reverb_on > first category,AdamW / A1 labels or frozen surrogate
+205,Reverb,reverb_high_shelf_cutoff,0,0,,90.0,,fixed
+205,Reverb,reverb_high_shelf_gain,0,0,,-1.0,,fixed
+205,Reverb,reverb_low_shelf_cutoff,0,0,,0.0,,fixed
+205,Reverb,reverb_low_shelf_gain,0,0,,0.0,,fixed
+205,Reverb,reverb_on,1,2,"[0,1]",,,AdamW / A1 labels or frozen surrogate
+205,Reverb,reverb_pre_high_cutoff,0,0,,110.0,,fixed
+205,Reverb,reverb_pre_low_cutoff,0,0,,0.0,,fixed
+205,Reverb,reverb_size,0,0,,0.5,,fixed
+205,Sample,sample,0,0,,"Vital init, sample off",,fixed
+205,Sample,sample_bounce,0,0,,0.0,,fixed
+205,Sample,sample_destination,0,0,,3.0,,fixed
+205,Sample,sample_keytrack,0,0,,0.0,,fixed
+205,Sample,sample_level,0,0,,0.7071067690849304,,fixed
+205,Sample,sample_loop,0,0,,1.0,,fixed
+205,Sample,sample_on,0,0,,0.0,,fixed
+205,Sample,sample_pan,0,0,,0.0,,fixed
+205,Sample,sample_random_phase,0,0,,0.0,,fixed
+205,Sample,sample_transpose,0,0,,0.0,,fixed
+205,Sample,sample_transpose_quantize,0,0,,0.0,,fixed
+205,Sample,sample_tune,0,0,,0.0,,fixed
+205,Voice and global,beats_per_minute,0,0,,2.0,,fixed
+205,Voice and global,bypass,0,0,,0.0,,fixed
+205,Voice and global,effect_chain_order,0,0,,0.0,,fixed
+205,Voice and global,legato,0,0,,0.0,,fixed
+205,Voice and global,mod_wheel,0,0,,0.0,,fixed
+205,Voice and global,mpe_enabled,0,0,,0.0,,fixed
+205,Voice and global,oversampling,0,0,,1.0,,fixed
+205,Voice and global,pitch_bend_range,0,0,,2.0,,fixed
+205,Voice and global,pitch_wheel,0,0,,0.0,,fixed
+205,Voice and global,polyphony,0,0,,8.0,,fixed
+205,Voice and global,portamento_force,0,0,,0.0,,fixed
+205,Voice and global,portamento_scale,0,0,,0.0,,fixed
+205,Voice and global,portamento_slope,0,0,,0.0,,fixed
+205,Voice and global,portamento_time,0,0,,-10.0,,fixed
+205,Voice and global,stereo_mode,0,0,,0.0,,fixed
+205,Voice and global,stereo_routing,0,0,,1.0,,fixed
+205,Voice and global,velocity_track,0,0,,0.0,,fixed
+205,Voice and global,view_spectrogram,0,0,,0.0,,fixed
+205,Voice and global,voice_amplitude,0,0,,1.0,,fixed
+205,Voice and global,voice_override,0,0,,0.0,,fixed
+205,Voice and global,voice_priority,0,0,,4.0,,fixed
+205,Voice and global,voice_transpose,0,0,,0.0,,fixed
+205,Voice and global,voice_tune,0,0,,0.0,,fixed
+205,Voice and global,volume,0,0,,5473.04052734375,,fixed
+205,Wavetables,wavetables[0],0,0,,"Basic Shapes, 8 keyframes",,fixed
+205,Wavetables,wavetables[1],0,0,,"Vital init, oscillator off",,fixed
+205,Wavetables,wavetables[2],0,0,,"Vital init, oscillator off",,fixed
